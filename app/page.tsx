@@ -2,88 +2,111 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Comitato Genitori Rescaldina",
-  description:
-    "Il coordinamento tra le famiglie dell'I.C. Dante Alighieri e dell'I.C. Manzoni.",
+  description: "Il coordinamento delle famiglie dell'I.C. Dante Alighieri e dell'I.C. Manzoni.",
 };
 
-const notices = [
-  { type: "In evidenza", title: "Una rete che cresce", text: "Idee, bisogni e buone pratiche delle famiglie trovano uno spazio comune.", tone: "coral" },
-  { type: "Documenti", title: "I regolamenti dei comitati", text: "La struttura dei comitati di istituto e del coordinamento Rescaldina.", tone: "sage" },
-  { type: "Confronto", title: "I prossimi tavoli", text: "Un luogo aperto per affrontare temi comuni e costruire proposte condivise.", tone: "ochre" },
+const quickActions = [
+  ["Leggere le comunicazioni", "#comunicazioni"],
+  ["Vedere gli appuntamenti", "#appuntamenti"],
+  ["Trovare un documento", "#documenti"],
+  ["Proporre un tema", "#partecipa"],
 ];
 
-const committees = [
-  { name: "I.C. Dante Alighieri", detail: "Il comitato delle famiglie dell'Istituto Comprensivo Dante Alighieri.", href: "#dante", number: "01" },
-  { name: "I.C. Manzoni", detail: "Il comitato delle famiglie dell'Istituto Comprensivo Manzoni.", href: "#manzoni", number: "02" },
-  { name: "Rescaldina", detail: "Il coordinamento che mette in comune i temi del territorio.", href: "#rescaldina", number: "03" },
+const notices = [
+  { scope: "Rescaldina", type: "Comunicazione", title: "Nasce il coordinamento dei Comitati Genitori", text: "Uno spazio comune per costruire proposte sui temi che riguardano le famiglie e il territorio." },
+  { scope: "Tutti i comitati", type: "Documenti", title: "I regolamenti condivisi", text: "Consulta i testi che definiscono partecipazione, ruoli e funzionamento dei comitati." },
+  { scope: "Comune e scuole", type: "Percorso", title: "Verso il protocollo d'intesa", text: "Il confronto con il Comune prende forma in un quadro semplice e aperto alla collaborazione." },
 ];
 
 const topics = [
-  "Partecipazione delle famiglie",
-  "Inclusione e integrazione",
-  "Comunicazione e informazione",
-  "Attività educative, culturali e sportive",
-  "Collaborazione con scuola e territorio",
-  "Supporto alle difficoltà del contesto scolastico",
+  "Partecipazione delle famiglie", "Inclusione e integrazione", "Comunicazione e informazione",
+  "Attività educative, culturali e sportive", "Collaborazione con scuola e territorio",
+  "Supporto alle difficoltà nel contesto scolastico",
+];
+
+const documents = [
+  ["Regolamento Comitato Genitori Rescaldina", "Coordinamento territoriale"],
+  ["Regolamento del Comitato di Istituto", "Dante Alighieri e Manzoni"],
+  ["Protocollo d'intesa con il Comune", "Documento in lavorazione"],
 ];
 
 function BrandMark() {
   return <span className="brand-mark" aria-hidden="true"><span className="mark-piece mark-piece-one" /><span className="mark-piece mark-piece-two" /><span className="mark-piece mark-piece-three" /></span>;
 }
 
+function Arrow() { return <span aria-hidden="true">↗</span>; }
+
 export default function Home() {
   return (
-    <main>
+    <main id="home">
       <header className="site-header">
         <a className="brand" href="#home" aria-label="Comitato Genitori Rescaldina, torna alla home">
-          <BrandMark />
-          <span className="brand-copy"><span>Comitato Genitori</span><strong>Rescaldina</strong></span>
+          <BrandMark /><span className="brand-copy"><span>Comitato Genitori</span><strong>Rescaldina</strong></span>
         </a>
         <nav className="main-nav" aria-label="Navigazione principale">
-          <a href="#comitato">Chi siamo</a><a href="#comunicazioni">Comunicazioni</a><a href="#comitati">I comitati</a><a href="#documenti">Documenti</a>
+          <a href="#comunicazioni">Comunicazioni</a><a href="#appuntamenti">Appuntamenti</a><a href="#comitati">I comitati</a><a href="#documenti">Documenti</a>
         </nav>
-        <a className="header-cta" href="#partecipa">Partecipa <span aria-hidden="true">↗</span></a>
+        <a className="header-cta" href="#partecipa">Partecipa <Arrow /></a>
+        <details className="mobile-menu">
+          <summary aria-label="Apri il menu"><span /><span /><span /></summary>
+          <nav aria-label="Navigazione mobile"><a href="#comunicazioni">Comunicazioni</a><a href="#appuntamenti">Appuntamenti</a><a href="#comitati">I comitati</a><a href="#documenti">Documenti</a><a href="#partecipa">Partecipa</a></nav>
+        </details>
       </header>
 
-      <section className="hero" id="home">
+      <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow"><span /> Una rete di famiglie, una voce comune</p>
-          <h1>Insieme per la scuola.</h1>
-          <p className="hero-intro">Il Comitato Genitori Rescaldina collega le famiglie dell&apos;I.C. Dante Alighieri e dell&apos;I.C. Manzoni per partecipare, condividere idee e collaborare sui temi che riguardano il territorio.</p>
-          <div className="hero-actions"><a className="button button-primary" href="#comitato">Scopri il Comitato <span aria-hidden="true">↘</span></a><a className="button button-secondary" href="#comunicazioni">Leggi le comunicazioni</a></div>
-          <div className="hero-meta"><span className="meta-line" /><span>Due istituti, un coordinamento aperto alle famiglie.</span></div>
+          <p className="eyebrow">Dante Alighieri · Manzoni · Rescaldina</p>
+          <h1>Comitato Genitori Rescaldina</h1>
+          <p className="hero-intro">Famiglie che partecipano, si coordinano e costruiscono proposte per la scuola e il territorio.</p>
+          <div className="hero-actions"><a className="button button-primary" href="#comitati">Scopri come funziona <Arrow /></a><a className="button button-secondary" href="#partecipa">Partecipa</a></div>
         </div>
-        <div className="hero-art" aria-label="Tre forme che rappresentano i comitati coordinati">
-          <div className="art-caption">Tre identità<br /><strong>in dialogo</strong></div><div className="art-ring" />
-          <div className="art-piece art-piece-green"><span /></div><div className="art-piece art-piece-blue"><span /></div><div className="art-piece art-piece-yellow"><span /></div>
-          <div className="art-label art-label-one">Dante</div><div className="art-label art-label-two">Manzoni</div><div className="art-label art-label-three">Rescaldina</div>
+        <div className="hero-visual" aria-label="Il coordinamento unisce i comitati Dante Alighieri e Manzoni">
+          <div className="visual-intro"><span>Una rete locale</span><strong>Due scuole.<br />Una voce comune.</strong></div>
+          <div className="visual-school visual-dante"><span>I.C.</span><strong>Dante<br />Alighieri</strong></div>
+          <div className="visual-school visual-manzoni"><span>I.C.</span><strong>Manzoni</strong></div>
+          <div className="visual-center"><BrandMark /><span>Coordinamento</span><strong>Rescaldina</strong></div>
         </div>
       </section>
 
-      <section className="section section-news" id="comunicazioni">
-        <div className="section-heading"><div><p className="eyebrow"><span /> In evidenza</p><h2>Le cose che<br /><em>stanno accadendo.</em></h2></div><a className="text-link" href="#calendario">Vai al calendario <span aria-hidden="true">↗</span></a></div>
-        <div className="notice-grid">{notices.map((notice) => <article className={`notice notice-${notice.tone}`} key={notice.title}><div className="notice-top"><span>{notice.type}</span><span aria-hidden="true">↗</span></div><h3>{notice.title}</h3><p>{notice.text}</p><a href="#documenti">Approfondisci <span aria-hidden="true">→</span></a></article>)}</div>
+      <section className="quick-access" aria-labelledby="quick-title">
+        <h2 id="quick-title">Cosa vuoi fare?</h2>
+        <div className="quick-links">{quickActions.map(([label, href], index) => <a href={href} key={label}><span>0{index + 1}</span><strong>{label}</strong><Arrow /></a>)}</div>
       </section>
 
-      <section className="section intro-band" id="comitato">
-        <div className="intro-number">01</div><div className="intro-content"><p className="eyebrow eyebrow-light"><span /> Chi siamo</p><h2>Una comunità che<br /><em>si ascolta.</em></h2><p>Tutti i genitori possono partecipare, intervenire e formulare proposte. Il coordinamento raccoglie le esigenze dei comitati di istituto e costruisce decisioni comuni, mantenendo chiara l&apos;identità di ciascuna scuola.</p><a className="button button-light" href="#partecipa">Come partecipare <span aria-hidden="true">↘</span></a></div><div className="intro-quote">“<br /><span>La scuola è anche<br />la nostra voce.</span>”</div>
+      <section className="section communications" id="comunicazioni">
+        <div className="section-heading"><div><p className="eyebrow">Da sapere</p><h2>Ultime comunicazioni</h2></div><a className="text-link" href="#comunicazioni">Vedi tutte <Arrow /></a></div>
+        <div className="notice-list">{notices.map((notice, index) => <article className="notice" key={notice.title}><div className="notice-index">0{index + 1}</div><div className="notice-meta"><span>{notice.scope}</span><span>{notice.type}</span></div><div className="notice-copy"><h3>{notice.title}</h3><p>{notice.text}</p></div><a href="#documenti" aria-label={`Approfondisci: ${notice.title}`}><Arrow /></a></article>)}</div>
       </section>
 
-      <section className="section committees-section" id="comitati">
-        <div className="section-heading section-heading-compact"><div><p className="eyebrow"><span /> La nostra struttura</p><h2>Tre comitati.<br /><em>Un punto d&apos;incontro.</em></h2></div><p className="heading-aside">Ogni istituto conserva il proprio spazio. Rescaldina coordina ciò che riguarda tutti.</p></div>
-        <div className="committee-grid">{committees.map((committee) => <a className="committee-item" href={committee.href} key={committee.name}><span className="committee-number">{committee.number}</span><span className="committee-name">{committee.name}</span><span className="committee-detail">{committee.detail}</span><span className="committee-arrow" aria-hidden="true">↗</span></a>)}</div>
+      <section className="about-band" id="comitati">
+        <div className="about-copy"><p className="eyebrow eyebrow-light">Come siamo organizzati</p><h2>Tre identità,<br />responsabilità chiare.</h2><p>I comitati di istituto affrontano le questioni interne alle singole scuole. Il Comitato Genitori Rescaldina li coinvolge, coordina le decisioni comuni e si interfaccia con scuole, Comune e territorio.</p></div>
+        <div className="structure" aria-label="Struttura dei comitati">
+          <div className="structure-central"><span>Coordinamento territoriale</span><strong>Comitato Genitori<br />Rescaldina</strong><p>La sede delle decisioni comuni</p></div><div className="structure-line" aria-hidden="true" />
+          <div className="structure-schools"><a href="#dante"><span>Comitato di istituto</span><strong>I.C. Dante Alighieri</strong><Arrow /></a><a href="#manzoni"><span>Comitato di istituto</span><strong>I.C. Manzoni</strong><Arrow /></a></div>
+        </div>
       </section>
 
-      <section className="section topics-section" id="documenti">
-        <div className="topics-title"><p className="eyebrow"><span /> Temi comuni</p><h2>Su cosa<br /><em>lavoriamo.</em></h2><p>Il confronto parte dalle esperienze quotidiane delle famiglie e diventa proposta.</p></div>
-        <div className="topics-list">{topics.map((topic, index) => <a href="#partecipa" key={topic}><span>{String(index + 1).padStart(2, "0")}</span><strong>{topic}</strong><span className="topic-arrow" aria-hidden="true">↗</span></a>)}</div>
+      <section className="section topics-section">
+        <div className="topics-intro"><p className="eyebrow">Le priorità</p><h2>Su cosa lavoriamo</h2><p>Le esperienze quotidiane delle famiglie diventano confronto, collaborazione e proposta.</p></div>
+        <div className="topics-list">{topics.map((topic, index) => <a href="#partecipa" key={topic}><span>0{index + 1}</span><strong>{topic}</strong><Arrow /></a>)}</div>
       </section>
 
-      <section className="section calendar-strip" id="calendario"><div><p className="eyebrow"><span /> Prossimamente</p><h2>Il calendario<br /><em>prende forma.</em></h2></div><div className="calendar-note"><span className="calendar-icon" aria-hidden="true">✦</span><div><strong>Incontri, tavoli e iniziative</strong><p>Qui troverai le prossime occasioni per incontrarci e partecipare.</p></div><a href="#partecipa" aria-label="Segnala un appuntamento">↗</a></div></section>
+      <section className="appointment-band" id="appuntamenti">
+        <div><p className="eyebrow">Prossimi appuntamenti</p><h2>Il calendario<br />del Comitato</h2></div>
+        <div className="appointment-card"><div className="appointment-status"><span /> Calendario in aggiornamento</div><h3>Incontri, tavoli di confronto e iniziative per le famiglie</h3><p>Le nuove date verranno pubblicate qui e condivise attraverso i canali del Comitato.</p><a className="text-link" href="#partecipa">Resta aggiornato <Arrow /></a></div>
+      </section>
 
-      <section className="section participate-section" id="partecipa"><div className="participate-copy"><p className="eyebrow eyebrow-light"><span /> Partecipa</p><h2>La tua idea<br /><em>ha spazio qui.</em></h2><p>Puoi seguire le comunicazioni, partecipare agli incontri o proporre un tema al Comitato.</p></div><div className="participate-actions"><a className="action-link" href="#comunicazioni"><span>01</span> Segui le comunicazioni <b>↗</b></a><a className="action-link" href="#comitati"><span>02</span> Trova il tuo comitato <b>↗</b></a><a className="action-link" href="#contatti"><span>03</span> Contattaci <b>↗</b></a></div></section>
+      <section className="section documents-section" id="documenti">
+        <div className="documents-heading"><p className="eyebrow">Documenti</p><h2>Testi utili,<br />facili da trovare.</h2><p>Regolamenti, accordi e materiali condivisi in un unico spazio.</p></div>
+        <div className="document-list">{documents.map(([title, meta], index) => <a href="#contatti" key={title}><span className="document-type">PDF</span><span><strong>{title}</strong><small>{meta}</small></span><span className="document-arrow"><Arrow /></span><span className="document-number">0{index + 1}</span></a>)}</div>
+      </section>
 
-      <footer className="site-footer" id="contatti"><div className="footer-brand"><BrandMark /><div><strong>Comitato Genitori</strong><span>Rescaldina</span></div></div><p>Un coordinamento tra le famiglie dell&apos;I.C. Dante Alighieri e dell&apos;I.C. Manzoni.</p><div className="footer-links"><a href="#home">Torna su ↑</a><a href="#partecipa">Partecipa</a></div></footer>
+      <section className="participate-section" id="partecipa">
+        <div className="participate-copy"><p className="eyebrow eyebrow-light">Partecipa</p><h2>Il Comitato inizia dall&apos;ascolto.</h2><p>Tutti i genitori possono partecipare, intervenire e formulare proposte.</p></div>
+        <div className="participate-links"><a className="whatsapp-link" href="#contatti"><span>Canale principale</span><strong>Community WhatsApp</strong><Arrow /></a><a href="#appuntamenti"><span>Incontri</span><strong>Partecipa al prossimo appuntamento</strong><Arrow /></a><a href="#contatti"><span>Proposte</span><strong>Scrivi al Comitato</strong><Arrow /></a></div>
+      </section>
+
+      <footer className="site-footer" id="contatti"><div className="footer-brand"><BrandMark /><div><strong>Comitato Genitori</strong><span>Rescaldina</span></div></div><p>Il coordinamento delle famiglie dell&apos;I.C. Dante Alighieri e dell&apos;I.C. Manzoni.</p><div className="footer-links"><a href="#home">Torna su ↑</a><a href="#partecipa">Partecipa</a></div></footer>
     </main>
   );
 }
