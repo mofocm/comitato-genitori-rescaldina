@@ -15,6 +15,7 @@ const PORT = Number(process.env.TEST_PORT ?? 3123);
 
 let server;
 let html;
+let privacyHtml;
 
 before(async () => {
   // vinext produce un worker SSR, non HTML statico: la pagina va chiesta al server.
@@ -30,6 +31,9 @@ before(async () => {
       const res = await fetch(`http://localhost:${PORT}/`);
       if (res.ok) {
         html = await res.text();
+        const privacy = await fetch(`http://localhost:${PORT}/privacy`);
+        assert.ok(privacy.ok, "La pagina privacy non risponde.");
+        privacyHtml = await privacy.text();
         return;
       }
     } catch {
@@ -106,21 +110,39 @@ test("l'anteprima social è completa e usa URL assoluti", () => {
   );
 });
 
-test("nessun documento è presentato come approvato o scaricabile", () => {
+test("i due regolamenti approvati sono PDF scaricabili, il protocollo resta in lavorazione", async () => {
   const html = renderedHtml();
 
-  // I regolamenti sono bozze condivise finché non c'è approvazione collegiale.
-  // Un badge "PDF" o un link a un file affermerebbe il contrario.
-  assert.doesNotMatch(
-    html,
-    /class="document-type"/,
-    'Il badge "PDF" è tornato: promette un file che non esiste.',
-  );
-  assert.doesNotMatch(
-    html,
-    /href="[^"]*\.pdf"/i,
-    "C'è un link a un PDF: verificare che il file esista davvero prima di pubblicarlo.",
-  );
+  const pdfLinks = [...html.matchAll(/href="([^"]+\.pdf)"/gi)].map((m) => m[1]);
+  assert.deepEqual(pdfLinks, [
+    "/documenti/regolamento-comitato-genitori-rescaldina.pdf",
+    "/documenti/regolamento-comitato-genitori-istituto.pdf",
+  ]);
+  assert.equal((html.match(/>Approvato</g) ?? []).length, 2);
+  assert.match(html, /Protocollo d.intesa con il Comune/);
+  assert.equal((html.match(/>In lavorazione</g) ?? []).length, 1);
+
+  for (const href of pdfLinks) {
+    const response = await fetch(`http://localhost:${PORT}${href}`);
+    assert.ok(response.ok, `${href} non è scaricabile.`);
+    const signature = new TextDecoder().decode((await response.arrayBuffer()).slice(0, 5));
+    assert.equal(signature, "%PDF-", `${href} non contiene un PDF valido.`);
+  }
+});
+
+test("dominio, recapito e informativa privacy sono pubblicati", () => {
+  const html = renderedHtml();
+  assert.match(html, /https:\/\/comitatogenitorirescaldina\.it\/anteprima-social\.png/);
+  assert.match(html, /mailto:info@comitatogenitorirescaldina\.it/);
+  assert.match(html, /href="\/privacy"/);
+  assert.match(privacyHtml, /Presidente pro tempore del Comitato Genitori Rescaldina/);
+  assert.match(privacyHtml, /non utilizza cookie di profilazione/);
+});
+
+test("la Community WhatsApp non viene presentata come già disponibile", () => {
+  const html = renderedHtml();
+  assert.match(html, /Community WhatsApp — prossimamente/);
+  assert.doesNotMatch(html, /href="https:\/\/(chat\.)?whatsapp\.com/i);
 });
 
 test("non vengono annunciate comunicazioni o date non confermate", () => {

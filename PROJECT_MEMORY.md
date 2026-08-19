@@ -1,6 +1,6 @@
 # Memoria del progetto - Comitato Genitori Rescaldina
 
-Ultimo aggiornamento: 19 agosto 2026 (sera — audit, testi approvati, loghi installati, DM Sans, menu mobile, favicon 16 px, primo commit del branch)
+Ultimo aggiornamento: 20 agosto 2026 (regolamenti approvati, PDF e privacy pubblicati, dominio IONOS attivo, verifiche finali completate)
 
 Questa è la memoria persistente e canonica del progetto. Va letta prima di apportare modifiche e aggiornata quando una decisione viene approvata, quando cambia lo stato del sito o quando viene risolto uno dei punti aperti.
 
@@ -76,12 +76,17 @@ Le fonti collaborative aggiornate sono:
 - Regolamento Comitato Genitori Rescaldina: https://docs.google.com/document/d/1VAjT9kW1wVxU4615LXFbQA-iMclNXjT3dW9EYdnDqMk/edit
 - Regolamento Comitato Genitori di Istituto: https://docs.google.com/document/d/1meGjyz0jr84GvBVHMs_iWO88PjX9PCnIW6vfYUOm8Mk/edit
 
-I Google Docs sono le fonti prevalenti e collaborative. Le copie Markdown locali sono fotografie di riferimento e devono essere riallineate dopo modifiche sostanziali ai documenti online:
+I due regolamenti sono stati confermati come approvati il 20 agosto 2026. I Google Docs restano le fonti prevalenti e collaborative. Le copie Markdown locali sono fotografie di riferimento e devono essere riallineate dopo modifiche sostanziali ai documenti online:
 
 - `docs/regolamento-rescaldina-snapshot.md`;
 - `docs/regolamento-istituto-bozza-consolidata.md`.
 
-Prima di pubblicare qualsiasi documento come definitivo occorre verificarne l'approvazione collegiale. Non presentare bozze di lavoro come testi approvati.
+Le copie PDF approvate e pubblicate sono:
+
+- `public/documenti/regolamento-comitato-genitori-rescaldina.pdf`;
+- `public/documenti/regolamento-comitato-genitori-istituto.pdf`.
+
+Il regolamento uniforme di istituto mantiene il segnaposto `[nome]` presente nel documento approvato. Non sostituirlo senza una nuova decisione collegiale. Il protocollo d'intesa resta in lavorazione e non va presentato come approvato.
 
 ## Comunicazione
 
@@ -219,9 +224,12 @@ I file in `public/` restano le copie usate dal sito. Nella cartella superiore re
 - Il sito è renderizzato sul server. L'**unica** eccezione è `site/app/MobileMenu.tsx`, un componente `"use client"` isolato: nessun altro JavaScript di interazione. Deciso il 19 agosto 2026; scartato lo `<script>` inline nel layout. Se serve altra interattività, aggiungere componenti client isolati, non script nel layout.
 - Il pannello del menu usa l'attributo `hidden`. La regola `.mobile-menu nav[hidden] { display:none; }` è necessaria: il `display:grid` che la precede vincerebbe su `hidden` e lascerebbe il pannello visibile a menu chiuso.
 - Sito statico/pubblico, senza CMS, database o autenticazione attivi.
-- URL pubblico attuale: https://comitato-genitori-rescaldina.mofocm.chatgpt.site
+- URL pubblico canonico: https://comitatogenitorirescaldina.it/
 - Dominio acquistato su IONOS: `comitatogenitorirescaldina.it`.
-- Il dominio personalizzato non è ancora collegato al sito pubblico.
+- Hosting attivo su IONOS Hosting Plus, progetto `0429ccfb-c68b-4582-9f5f-a6da6318d938`, directory `/public/static`.
+- Sia `comitatogenitorirescaldina.it` sia `www.comitatogenitorirescaldina.it` sono associati alla stessa directory. `.htaccess` forza HTTP e `www` verso `https://comitatogenitorirescaldina.it/`.
+- La pubblicazione IONOS usa `npm run build:static`, che esporta in `dist/static`. Non caricare solo `index.html`: una nuova build può cambiare gli hash degli asset in `_next/static/`.
+- Recapito pubblico attivo: `info@comitatogenitorirescaldina.it`.
 - Esiste un server MCP IONOS separato per questo account, identificabile dagli strumenti con prefisso `ionos_comitato`.
 - Non salvare token, PAT, credenziali o segreti nei file del progetto.
 
@@ -231,10 +239,11 @@ Aggiornato il 19 agosto 2026, sul branch `contenuti-e-accessibilita`.
 
 - Le comunicazioni dimostrative sono state **rimosse**. La sezione dichiara «Nessuna comunicazione pubblicata al momento».
 - Il calendario dichiara che è in aggiornamento e non inventa date.
-- I documenti **non sono più link** e non portano più il badge PDF: mostrano lo stato reale (Bozza, In lavorazione).
-- La Community WhatsApp è indicata come «in attivazione», non è un link.
-- Non esiste ancora un recapito pubblico: ogni rimando a contatti inesistenti è stato tolto.
-- Non pubblicare nomi, email, numeri telefonici, link WhatsApp o date senza conferma dell'utente.
+- I due regolamenti sono link PDF reali e mostrano lo stato **Approvato**. Il protocollo mostra **In lavorazione** e non è un link.
+- La Community WhatsApp è indicata come «prossimamente» e non è un link.
+- Il recapito pubblico è `info@comitatogenitorirescaldina.it`.
+- Esiste la pagina `/privacy/`. Il titolare del trattamento è indicato come il Presidente pro tempore del Comitato Genitori Rescaldina; il sito non usa moduli, profilazione o strumenti di analisi e nei controlli HTTP non ha impostato cookie.
+- Non pubblicare nomi, numeri telefonici, link WhatsApp o date senza conferma dell'utente.
 
 Testi approvati il 19 agosto 2026, dopo tre revisioni. Regola terminologica da rispettare ovunque:
 
@@ -263,16 +272,23 @@ La home attuale conserva comunicazioni, temi e documenti come array in `site/app
 
 ## Priorità aperte
 
-Stato al 20 agosto 2026. Il branch `contenuti-e-accessibilita` non è ancora unito a `main`: contiene i testi approvati, le correzioni di accessibilità, i metadati social e i test. Build verde, lint pulito, 10 test su 10.
+Stato al 20 agosto 2026. Il branch `contenuti-e-accessibilita` non è ancora unito a `main`. Lint pulito, build ed esportazione statica verdi, 12 test su 12.
 
-1. Revisionare collegialmente i testi dei due regolamenti e del protocollo d'intesa. I regolamenti sono la fonte preminente per i contenuti organizzativi del sito. I due istituti non hanno Consigli di intersezione: composizione, voto e percorso di ingresso citano quindi soltanto i Consigli di classe e di interclasse, oltre al Consiglio di Istituto dove previsto.
-2. Definire architettura e link della Community WhatsApp.
-3. Collegare PDF reali e **un recapito confermato**: senza, le FAQ non possono rispondere a «come vi contatto».
-4. Rendere aggiornabili comunicazioni, appuntamenti e documenti anche da non tecnici. Opzione raccomandata: file Markdown modificati dall'interfaccia web di GitHub. **Da verificare prima**: che OpenAI Sites ripubblichi in automatico da GitHub; altrimenti Cloudflare Pages, stesso stack e stesso costo.
-5. Collegare `comitatogenitorirescaldina.it`. Fino ad allora **non diffondere il link `.chatgpt.site`** nei gruppi: le anteprime restano in cache per anni. E non impostare `canonical` sul dominio finale prima che risolva.
-6. Completare pagine dedicate quando arriverà la prima comunicazione reale. Il momento della rottura non è un numero di sezioni: è quando qualcuno vorrà condividere **una singola comunicazione** su WhatsApp, perché un'ancora non ha metadati propri e l'anteprima mostrerebbe sempre la home.
-7. **Privacy prima del lancio**: manca l'informativa e va individuato il titolare del trattamento verificando chi determina concretamente finalità e mezzi dei trattamenti collegati al sito. L'assenza di personalità giuridica non esclude automaticamente che un comitato possa essere qualificato come titolare. Prima di redigere l'informativa vanno inoltre verificati sul dominio definitivo hosting, log, cookie e servizi effettivamente attivi, senza attribuire preventivamente cookie o ruoli a soggetti non ancora accertati.
-8. Controllo finale di accessibilità, SEO e prestazioni prima del lancio.
+1. Definire architettura, amministratori e link della Community WhatsApp; fino ad allora il sito deve continuare a indicarla come «prossimamente».
+2. Rendere aggiornabili comunicazioni, appuntamenti e documenti anche da non tecnici. Conservare il sito statico e non introdurre database o CMS senza approvazione.
+3. Completare pagine dedicate quando arriverà la prima comunicazione reale, così ogni notizia potrà avere URL e anteprima WhatsApp propri.
+4. Finalizzare e approvare il protocollo d'intesa con il Comune.
+5. Valutare il merge del branch in `main` dopo revisione collegiale del diff pubblicato.
+
+Controlli eseguiti sul dominio reale il 20 agosto 2026:
+
+- viewport 390x844 e 1440x900: nessun overflow, nessuna immagine rotta, hero e navigazione corretti;
+- menu mobile: apertura, chiusura e navigazione a `#documenti` verificate;
+- landmark: `banner`, `main` e `contentinfo` di primo livello, un solo `main`;
+- contrasto: 162 elementi di testo controllati, nessuna violazione AA rilevata;
+- link: nessuna ancora interna morta, PDF e privacy raggiungibili;
+- HTTP: HTTPS forzato, `www` reindirizzato al dominio canonico, nessun `Set-Cookie` rilevato;
+- Lighthouse mobile finale: prestazioni 87, accessibilità 100, buone pratiche 100, SEO 100; FCP 2,1 s, LCP 3,3 s, CLS 0, TBT 200 ms. Il punteggio prestazioni ha oscillato fra 87 e 96 tra esecuzioni simulate.
 
 Non rientra negli obblighi della normativa italiana sull'accessibilità: non è PA, non ha personalità giuridica, non ha fatturato, non svolge attività economica. La valutazione cambierebbe se il sito venisse ospitato o co-brandizzato dai due Istituti, che invece sono soggetti obbligati.
 
@@ -291,3 +307,6 @@ Non rientra negli obblighi della normativa italiana sull'accessibilità: non è 
 - 19 agosto 2026: branch `contenuti-e-accessibilita` committato (`6f881c8`, 15 file) e corretto (`e99fc6d`: Consigli di intersezione, «La sede del coordinamento e delle decisioni»). Dopo la conferma che i due istituti non hanno Consigli di intersezione e che i regolamenti sono la fonte preminente, il riferimento all'intersezione è stato rimosso dal sito. Sorgenti dei loghi, strumenti, `docs/` e questa memoria spostati dentro `site/`, unico repository git.
 - 19 agosto 2026: `header` e `footer` spostati fuori da `main`. Verificato per esecuzione che i ruoli `banner`, `main` e `contentinfo` risultino landmark di primo livello a 1440 e 390 px, con header ancora `sticky`, nessuna ancora morta e menu mobile funzionante. Aggiunto un test che impedisce il ritorno del difetto. Catena della favicon bloccata a versioni esatte.
 - 20 agosto 2026: riallineati i testi del sito ai due regolamenti prevalenti. La partecipazione libera è attribuita alle riunioni dei Comitati di Istituto; il coordinamento Rescaldina resta composto dai dodici membri e dagli eventuali invitati. Rimossa la regola non approvata sui casi individuali, corretto il percorso di ingresso e rese non interattive le priorità finché non esiste un canale reale per proporle. Corretta anche la premessa sul titolare del trattamento.
+- 20 agosto 2026: confermata l'approvazione dei due regolamenti, esportati e pubblicati i PDF; aggiunti recapito `info@comitatogenitorirescaldina.it`, pagina privacy, `robots.txt`, `sitemap.xml` e stato prudente della Community WhatsApp.
+- 20 agosto 2026: aggiunta l'esportazione statica riproducibile con `npm run build:static`; pubblicato il sito su IONOS Hosting Plus in `/public/static`; associati dominio principale e `www`; configurati i reindirizzamenti a HTTPS e al dominio canonico.
+- 20 agosto 2026: verifiche reali concluse su mobile e desktop. Lint pulito, 12 test su 12, nessun errore browser, Lighthouse mobile 87/100/100/100 e controlli HTTP positivi per home, privacy, robots, sitemap e PDF.

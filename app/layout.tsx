@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 // Unico punto di verità per l'URL pubblico del sito.
-// Quando il dominio comitatogenitorirescaldina.it verrà collegato, si cambia solo questa riga.
-const SITE_URL = "https://comitato-genitori-rescaldina.mofocm.chatgpt.site";
+const SITE_URL = "https://comitatogenitorirescaldina.it";
 
 const TITLE = "Comitato Genitori Rescaldina";
 const DESCRIPTION =
@@ -13,6 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
+  alternates: { canonical: "/" },
   icons: {
     // Solo l'ICO. Dichiarare anche l'SVG lo renderebbe candidato a ogni misura:
     // l'ordine dei <link> non vincola la scelta, che considera formato e sizes.

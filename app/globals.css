@@ -134,14 +134,16 @@ h2 { margin-bottom:22px; color:var(--navy); font-size:52px; font-weight:600; let
 .appointment-card p { max-width:640px; margin-bottom:26px; color:var(--muted); font-size:14px; line-height:1.55; }
 
 .documents-section { display:grid; grid-template-columns:.75fr 1.25fr; gap:100px; }
-/* I documenti non sono link finché non esiste un file: mostrano lo stato reale del testo. */
-.document { min-height:96px; padding:20px 0; display:grid; grid-template-columns:118px minmax(0,1fr); align-items:center; gap:18px; border-bottom:1px solid var(--line); }
+.document { min-height:96px; padding:20px 0; display:grid; grid-template-columns:118px minmax(0,1fr) 24px; align-items:center; gap:18px; border-bottom:1px solid var(--line); }
 .document-state { justify-self:start; padding:6px 10px; color:#fff; border-radius:3px; font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
-.state-draft { background:var(--navy); }
+.state-approved { background:var(--navy); }
 .state-wip { background:var(--muted); }
 .document-copy { display:grid; gap:6px; }
 .document-list strong { color:var(--navy); font-size:16px; }
 .document-list small { color:var(--muted); font-size:13px; }
+.document-download { transition:background .2s ease; }
+.document-download:hover { background:rgba(255,253,249,.72); }
+.document-download>span:last-child { color:var(--coral-text); font-size:20px; }
 
 .participate-section { width:100%; display:grid; grid-template-columns:minmax(0,.85fr) minmax(520px,1.15fr); gap:100px; padding:92px max(32px,calc((100% - 1320px)/2)); color:#fff; background:var(--navy-deep); }
 .participate-copy h2 { color:#fff; }
@@ -163,6 +165,20 @@ h2 { margin-bottom:22px; color:var(--navy); font-size:52px; font-weight:600; let
 .footer-brand .brand-mark { width:32px; transform:scale(.75); transform-origin:left center; }
 .site-footer p { margin:0; line-height:1.5; }
 .footer-links { display:flex; gap:20px; color:var(--navy); font-weight:700; }
+
+.privacy-header { grid-template-columns:1fr auto; }
+.legal-page { width:min(1120px,calc(100% - 64px)); margin:0 auto; display:grid; grid-template-columns:.72fr 1.28fr; gap:100px; padding:92px 0 110px; }
+.legal-heading { position:sticky; top:116px; align-self:start; }
+.legal-heading h1 { margin-bottom:22px; font-size:58px; line-height:1; }
+.legal-heading>p:not(.eyebrow) { max-width:410px; margin-bottom:18px; color:var(--muted); font-size:17px; line-height:1.55; }
+.legal-heading small { color:var(--muted); font-size:12px; }
+.legal-content { max-width:660px; }
+.legal-content h2 { margin:34px 0 10px; color:var(--navy); font-size:22px; line-height:1.25; }
+.legal-content h2:first-child { margin-top:0; }
+.legal-content p { margin-bottom:14px; font-size:16px; line-height:1.68; }
+.legal-content a { color:var(--navy); font-weight:700; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+.legal-note { margin-top:38px; padding-top:24px; border-top:1px solid var(--line); color:var(--muted); }
+.legal-footer { grid-template-columns:1fr auto; }
 
 @media (max-width:1040px) {
   .site-header { grid-template-columns:1fr auto auto; }
@@ -188,6 +204,8 @@ h2 { margin-bottom:22px; color:var(--navy); font-size:52px; font-weight:600; let
   .topics-section,.documents-section { grid-template-columns:.8fr 1.2fr; gap:55px; }
   .prose-section,.faq-section { grid-template-columns:1fr; gap:40px; }
   .prose,.faq-list { max-width:none; }
+  .legal-page { grid-template-columns:1fr; gap:48px; }
+  .legal-heading { position:static; }
 }
 
 @media (max-width:700px) {
@@ -221,6 +239,9 @@ h2 { margin-bottom:22px; color:var(--navy); font-size:52px; font-weight:600; let
   .prose h3 { font-size:20px; }
   .institute-title { padding-top:22px; }
   .document { grid-template-columns:1fr; gap:10px; }
+  .document-download { grid-template-columns:1fr 22px; }
+  .document-download .document-state,.document-download .document-copy { grid-column:1; }
+  .document-download>span:last-child { grid-column:2; grid-row:1/3; }
   .about-band,.appointment-band,.participate-section { padding-left:20px; padding-right:20px; }
   .about-band { grid-template-columns:1fr; gap:46px; padding-top:72px; padding-bottom:72px; }
   .structure-schools { grid-template-columns:1fr; }
@@ -232,6 +253,9 @@ h2 { margin-bottom:22px; color:var(--navy); font-size:52px; font-weight:600; let
   .participate-links .whatsapp-link { padding:12px; }
   .site-footer { min-height:0; grid-template-columns:1fr; gap:18px; padding:30px 0; }
   .footer-links { justify-content:space-between; }
+  .legal-page { width:calc(100% - 40px); padding:64px 0 76px; }
+  .legal-heading h1 { font-size:43px; }
+  .legal-footer { grid-template-columns:1fr; }
 }
 
 @media (max-width:390px) {

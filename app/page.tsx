@@ -24,9 +24,23 @@ const topics = [
 ];
 
 const documents = [
-  ["Regolamento Comitato Genitori Rescaldina", "Coordinamento territoriale", "Bozza"],
-  ["Regolamento del Comitato di Istituto", "Dante Alighieri e Manzoni", "Bozza"],
-  ["Protocollo d'intesa con il Comune", "Coordinamento e Amministrazione comunale", "In lavorazione"],
+  {
+    title: "Regolamento Comitato Genitori Rescaldina",
+    meta: "Coordinamento territoriale · PDF, 5 pagine",
+    state: "Approvato",
+    href: "/documenti/regolamento-comitato-genitori-rescaldina.pdf",
+  },
+  {
+    title: "Regolamento del Comitato di Istituto",
+    meta: "Testo comune a Dante Alighieri e Manzoni · PDF, 4 pagine",
+    state: "Approvato",
+    href: "/documenti/regolamento-comitato-genitori-istituto.pdf",
+  },
+  {
+    title: "Protocollo d'intesa con il Comune",
+    meta: "Coordinamento e Amministrazione comunale",
+    state: "In lavorazione",
+  },
 ];
 
 const faq = [
@@ -44,6 +58,8 @@ const faq = [
     "Il Comitato può raccogliere difficoltà, esigenze e problematiche emerse nel contesto scolastico e favorirne la corretta rappresentazione ai soggetti competenti. Non si sostituisce però ai docenti, al Dirigente scolastico o agli organi collegiali."],
   ["Come propongo un'iniziativa?",
     "Portandola a una riunione, oppure segnalandola al Coordinatore del comitato del proprio istituto. Le proposte vengono trasmesse al Comitato Genitori Rescaldina."],
+  ["Come vi contatto?",
+    "Puoi scrivere a info@comitatogenitorirescaldina.it. Il messaggio verrà letto e indirizzato alla persona più adatta a rispondere."],
 ];
 
 function BrandMark() {
@@ -57,7 +73,7 @@ export default function Home() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="#home" aria-label="Comitato Genitori Rescaldina, torna alla home">
+        <a className="brand" href="#home">
           <BrandMark /><span className="brand-copy"><span>Comitato Genitori</span><strong>Rescaldina</strong></span>
         </a>
         <nav className="main-nav" aria-label="Navigazione principale">
@@ -211,20 +227,26 @@ export default function Home() {
 
         <section className="section documents-section" id="documenti">
           <div className="documents-heading"><p className="eyebrow">Documenti</p><h2>Testi utili,<br />facili da trovare.</h2><p>Regolamenti e accordi del Comitato, con lo stato in cui si trovano.</p></div>
-          <div className="document-list">{documents.map(([title, meta, state]) => <div className="document" key={title}><span className={`document-state state-${state === "Bozza" ? "draft" : "wip"}`}>{state}</span><span className="document-copy"><strong>{title}</strong><small>{meta}</small></span></div>)}</div>
+          <div className="document-list">{documents.map((document) => {
+            const content = <><span className={`document-state state-${document.state === "Approvato" ? "approved" : "wip"}`}>{document.state}</span><span className="document-copy"><strong>{document.title}</strong><small>{document.meta}</small></span>{document.href && <Arrow />}</>;
+            return document.href
+              ? <a className="document document-download" href={document.href} key={document.title}>{content}</a>
+              : <div className="document" key={document.title}>{content}</div>;
+          })}</div>
         </section>
 
         <section className="participate-section" id="partecipa">
           <div className="participate-copy"><p className="eyebrow eyebrow-light">Partecipa</p><h2>Il Comitato inizia dall&apos;ascolto.</h2><p>Alle riunioni dei Comitati di Istituto può partecipare qualsiasi genitore: intervenire, portare un problema, proporre un&apos;iniziativa.</p><p>Quando serve una votazione formale votano i rappresentanti eletti, come previsto dai regolamenti.</p></div>
           <div className="participate-links">
-            <div className="whatsapp-link"><span>Canale principale</span><strong>Community WhatsApp — in attivazione</strong></div>
+            <a href="mailto:info@comitatogenitorirescaldina.it"><span>Scrivici</span><strong>info@comitatogenitorirescaldina.it</strong><Arrow /></a>
+            <div className="whatsapp-link"><span>Canale principale</span><strong>Community WhatsApp — prossimamente</strong></div>
             <a href="#appuntamenti"><span>Incontri</span><strong>Partecipa al prossimo appuntamento</strong><Arrow /></a>
             <a href="#chi-siamo"><span>Come funziona</span><strong>Scopri come si entra nel Comitato</strong><Arrow /></a>
           </div>
         </section>
       </main>
 
-      <footer className="site-footer"><div className="footer-brand"><BrandMark /><div><strong>Comitato Genitori</strong><span>Rescaldina</span></div></div><p>Il coordinamento delle famiglie dell&apos;I.C. Dante Alighieri e dell&apos;I.C. Manzoni.</p><div className="footer-links"><a href="#home">Torna su ↑</a><a href="#chi-siamo">Chi siamo</a></div></footer>
+      <footer className="site-footer"><div className="footer-brand"><BrandMark /><div><strong>Comitato Genitori</strong><span>Rescaldina</span></div></div><p>Il coordinamento delle famiglie dell&apos;I.C. Dante Alighieri e dell&apos;I.C. Manzoni.</p><div className="footer-links"><a href="mailto:info@comitatogenitorirescaldina.it">Contatti</a><a href="/privacy">Privacy</a><a href="#home">Torna su ↑</a></div></footer>
     </>
   );
 }

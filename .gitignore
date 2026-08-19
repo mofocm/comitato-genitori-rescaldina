@@ -38,6 +38,7 @@ yarn-error.log*
 /.wrangler/
 /outputs/
 /work/
+/tmp/
 
 # local audit output: screenshots and generated bundle
 /.artifacts/
