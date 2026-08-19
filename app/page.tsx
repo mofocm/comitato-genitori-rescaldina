@@ -98,7 +98,7 @@ export default function Home() {
       <section className="about-band" id="comitati">
         <div className="about-copy"><p className="eyebrow eyebrow-light">Come siamo organizzati</p><h2>Tre identità,<br />responsabilità chiare.</h2><p>I Comitati di Istituto esaminano le questioni interne alle singole scuole e ne trasmettono le risultanze al coordinamento. Il Comitato Genitori Rescaldina assume le decisioni del Comitato, definisce la posizione comune dei genitori e cura i rapporti con le scuole, il Comune e il territorio.</p></div>
         <div className="structure" aria-label="Struttura dei comitati">
-          <div className="structure-central"><span>Coordinamento territoriale</span><strong>Comitato Genitori<br />Rescaldina</strong><p>La sede delle decisioni comuni</p></div><div className="structure-line" aria-hidden="true" />
+          <div className="structure-central"><span>Coordinamento territoriale</span><strong>Comitato Genitori<br />Rescaldina</strong><p>La sede del coordinamento e delle decisioni</p></div><div className="structure-line" aria-hidden="true" />
           <div className="structure-schools"><a href="#dante"><span>Comitato di istituto</span><strong>I.C. Dante Alighieri</strong><Arrow /></a><a href="#manzoni"><span>Comitato di istituto</span><strong>I.C. Manzoni</strong><Arrow /></a></div>
         </div>
       </section>
@@ -141,14 +141,14 @@ export default function Home() {
           <p>Alle riunioni può partecipare qualsiasi genitore: intervenire, portare un problema, proporre un&apos;iniziativa. Non serve avere un incarico.</p>
           <p>Le decisioni si cercano prima di tutto attraverso il confronto. Quando serve una votazione formale:</p>
           <ul>
-            <li>nei <strong>Comitati di Istituto</strong> votano i rappresentanti dei genitori eletti nei Consigli di classe, di interclasse e di Istituto, come previsto dalla normativa scolastica. Il risultato costituisce la posizione dell&apos;istituto, che viene trasmessa al coordinamento;</li>
+            <li>nei <strong>Comitati di Istituto</strong> votano i rappresentanti dei genitori eletti nei Consigli di intersezione, di interclasse, di classe e di Istituto, come previsto dalla normativa scolastica. Il risultato costituisce la posizione dell&apos;istituto, che viene trasmessa al coordinamento;</li>
             <li>nel <strong>Comitato Genitori Rescaldina</strong> votano i suoi dodici componenti. Si decide a maggioranza semplice dei presenti e, in caso di parità, prevale il voto del Presidente.</li>
           </ul>
 
           <h3>Come si entra</h3>
           <p>Il percorso è questo:</p>
           <ul>
-            <li>all&apos;inizio dell&apos;anno scolastico si viene eletti rappresentanti dei genitori nel Consiglio di classe o di interclasse;</li>
+            <li>all&apos;inizio dell&apos;anno scolastico si viene eletti rappresentanti dei genitori nel Consiglio di intersezione, di interclasse o di classe;</li>
             <li>i rappresentanti eletti formano il Comitato Genitori del proprio istituto;</li>
             <li>nella prima assemblea utile dopo le elezioni, il Comitato di Istituto elegge fra i propri componenti il Coordinatore e i cinque collaboratori;</li>
             <li>Coordinatore e collaboratori entrano a far parte del Comitato Genitori Rescaldina.</li>
@@ -165,7 +165,7 @@ export default function Home() {
           <p>I due regolamenti sono identici, salvo il nome dell&apos;istituto.</p>
 
           <h3>Chi ne fa parte</h3>
-          <p>I rappresentanti dei genitori eletti nei Consigli di classe e di interclasse e quelli eletti nel Consiglio di Istituto. Alle riunioni può però partecipare qualsiasi genitore dell&apos;istituto, intervenire e formulare proposte.</p>
+          <p>I rappresentanti dei genitori eletti nei Consigli di intersezione, di interclasse e di classe e quelli eletti nel Consiglio di Istituto. Alle riunioni può però partecipare qualsiasi genitore dell&apos;istituto, intervenire e formulare proposte.</p>
 
           <h3>Come sono organizzati</h3>
           <p>Ogni Comitato elegge fra i propri componenti un Coordinatore di Istituto e cinque collaboratori, che restano in carica tre anni. Le elezioni si tengono di norma nella prima assemblea utile dopo l&apos;elezione dei rappresentanti dei genitori, nell&apos;anno in cui le cariche scadono.</p>
