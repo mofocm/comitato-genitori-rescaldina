@@ -180,6 +180,14 @@ h2 { margin-bottom:22px; color:var(--navy); font-size:52px; font-weight:600; let
 .legal-note { margin-top:38px; padding-top:24px; border-top:1px solid var(--line); color:var(--muted); }
 .legal-footer { grid-template-columns:1fr auto; }
 
+/* Pagina 404: stessa impaginazione della pagina legale, senza intestazione appiccicosa
+   (non c'è testo lungo da scorrere accanto). */
+.error-page .legal-heading { position:static; }
+.error-links { margin:0; padding:0; list-style:none; display:grid; }
+.error-links li { border-bottom:1px solid var(--line); }
+.error-links li:last-child { border-bottom:0; }
+.error-links a { display:block; padding:15px 0; font-size:16px; }
+
 @media (max-width:1040px) {
   .site-header { grid-template-columns:1fr auto auto; }
   .main-nav { display:none; }

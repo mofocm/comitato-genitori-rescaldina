@@ -6,7 +6,9 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy | Comitato Genitori Rescaldina",
   description: "Informativa sul trattamento dei dati personali del sito del Comitato Genitori Rescaldina.",
-  alternates: { canonical: "/privacy" },
+  // Con trailing slash: /privacy fa 301 verso /privacy/, e il canonical
+  // deve indicare l'URL finale, non quello che reindirizza.
+  alternates: { canonical: "/privacy/" },
 };
 
 const EMAIL = "info@comitatogenitorirescaldina.it";

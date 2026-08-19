@@ -16,6 +16,7 @@ const PORT = Number(process.env.TEST_PORT ?? 3123);
 let server;
 let html;
 let privacyHtml;
+let notFoundHtml;
 
 before(async () => {
   // vinext produce un worker SSR, non HTML statico: la pagina va chiesta al server.
@@ -31,9 +32,12 @@ before(async () => {
       const res = await fetch(`http://localhost:${PORT}/`);
       if (res.ok) {
         html = await res.text();
-        const privacy = await fetch(`http://localhost:${PORT}/privacy`);
+        const privacy = await fetch(`http://localhost:${PORT}/privacy/`);
         assert.ok(privacy.ok, "La pagina privacy non risponde.");
         privacyHtml = await privacy.text();
+        const notFound = await fetch(`http://localhost:${PORT}/rotta-inesistente`);
+        assert.equal(notFound.status, 404, "Una rotta inesistente non risponde 404.");
+        notFoundHtml = await notFound.text();
         return;
       }
     } catch {
@@ -134,7 +138,8 @@ test("dominio, recapito e informativa privacy sono pubblicati", () => {
   const html = renderedHtml();
   assert.match(html, /https:\/\/comitatogenitorirescaldina\.it\/anteprima-social\.png/);
   assert.match(html, /mailto:info@comitatogenitorirescaldina\.it/);
-  assert.match(html, /href="\/privacy"/);
+  assert.match(html, /href="\/privacy\/"/);
+  assert.match(privacyHtml, /rel="canonical" href="[^"]*\/privacy\/"/);
   assert.match(privacyHtml, /Presidente pro tempore del Comitato Genitori Rescaldina/);
   assert.match(privacyHtml, /non utilizza cookie di profilazione/);
 });
@@ -201,4 +206,19 @@ test("le priorità non fingono di essere proposte inviabili", () => {
   assert.ok(topics, "La sezione delle priorità non è stata trovata.");
   assert.doesNotMatch(html, /aria-label="Proponi un tema su:/);
   assert.doesNotMatch(topics, /<a\s/);
+});
+
+test("la pagina 404 è quella del Comitato e non chiede di essere indicizzata", () => {
+  assert.match(notFoundHtml, /Pagina non trovata \| Comitato Genitori Rescaldina/);
+  assert.match(notFoundHtml, /Questa pagina/);
+  assert.match(notFoundHtml, /name="robots" content="[^"]*noindex/);
+  // Deve offrire una via d'uscita, non solo dire che la pagina non c'è.
+  assert.match(notFoundHtml, /href="\/#documenti"/);
+});
+
+test("i residui dello starter non vengono più pubblicati", async () => {
+  for (const asset of ["/file.svg", "/globe.svg", "/window.svg"]) {
+    const response = await fetch(`http://localhost:${PORT}${asset}`);
+    assert.equal(response.status, 404, `${asset} è tornato fra gli asset pubblici.`);
+  }
 });

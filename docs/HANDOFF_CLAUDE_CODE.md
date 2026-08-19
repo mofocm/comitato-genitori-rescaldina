@@ -20,7 +20,7 @@ I due istituti non hanno Consigli di intersezione. Non reintrodurli.
 - `http://` e `www` reindirizzano al dominio HTTPS canonico.
 - Hosting: IONOS Hosting Plus, directory `/public/static`.
 - Recapito: `info@comitatogenitorirescaldina.it`.
-- Privacy: https://comitatogenitorirescaldina.it/privacy/
+- Privacy: https://comitatogenitorirescaldina.it/privacy/ (sempre con la barra finale: senza, l'URL fa 301)
 - Regolamento Rescaldina: https://comitatogenitorirescaldina.it/documenti/regolamento-comitato-genitori-rescaldina.pdf
 - Regolamento di Istituto: https://comitatogenitorirescaldina.it/documenti/regolamento-comitato-genitori-istituto.pdf
 - Community WhatsApp: non ancora attiva; il sito dice «prossimamente» e non deve contenere un link.
@@ -42,7 +42,9 @@ npm run build:static
 
 `npm run build:static` produce il pacchetto da pubblicare in `dist/static`. La pubblicazione IONOS deve includere l'intera cartella: gli hash degli asset in `_next/static/` possono cambiare anche per una modifica testuale. Non caricare solo `index.html`.
 
-Stato verificato il 20 agosto 2026: lint pulito, 12 test su 12, build ed esportazione verdi.
+Lo stesso script genera i due `.htaccess` (radice e `_next/static/`) con compressione, cache, HSTS e `ErrorDocument`. Non modificarli sul server: la ripubblicazione successiva li sovrascrive. Le pagine esportate sono quelle elencate nell'array `pages` dello script: una rotta nuova va aggiunta lì, altrimenti non finisce nel pacchetto.
+
+Stato verificato il 20 agosto 2026: lint pulito, 14 test su 14, build ed esportazione verdi.
 
 ## Architettura e contenuti
 
@@ -72,6 +74,8 @@ Vincoli: niente overflow orizzontale, niente testo corallo chiaro su fondo carta
 Il 20 agosto 2026 sono stati controllati viewport 390x844 e 1440x900, menu mobile, ancore, immagini, landmark, contrasto, canonical, Open Graph, HTTPS, `www`, cookie, PDF, robots e sitemap.
 
 Lighthouse mobile finale: prestazioni 87, accessibilità 100, buone pratiche 100, SEO 100; FCP 2,1 s, LCP 3,3 s, CLS 0, TBT 200 ms. Nessun errore console nel controllo browser finale.
+
+Il 20 agosto 2026 la revisione tecnica ha aggiunto compressione degli asset (448 KB → 139 KB), cache corretta, pagina 404 propria e HSTS. Il punteggio prestazioni non è stato rimisurato dopo la pubblicazione di queste modifiche.
 
 ## Lavoro aperto
 

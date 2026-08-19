@@ -246,7 +246,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="site-footer"><div className="footer-brand"><BrandMark /><div><strong>Comitato Genitori</strong><span>Rescaldina</span></div></div><p>Il coordinamento delle famiglie dell&apos;I.C. Dante Alighieri e dell&apos;I.C. Manzoni.</p><div className="footer-links"><a href="mailto:info@comitatogenitorirescaldina.it">Contatti</a><a href="/privacy">Privacy</a><a href="#home">Torna su ↑</a></div></footer>
+      <footer className="site-footer"><div className="footer-brand"><BrandMark /><div><strong>Comitato Genitori</strong><span>Rescaldina</span></div></div><p>Il coordinamento delle famiglie dell&apos;I.C. Dante Alighieri e dell&apos;I.C. Manzoni.</p><div className="footer-links"><a href="mailto:info@comitatogenitorirescaldina.it">Contatti</a><a href="/privacy/">Privacy</a><a href="#home">Torna su ↑</a></div></footer>
     </>
   );
 }

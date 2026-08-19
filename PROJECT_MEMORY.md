@@ -1,6 +1,6 @@
 # Memoria del progetto - Comitato Genitori Rescaldina
 
-Ultimo aggiornamento: 20 agosto 2026 (regolamenti approvati, PDF e privacy pubblicati, dominio IONOS attivo, verifiche finali completate)
+Ultimo aggiornamento: 20 agosto 2026 (regolamenti approvati, PDF e privacy pubblicati, dominio IONOS attivo, revisione tecnica del sito pubblico recepita)
 
 Questa è la memoria persistente e canonica del progetto. Va letta prima di apportare modifiche e aggiornata quando una decisione viene approvata, quando cambia lo stato del sito o quando viene risolto uno dei punti aperti.
 
@@ -241,9 +241,24 @@ I file in `public/` restano le copie usate dal sito. Nella cartella superiore re
 - Hosting attivo su IONOS Hosting Plus, progetto `0429ccfb-c68b-4582-9f5f-a6da6318d938`, directory `/public/static`.
 - Sia `comitatogenitorirescaldina.it` sia `www.comitatogenitorirescaldina.it` sono associati alla stessa directory. `.htaccess` forza HTTP e `www` verso `https://comitatogenitorirescaldina.it/`.
 - La pubblicazione IONOS usa `npm run build:static`, che esporta in `dist/static`. Non caricare solo `index.html`: una nuova build può cambiare gli hash degli asset in `_next/static/`.
+- **Le pagine esportate sono elencate nell'array `pages` di `scripts/export-static.mjs`.** L'esportazione non scopre le rotte da sola: una pagina nuova che non venga aggiunta lì semplicemente non finisce nel pacchetto.
+- Il `.htaccess` è generato dallo stesso script, non scritto a mano sul server. Modificarlo direttamente su IONOS significa perderlo alla ripubblicazione successiva.
 - Recapito pubblico attivo: `info@comitatogenitorirescaldina.it`.
 - Esiste un server MCP IONOS separato per questo account, identificabile dagli strumenti con prefisso `ionos_comitato`.
 - Non salvare token, PAT, credenziali o segreti nei file del progetto.
+
+### Configurazione del server, decisa il 20 agosto 2026
+
+Tutto quanto segue vive nel `.htaccess` generato da `scripts/export-static.mjs` e in un secondo `.htaccess` dentro `_next/static/`.
+
+- **Compressione**: blocco `mod_deflate` per HTML, CSS, JavaScript, SVG, XML, JSON e testo. L'hosting comprimeva l'HTML da sé ma **non** gli asset: partivano grezzi. Misurato: 448 KB → 139 KB, **−68%**. `woff2` e PDF restano esclusi perché già compressi.
+- **Cache**: `immutable` con scadenza a un anno **solo** sotto `_next/static/`, dove il nome del file contiene l'hash del contenuto. È lo scopo per cui esiste il secondo `.htaccess`. Altrove i nomi sono stabili, quindi una cache definitiva congelerebbe il contenuto: PDF `max-age=3600, must-revalidate` (un regolamento corretto deve arrivare entro un'ora), immagini e icone 7 giorni, font 30 giorni, HTML e XML `no-cache`.
+- **HSTS**: `max-age=31536000`, **senza** `includeSubDomains` e **senza** `preload`. Entrambi sono difficili da revocare e il progetto non controlla ancora eventuali sottodomini.
+- **Pagina 404**: `app/not-found.tsx`, esportata come `404.html` e collegata con `ErrorDocument`. Prima rispondeva la pagina di default IONOS, senza identità né intestazioni. La pagina dichiara `noindex` e offre i collegamenti alle sezioni principali.
+- **Artefatti rimossi dal pacchetto**: `_headers` (formato Cloudflare Pages, inerte su Apache), `vinext-client-entry-manifest.json`, `.assetsignore` e `.vite/manifest.json`. Gli ultimi due erano **realmente serviti in pubblico**: `.assetsignore` dichiara che `.vite` non va esposto, ma è un meccanismo Cloudflare e Apache lo ignorava. Rimossi anche `file.svg`, `globe.svg` e `window.svg`, residui dello starter.
+- **`/privacy/` con la barra finale** ovunque: canonical, sitemap e collegamento nel footer. `/privacy` fa `301` verso `/privacy/`, quindi indicare la forma senza barra faceva dichiarare come canonico un URL che reindirizza e costava un salto a ogni clic.
+
+Come si verifica il `.htaccess` senza pubblicare: si serve `dist/static` con l'Apache di sistema (`/usr/sbin/httpd`, 2.4.67, `AllowOverride All`), togliendo dalla copia di prova il solo blocco `mod_rewrite`, che pretende HTTPS e il dominio reale. Il resto — compressione, cache, HSTS, `ErrorDocument` — si controlla così per intero. Verificato il 20 agosto 2026, incluso che il pacchetto ripulito continui a idratare il menu mobile.
 
 ### Stato dei contenuti
 
@@ -285,7 +300,7 @@ La home attuale conserva comunicazioni, temi e documenti come array in `site/app
 
 ## Priorità aperte
 
-Stato al 20 agosto 2026. Il branch `contenuti-e-accessibilita` non è ancora unito a `main`. Lint pulito, build ed esportazione statica verdi, 12 test su 12.
+Stato al 20 agosto 2026. Il branch `contenuti-e-accessibilita` non è ancora unito a `main`. Lint pulito, build ed esportazione statica verdi, 14 test su 14.
 
 1. Definire architettura, amministratori e link della Community WhatsApp; fino ad allora il sito deve continuare a indicarla come «prossimamente».
 2. Rendere aggiornabili comunicazioni, appuntamenti e documenti anche da non tecnici. Conservare il sito statico e non introdurre database o CMS senza approvazione.
@@ -323,3 +338,4 @@ Non rientra negli obblighi della normativa italiana sull'accessibilità: non è 
 - 20 agosto 2026: confermata l'approvazione dei due regolamenti, esportati e pubblicati i PDF; aggiunti recapito `info@comitatogenitorirescaldina.it`, pagina privacy, `robots.txt`, `sitemap.xml` e stato prudente della Community WhatsApp.
 - 20 agosto 2026: aggiunta l'esportazione statica riproducibile con `npm run build:static`; pubblicato il sito su IONOS Hosting Plus in `/public/static`; associati dominio principale e `www`; configurati i reindirizzamenti a HTTPS e al dominio canonico.
 - 20 agosto 2026: verifiche reali concluse su mobile e desktop. Lint pulito, 12 test su 12, nessun errore browser, Lighthouse mobile 87/100/100/100 e controlli HTTP positivi per home, privacy, robots, sitemap e PDF.
+- 20 agosto 2026: revisione critica del sito pubblicato. Recepiti compressione degli asset, cache con `immutable` limitato ai file con hash, pagina 404 propria, HSTS senza preload, `/privacy/` con barra finale e rimozione dei residui dello starter e degli artefatti di build. Restano volutamente fermi: architettura RSC, riproducibilità della build, PDF del regolamento di istituto e formulazione del titolare privacy.
