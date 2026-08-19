@@ -4,9 +4,9 @@ Sito pubblico del coordinamento tra i Comitati Genitori dell'I.C. Dante Alighier
 
 Prima di lavorare sul progetto leggere:
 
-- `../PROJECT_MEMORY.md`;
+- `PROJECT_MEMORY.md`;
 - `../CLAUDE.md`;
-- `../docs/HANDOFF_CLAUDE_CODE.md`.
+- `docs/HANDOFF_CLAUDE_CODE.md`.
 
 ## Stato
 

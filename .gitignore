@@ -43,3 +43,6 @@ yarn-error.log*
 /.artifacts/
 # playwright logs and temporary captures
 /.playwright-cli/
+
+# working dir degli script dei loghi
+/brand/strumenti/fav/

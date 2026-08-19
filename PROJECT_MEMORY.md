@@ -1,0 +1,291 @@
+# Memoria del progetto - Comitato Genitori Rescaldina
+
+Ultimo aggiornamento: 19 agosto 2026 (sera — audit, testi approvati, loghi installati, DM Sans, menu mobile, favicon 16 px, primo commit del branch)
+
+Questa è la memoria persistente e canonica del progetto. Va letta prima di apportare modifiche e aggiornata quando una decisione viene approvata, quando cambia lo stato del sito o quando viene risolto uno dei punti aperti.
+
+## Identità e obiettivo
+
+Il progetto riguarda la costituzione e la comunicazione pubblica del **Comitato Genitori Rescaldina**, coordinamento tra:
+
+- Comitato Genitori dell'I.C. Dante Alighieri;
+- Comitato Genitori dell'I.C. Manzoni.
+
+Il coordinamento deve restare una struttura leggera, senza diventare un'associazione. Non ha personalità giuridica autonoma, non gestisce ordinariamente fondi, non apre conti e non prevede un tesoriere.
+
+Il Comitato vuole essere istituzionale ma vicino alle famiglie: serio, comprensibile, inclusivo e concreto.
+
+## Assetto organizzativo deciso
+
+### Comitati di istituto
+
+- Esistono due comitati distinti e con regolamento uniforme: Dante Alighieri e Manzoni.
+- Ciascun comitato elegge un Coordinatore di Istituto e cinque collaboratori.
+- Coordinatore e collaboratori durano in carica tre anni, con durata allineata al rinnovo del Consiglio di Istituto.
+- Il Coordinatore e i cinque collaboratori fanno parte del Comitato Genitori Rescaldina.
+- I Comitati di Istituto si riuniscono esclusivamente sulle questioni interne del proprio istituto.
+- Durante tali riunioni informano e coinvolgono sempre il Comitato Genitori Rescaldina.
+- Trasmettono al coordinamento esigenze, osservazioni, proposte e risultanze.
+
+### Comitato Genitori Rescaldina
+
+- È il coordinamento generale tra i due Comitati di Istituto.
+- Coordina sempre le questioni e le decisioni comuni.
+- Tiene conto delle risultanze dei Comitati di Istituto, assume le decisioni finali interne al coordinamento e cura l'interlocuzione esterna. (Questa è la formula del regolamento. Nei testi pubblici del sito va resa diversamente: vedi la regola terminologica in "Stato dei contenuti".)
+- Si interfaccia con Dirigenti scolastici, organi collegiali, Comune e altri soggetti competenti, senza sostituirne le competenze.
+- Comprende i due Coordinatori di Istituto e i cinque collaboratori di ciascun istituto.
+- È pertanto composto ordinariamente da dodici componenti.
+- Elegge tra i propri componenti un Presidente con mandato di tre anni.
+- Il Presidente non può coincidere con uno dei due Coordinatori di Istituto.
+- Tutti i dodici componenti possono partecipare, intervenire, formulare proposte e votare.
+- Dirigenti, docenti, rappresentanti del Comune e altri soggetti utili possono essere invitati senza diritto di voto.
+- Si riunisce almeno due volte per anno scolastico e ogni volta che se ne ravvisi la necessità, in presenza o per via telematica.
+- I tavoli di confronto con Comune, scuole e territorio devono restare liberi e non eccessivamente formalizzati.
+
+### Partecipazione e voto
+
+- Tutti i genitori possono partecipare alle riunioni, intervenire e formulare proposte.
+- Le decisioni si cercano preferibilmente attraverso confronto e consenso.
+- Nei Comitati di Istituto, quando serve una votazione formale, votano i rappresentanti dei genitori regolarmente eletti.
+- Nel Comitato Genitori Rescaldina votano i componenti presenti aventi diritto di voto; le decisioni formali sono approvate a maggioranza semplice.
+- In caso di parità prevale il voto del Presidente.
+- Di ogni riunione del coordinamento viene redatto un verbale sintetico.
+
+## Finalità condivise
+
+- Favorire la collaborazione tra famiglie e scuola e creare una rete attiva.
+- Rafforzare la partecipazione attiva e consapevole dei genitori.
+- Supportare attività educative, culturali e sportive, per esempio presentazioni di libri e incontri tematici.
+- Collaborare con Dirigenza e docenti.
+- Promuovere inclusione e integrazione.
+- Supportare le difficoltà che emergono nel contesto scolastico.
+- Migliorare comunicazione e informazione.
+- Dare al coordinamento una legittimazione chiara e condivisa.
+- Raccogliere esigenze, osservazioni e proposte e trasformarle in confronto e iniziativa.
+
+## Documenti istituzionali
+
+Il sistema documentale previsto comprende:
+
+1. Regolamento del Comitato Genitori di Istituto, identico per Dante Alighieri e Manzoni salvo il nome.
+2. Regolamento del Comitato Genitori Rescaldina.
+3. Protocollo d'intesa con il Comune e, se previsto, con le istituzioni scolastiche.
+
+Le fonti collaborative aggiornate sono:
+
+- Regolamento Comitato Genitori Rescaldina: https://docs.google.com/document/d/1VAjT9kW1wVxU4615LXFbQA-iMclNXjT3dW9EYdnDqMk/edit
+- Regolamento Comitato Genitori di Istituto: https://docs.google.com/document/d/1meGjyz0jr84GvBVHMs_iWO88PjX9PCnIW6vfYUOm8Mk/edit
+
+I Google Docs sono le fonti prevalenti e collaborative. Le copie Markdown locali sono fotografie di riferimento e devono essere riallineate dopo modifiche sostanziali ai documenti online:
+
+- `docs/regolamento-rescaldina-snapshot.md`;
+- `docs/regolamento-istituto-bozza-consolidata.md`.
+
+Prima di pubblicare qualsiasi documento come definitivo occorre verificarne l'approvazione collegiale. Non presentare bozze di lavoro come testi approvati.
+
+## Comunicazione
+
+- WhatsApp deve essere il canale principale e quotidiano.
+- Il sito pubblico è la fonte ordinata e consultabile per comunicazioni, appuntamenti, documenti e struttura del Comitato.
+- Il sito non deve sostituire WhatsApp, ma ridurre dispersione e rendere recuperabili le informazioni.
+- Canali, gruppi, ruoli di amministrazione, moderazione e link di accesso WhatsApp sono ancora da definire operativamente.
+- Le comunicazioni pubbliche sulle decisioni e iniziative comuni sono diffuse dal Comitato Genitori Rescaldina attraverso i propri canali.
+- Comunicazioni, verbali e documenti devono rispettare riservatezza, protezione dei dati personali e ruolo delle istituzioni scolastiche.
+- Verbali e documenti possono essere condivisi in forma integrale o sintetica in base alle esigenze di riservatezza.
+
+## Sito pubblico
+
+### Obiettivi
+
+- Bello e moderno, ma non simile a una landing commerciale.
+- Istituzionale, caldo e vicino alle famiglie.
+- Facile da consultare da telefono.
+- Facile da aggiornare e mantenere anche da non tecnici.
+- Costi quasi nulli oltre al dominio.
+- Un solo sito per le tre identità organizzative.
+
+### Riferimenti visivi
+
+- The Plenary Clubhouse: https://clubhouse.theplenary.co/
+  - Da riprendere: ritmo editoriale, personalità, accessi orientati alle azioni.
+- Screen Guild New Zealand: https://www.screenguild.co.nz/
+  - Da riprendere: chiarezza funzionale, gerarchia, accesso immediato a notizie, eventi, risorse e supporto.
+
+La direzione scelta combina il carattere editoriale del primo con l'utilità del secondo. Non vanno copiati layout o contenuti.
+
+### Struttura attuale della home
+
+Aggiornata il 19 agosto 2026 sul branch `contenuti-e-accessibilita`, non ancora unito a `main`:
+
+- intestazione con navigazione (Chi siamo, I due istituti, Comunicazioni, Appuntamenti, Documenti) e pulsante Partecipa;
+- hero con nome completo del Comitato;
+- accessi rapidi: comunicazioni, appuntamenti, documenti, «Capire come funziona» → `#comitati`;
+- comunicazioni, con stato vuoto dichiarato;
+- fascia con lo schema dei tre comitati;
+- **Chi siamo e come funziona** (nuova);
+- **I Comitati Genitori di Istituto**, con le ancore `#dante` e `#manzoni` (nuova);
+- temi di lavoro;
+- prossimi appuntamenti;
+- **domande frequenti** (nuova);
+- documenti, con badge di stato al posto del badge PDF;
+- partecipazione;
+- footer.
+
+Le navigazioni desktop e mobile devono restare identiche: una divergenza fra le due ha già prodotto sezioni irraggiungibili. Dal 19 agosto 2026 le voci vivono in un solo array `navLinks` in `site/app/page.tsx`, e quella mobile vi aggiunge solo «Partecipa»: la divergenza non è più possibile per costruzione.
+
+`#comitati` (la fascia con lo schema dei tre comitati) è raggiungibile dall'accesso rapido «Capire come funziona». «Chi siamo» in navigazione resta su `#chi-siamo`: sono due destinazioni diverse e volute.
+
+### Identità visiva
+
+Palette attuale:
+
+- blu `#12355B`;
+- blu profondo `#0B2340`;
+- verde `#75A481`;
+- ocra `#D9A01D`;
+- corallo `#DC6B52`;
+- fondo carta `#F7F4EE`.
+
+Nota sui contrasti, misurati con la formula WCAG 2.1 il 19 agosto 2026:
+
+- il corallo `#DC6B52` su fondo carta dà **3,05:1** e non può essere usato per il testo. Per gli usi testuali esiste `--coral-text:#B4442B` (5,03:1). Il corallo pieno resta per superfici, bordi e stati;
+- `--muted` è stato portato da `#66727D` (4,48:1, sotto soglia) a `#5D6873` (5,18:1);
+- testo bianco su corallo dà 3,35:1: da evitare;
+- bianco su ocra dà 2,33:1: da non usare mai.
+
+### Carattere tipografico
+
+Deciso il 19 agosto 2026: **DM Sans**, per il sito e per i loghi.
+
+- Nel sito è self-hostato in `public/fonts/dm-sans-latin.woff2`: un solo file variabile da 37 KB copre i pesi 400, 500 e 700. Licenza OFL in `public/fonts/OFL.txt`, con terminatori CRLF originali: non normalizzarla, `git diff --check` la segnalerà sempre.
+- Nessun font da CDN: evita una terza parte e il trasferimento di indirizzi IP.
+- Nei file dei loghi il testo è **convertito in tracciati**: un logo non deve dipendere da un font installato.
+
+### Logo
+
+I riferimenti generati restano in radice: `logo-orizzontale-riferimento.png`, `logo-circolare-riferimento.png`, `logo-comitato-genitori-rescaldina.svg` (prima bozza, contiene spaziatura negativa e dipendenza da font: non usare).
+
+Il marchio è stato vettorializzato dal PNG di riferimento. In `brand/loghi/` esistono due versioni:
+
+- `brand/loghi/ridisegnato/` — **famiglia ufficiale, approvata il 19 agosto 2026.** Contorni sub-pixel ricostruiti come curve cubiche a tangenti continue. 266 punti, 9,6 KB, fedeltà 98,5%;
+- `brand/loghi/tracciato/` — **solo archivio di confronto, non usare.** Tracciato automatico: 2740 punti, 19,4 KB, fedeltà 99,5% ma bordi sgranati. La fedeltà più alta viene dal ricalcare anche la sfocatura del PNG di riferimento, che è un difetto dell'originale.
+
+Sette file per versione: marchio, mono, bianco, favicon, avatar WhatsApp, orizzontale, circolare.
+
+Installati nel sito da `brand/loghi/ridisegnato/`: `public/favicon.svg`, `public/logo-orizzontale.svg`, `public/marchio.svg`. Il marchio ha sostituito il simbolo provvisorio dell'intestazione, che era ricostruito in CSS con tre `border-radius`. Le altre quattro versioni restano solo in `brand/loghi/`, perché il sito non le usa.
+
+Decisioni d'uso prese il 19 agosto 2026:
+
+- **colori**: vince la palette del sito, non quella del PNG di riferimento (che usa `#062E54`, `#6A9979`, `#CA911D`);
+- **orizzontale**: per il sito, "Comitato Genitori" regolare e "Rescaldina" grassetto;
+- **circolare**: per timbri, documenti e materiali grandi. Senza cerchio contenitore, testo tutto attorno al marchio. **Non** per l'avatar WhatsApp: sotto i 150 px è illeggibile;
+- **avatar WhatsApp**: solo marchio su fondo carta;
+- **fondo scuro**: nessuna variante nuova da progettare finché il sito tiene il logo su fondo chiaro; per usi occasionali basta la versione bianca;
+- **favicon**: il marchio a colori regge da 32 px. Sotto, le tre figure si fondono.
+
+Micro-variante da 16 px, decisa e realizzata il 19 agosto 2026: **fondo blu pieno, marchio bianco monocromatico**, vuoti e distanze allargati otticamente, margine esterno di 1 px, nessun testo, nessun tentativo di tenere i tre colori. Scartate la lettera «R» e i tre cerchi: funzionano ma spezzano l'identità appena consolidata.
+
+Come è stata ottenuta (`brand/strumenti/`, riproducibile): le tre forme vengono rasterizzate separatamente a 640 px ed **erose** di 12 px ciascuna. Una sola erosione fa entrambe le cose chieste, perché arretra ogni bordo: allarga le distanze fra le forme **e** i vuoti interni. Poi unione, riquadro a 14 px su 16, downsampling LANCZOS e gamma 0,65 sull'alfa, che recupera il peso perso dal tratto.
+
+Misure che vincolano qualsiasi ritocco futuro:
+
+- senza erosione due delle tre forme **si toccano** (distanza 0,0 px sul target): a 16 px diventerebbero una macchia unica;
+- oltre 20 px di erosione il vuoto della forma ocra **si chiude del tutto**. La finestra utile è stretta;
+- il tratto è spesso 1,1–1,8 px sul target: ogni px di erosione in più lo assottiglia, ogni decimo di gamma in meno lo ingrassa e richiude le distanze. A 12 px ed erosione 0,65 di gamma restano 81 pixel di blu pieno e 63 quasi bianchi su 256;
+- solo la forma ocra ha il vuoto come sotto-tracciato chiuso. Nelle altre due è un intaglio aperto sul bordo: `binary_fill_holes` non lo trova, ma l'erosione lo allarga lo stesso.
+
+File prodotti: `favicon-16.png` e `favicon.ico` (contenitore con 16, 32 e 48 px), in `brand/loghi/ridisegnato/` e in `public/`. L'ICO è scritto a mano perché PIL, salvando più misure, ricampiona **una sola** immagine: qui i 16 px sono un disegno diverso, non un ridimensionamento.
+
+In `layout.tsx` la favicon del browser è **solo l'ICO**, un unico `<link rel="icon">`. Non aggiungere l'SVG all'array `icons.icon`: l'ordine dei `<link>` non vincola la scelta del browser, che valuta formato e `sizes`. Un browser che preferisse l'SVG a 16 px scarterebbe la micro-variante bianco su blu, cioè l'unico disegno leggibile a quella misura, e la vanificherebbe. `favicon.svg` resta fra gli asset serviti ma non è dichiarato; `favicon-16.png` resta come sorgente riproducibile e controllo visivo.
+
+Il marchio è quasi un triskelion ma **fuori squadra fino a 4,2° e ±3,5% di area**. Un tentativo di imporre la simmetria mediando i tre elementi ha fatto crollare la fedeltà al 78%: la media impasta la forma. Se serve la simmetria esatta va fatta a mano su un elemento scelto.
+
+### Stato tecnico
+
+Struttura del repository, decisa il 19 agosto 2026. **`site/` è l'unico repository git**: la cartella superiore non è versionata e non va inizializzata, perché produrrebbe un repository annidato. Dentro `site/` vivono quindi anche:
+
+- `brand/loghi/ridisegnato/` e `brand/loghi/tracciato/` — sorgenti e varianti;
+- `brand/strumenti/` — script riproducibili;
+- `docs/` — briefing e snapshot dei regolamenti;
+- `PROJECT_MEMORY.md` — questo file.
+
+I file in `public/` restano le copie usate dal sito. Nella cartella superiore restano solo `CLAUDE.md` e i tre riferimenti grafici generati (`logo-orizzontale-riferimento.png`, `logo-circolare-riferimento.png`, `logo-comitato-genitori-rescaldina.svg`): **non sono versionati**, quindi vanno spostati anche loro se si vuole conservarli.
+
+- Codice: `site/`. Richiede **Node 22.13+**; con Node 18 la build fallisce con un errore che non nomina mai la versione. Esiste `site/.nvmrc`.
+- Il server di sviluppo va spento prima di riverificare: un processo `vinext` rimasto attivo continua a servire una build vecchia e fa sembrare che le modifiche non abbiano effetto.
+- La build produce un **worker SSR, non HTML statico**: i test interrogano il server, non leggono file da `dist/`.
+- Stack: React 19, TypeScript, vinext, Vite, Cloudflare runtime e OpenAI Sites.
+- Il sito è renderizzato sul server. L'**unica** eccezione è `site/app/MobileMenu.tsx`, un componente `"use client"` isolato: nessun altro JavaScript di interazione. Deciso il 19 agosto 2026; scartato lo `<script>` inline nel layout. Se serve altra interattività, aggiungere componenti client isolati, non script nel layout.
+- Il pannello del menu usa l'attributo `hidden`. La regola `.mobile-menu nav[hidden] { display:none; }` è necessaria: il `display:grid` che la precede vincerebbe su `hidden` e lascerebbe il pannello visibile a menu chiuso.
+- Sito statico/pubblico, senza CMS, database o autenticazione attivi.
+- URL pubblico attuale: https://comitato-genitori-rescaldina.mofocm.chatgpt.site
+- Dominio acquistato su IONOS: `comitatogenitorirescaldina.it`.
+- Il dominio personalizzato non è ancora collegato al sito pubblico.
+- Esiste un server MCP IONOS separato per questo account, identificabile dagli strumenti con prefisso `ionos_comitato`.
+- Non salvare token, PAT, credenziali o segreti nei file del progetto.
+
+### Stato dei contenuti
+
+Aggiornato il 19 agosto 2026, sul branch `contenuti-e-accessibilita`.
+
+- Le comunicazioni dimostrative sono state **rimosse**. La sezione dichiara «Nessuna comunicazione pubblicata al momento».
+- Il calendario dichiara che è in aggiornamento e non inventa date.
+- I documenti **non sono più link** e non portano più il badge PDF: mostrano lo stato reale (Bozza, In lavorazione).
+- La Community WhatsApp è indicata come «in attivazione», non è un link.
+- Non esiste ancora un recapito pubblico: ogni rimando a contatti inesistenti è stato tolto.
+- Non pubblicare nomi, email, numeri telefonici, link WhatsApp o date senza conferma dell'utente.
+
+Testi approvati il 19 agosto 2026, dopo tre revisioni. Regola terminologica da rispettare ovunque:
+
+> I Comitati di Istituto **esaminano** le questioni interne e ne trasmettono le risultanze. Il Comitato Genitori Rescaldina **assume le decisioni del Comitato, definisce la posizione comune dei genitori e cura i rapporti** con le scuole, il Comune e il territorio.
+
+Non scrivere «assume le decisioni finali»: si legge in contrasto con «non decide al posto della scuola». Nei Comitati di Istituto la votazione formale produce **la posizione dell'istituto**, non la decisione conclusiva.
+
+Criterio adottato sui casi individuali, che **non deriva dai regolamenti** ma è una scelta di funzionamento: il Comitato non interviene nella gestione dei singoli casi e non si sostituisce a docenti o Dirigente, ma può ascoltare una segnalazione e rappresentarla nelle sedi competenti quando evidenzia una difficoltà di interesse più generale.
+
+### Manutenibilità
+
+La home attuale conserva comunicazioni, temi e documenti come array in `site/app/page.tsx`. È semplice per uno sviluppatore ma non ancora abbastanza semplice per genitori non tecnici. È una priorità aperta scegliere e implementare una fonte contenuti facile da aggiornare senza aumentare costi e complessità. Non introdurre un CMS o un database senza concordare prima la soluzione.
+
+## Vincoli di progettazione
+
+- Mobile first e nessuno scorrimento orizzontale.
+- La prima schermata deve comunicare il nome del Comitato e mostrare che esistono azioni/contenuti successivi.
+- Testi concreti, brevi e in italiano.
+- Non inventare comunicazioni, appuntamenti o documenti.
+- Evitare eccessi da landing page: slogan giganti, decorazioni gratuite, sezioni in card flottanti.
+- Mantenere contrasto, gerarchia e navigazione prevedibile.
+- Pulsanti con raggio contenuto, niente pillole decorative.
+- Nessuna spaziatura negativa tra lettere.
+- Il rapporto organizzativo deve restare chiaro: Rescaldina coordina; Dante e Manzoni sono i due Comitati di Istituto.
+- Verificare ogni modifica visiva su desktop e su telefono reale o viewport equivalente.
+
+## Priorità aperte
+
+Stato al 19 agosto 2026. Il branch `contenuti-e-accessibilita` non è ancora unito a `main`: contiene i testi approvati, le correzioni di accessibilità, i metadati social e i test. Build verde, lint pulito, 6 test su 6.
+
+1. Revisionare collegialmente i testi dei due regolamenti e del protocollo d'intesa. **Punto specifico da sanare**: il sito ora cita i Consigli di **intersezione**, interclasse e classe, mentre `docs/regolamento-istituto-bozza-consolidata.md` elenca solo classe e interclasse. Senza l'intersezione i rappresentanti della scuola dell'infanzia risultano esclusi da composizione, voto e percorso di ingresso. I due testi divergono su questo punto dal 19 agosto 2026: va corretto il regolamento, non il sito.
+2. **`header` e `footer` sono dentro `main`** in `app/page.tsx`: non funzionano come landmark globali `banner` e `contentinfo`. Non è una regressione — era fuori dall'ambito approvato — ma va sistemato con un commit tecnico dedicato.
+3. Definire architettura e link della Community WhatsApp.
+4. Collegare PDF reali e **un recapito confermato**: senza, le FAQ non possono rispondere a «come vi contatto».
+5. Rendere aggiornabili comunicazioni, appuntamenti e documenti anche da non tecnici. Opzione raccomandata: file Markdown modificati dall'interfaccia web di GitHub. **Da verificare prima**: che OpenAI Sites ripubblichi in automatico da GitHub; altrimenti Cloudflare Pages, stesso stack e stesso costo.
+6. Collegare `comitatogenitorirescaldina.it`. Fino ad allora **non diffondere il link `.chatgpt.site`** nei gruppi: le anteprime restano in cache per anni. E non impostare `canonical` sul dominio finale prima che risolva.
+7. Completare pagine dedicate quando arriverà la prima comunicazione reale. Il momento della rottura non è un numero di sezioni: è quando qualcuno vorrà condividere **una singola comunicazione** su WhatsApp, perché un'ancora non ha metadati propri e l'anteprima mostrerebbe sempre la home.
+8. **Privacy prima del lancio**: manca l'informativa, ed è bloccata su chi sia il titolare del trattamento. Il Comitato non ha personalità giuridica, quindi non può esserlo: va indicato il Presidente pro tempore con recapito dedicato, oppure la persona fisica che gestisce sito e dominio. Il sito non imposta cookie propri; Cloudflare imposta `__cf_bm`, tecnico, da citare nell'informativa. Da verificare in incognito se OpenAI Sites ne aggiunga altri.
+9. Controllo finale di accessibilità, SEO e prestazioni prima del lancio.
+
+Non rientra negli obblighi della normativa italiana sull'accessibilità: non è PA, non ha personalità giuridica, non ha fatturato, non svolge attività economica. La valutazione cambierebbe se il sito venisse ospitato o co-brandizzato dai due Istituti, che invece sono soggetti obbligati.
+
+## Cronologia essenziale
+
+- Definita la struttura leggera: due Comitati di Istituto più coordinamento Rescaldina.
+- Consolidata la bozza del regolamento di istituto.
+- Redatte bozze del regolamento Rescaldina e del protocollo d'intesa, da verificare collegialmente.
+- Scelto WhatsApp come canale principale.
+- Acquistato il dominio IONOS.
+- Realizzate esplorazioni del logo; il logo definitivo resta aperto.
+- Creata e pubblicata la seconda versione della home, verificata a 1440x900 e 390x844.
+- 19 agosto 2026: audit completo del sito, 39 rilievi. Sul branch `contenuti-e-accessibilita` sono stati implementati veridicità dei contenuti, contrasti, ancore, nuove sezioni (Chi siamo, I due istituti, FAQ), metadati Open Graph, DM Sans self-hostato e test riscritti (da 0 su 2 a 6 su 6, incluso il controllo automatico delle ancore rotte). Restano fuori per cautela: privacy, fonte contenuti, rimozione dei residui starter.
+- 19 agosto 2026: marchio vettorializzato dal PNG di riferimento, in due versioni alternative. Carattere DM Sans deciso per sito e loghi.
+- 19 agosto 2026: approvata la famiglia `brand/loghi/ridisegnato/` e installata nel sito (favicon, logo orizzontale, marchio dell'intestazione). Menu mobile riscritto come componente client, con chiusura su voce, Esc e click fuori, e ritorno del focus al pulsante dopo Esc; verificato per esecuzione. `#comitati` collegato all'accesso rapido «Capire come funziona».
+- 19 agosto 2026: branch `contenuti-e-accessibilita` committato (`6f881c8`, 15 file) e corretto (`e99fc6d`: Consigli di intersezione, «La sede del coordinamento e delle decisioni»). Sorgenti dei loghi, strumenti, `docs/` e questa memoria spostati dentro `site/`, unico repository git.
