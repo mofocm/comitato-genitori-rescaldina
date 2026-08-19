@@ -86,6 +86,8 @@ Le copie PDF approvate e pubblicate sono:
 - `public/documenti/regolamento-comitato-genitori-rescaldina.pdf`;
 - `public/documenti/regolamento-comitato-genitori-istituto.pdf`.
 
+Il PDF del Regolamento del Comitato Genitori di Istituto attualmente pubblicato presenta un'incongruenza nota: il titolo richiama l'I.C. Dante Alighieri mentre il testo contiene il segnaposto `[nome]` ed è presentato sul sito come testo uniforme per i due istituti. Il 20 agosto 2026 è stato deciso di lasciarlo invariato temporaneamente. Non correggere, rigenerare o rinominare il PDF: l'utente fornirà successivamente il documento corretto da sostituire sul sito.
+
 Il regolamento uniforme di istituto mantiene il segnaposto `[nome]` presente nel documento approvato. Non sostituirlo senza una nuova decisione collegiale. Il protocollo d'intesa resta in lavorazione e non va presentato come approvato.
 
 ## Comunicazione
@@ -93,7 +95,17 @@ Il regolamento uniforme di istituto mantiene il segnaposto `[nome]` presente nel
 - WhatsApp deve essere il canale principale e quotidiano.
 - Il sito pubblico è la fonte ordinata e consultabile per comunicazioni, appuntamenti, documenti e struttura del Comitato.
 - Il sito non deve sostituire WhatsApp, ma ridurre dispersione e rendere recuperabili le informazioni.
-- Canali, gruppi, ruoli di amministrazione, moderazione e link di accesso WhatsApp sono ancora da definire operativamente.
+- La struttura operativa della Community WhatsApp è stata approvata il 20 agosto 2026 ed è documentata in `docs/linee-guida-community-whatsapp.md`.
+- La Community è rivolta alle famiglie dell'I.C. Dante Alighieri e dell'I.C. Manzoni e comprende: un gruppo comune `Annunci | Comitato Genitori Rescaldina`; i gruppi facoltativi `Famiglie Dante Alighieri` e `Famiglie Manzoni`; il gruppo riservato `Comitato Genitori Rescaldina | Operativo`; eventuali gruppi temporanei di progetto.
+- I gruppi delle singole classi restano autonomi e completamente esterni alla Community.
+- L'accesso è controllato: il collegamento non è pubblico, viene distribuito tramite rappresentanti o direttamente dagli amministratori e le richieste sono approvate dopo una verifica informale dell'appartenenza a uno dei due istituti.
+- Gli amministratori generali sono il Presidente e i due Coordinatori di Istituto. Nel gruppo di ciascun istituto la moderazione quotidiana è affidata al relativo Coordinatore e a due collaboratori designati.
+- Nel gruppo Annunci pubblicano soltanto i tre amministratori generali. Le comunicazioni usano, quando utile, i prefissi `[TUTTI]`, `[DANTE]` e `[MANZONI]`.
+- Tutti i genitori possono scrivere nel gruppo Famiglie del proprio istituto. Sono ammessi esigenze generali, osservazioni, proposte e iniziative; sono esclusi casi personali, dati riconoscibili, polemiche individuali, contenuti politici, commerciali, offensivi o estranei alle finalità del Comitato.
+- I moderatori raccolgono i temi pertinenti; i Coordinatori li portano al gruppo Operativo e, quando necessario, ai Comitati di Istituto. WhatsApp non sostituisce riunioni, deliberazioni, votazioni formali o verbali.
+- I gruppi temporanei vengono creati soltanto per iniziative concrete, non decidono autonomamente a nome del Comitato e sono chiusi al termine dell'attività.
+- Il numero dedicato alla Community è stato scelto in linea di principio; gli aspetti tecnici relativi ad attivazione e custodia restano fuori dalla definizione strutturale e saranno affrontati successivamente.
+- I collegamenti WhatsApp non sono ancora disponibili e non devono essere pubblicati o inseriti nel sito fino all'apertura effettiva della Community.
 - Le comunicazioni pubbliche sulle decisioni e iniziative comuni sono diffuse dal Comitato Genitori Rescaldina attraverso i propri canali.
 - Comunicazioni, verbali e documenti devono rispettare riservatezza, protezione dei dati personali e ruolo delle istituzioni scolastiche.
 - Verbali e documenti possono essere condivisi in forma integrale o sintetica in base alle esigenze di riservatezza.
@@ -243,6 +255,7 @@ Aggiornato il 19 agosto 2026, sul branch `contenuti-e-accessibilita`.
 - La Community WhatsApp è indicata come «prossimamente» e non è un link.
 - Il recapito pubblico è `info@comitatogenitorirescaldina.it`.
 - Esiste la pagina `/privacy/`. Il titolare del trattamento è indicato come il Presidente pro tempore del Comitato Genitori Rescaldina; il sito non usa moduli, profilazione o strumenti di analisi e nei controlli HTTP non ha impostato cookie.
+- Il 20 agosto 2026 è stato deciso di mantenere nell'informativa la carica di `Presidente pro tempore del Comitato Genitori Rescaldina`, associata al recapito `info@comitatogenitorirescaldina.it`, senza pubblicare nome e cognome. Il punto è considerato chiuso per l'attuale versione del sito e non va riaperto nelle revisioni tecniche salvo nuove decisioni del Comitato o indicazioni professionali vincolanti.
 - Non pubblicare nomi, numeri telefonici, link WhatsApp o date senza conferma dell'utente.
 
 Testi approvati il 19 agosto 2026, dopo tre revisioni. Regola terminologica da rispettare ovunque:
