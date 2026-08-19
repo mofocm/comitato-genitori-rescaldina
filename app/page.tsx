@@ -33,15 +33,15 @@ const faq = [
   ["Devo pagare qualcosa?",
     "No. Il Comitato non raccoglie quote e non gestisce fondi: non ha un tesoriere e non apre conti correnti. Se un'iniziativa comporta una spesa, se ne occupano la scuola o un altro soggetto formalmente costituito."],
   ["Devo essere rappresentante di classe per partecipare?",
-    "No. Alle riunioni può partecipare qualsiasi genitore. Essere rappresentante eletto conta solo quando si arriva a una votazione formale."],
+    "No. Alle riunioni del Comitato di Istituto può partecipare qualsiasi genitore, intervenire e formulare proposte. Essere rappresentante eletto conta quando si arriva a una votazione formale."],
   ["Posso venire solo ad ascoltare?",
-    "Sì. Si può partecipare senza intervenire e senza assumere alcun impegno."],
+    "Sì. Alle riunioni del Comitato di Istituto si può partecipare senza intervenire e senza assumere alcun impegno."],
   ["Chi decide?",
     "Le questioni interne a una scuola vengono esaminate dal Comitato di Istituto di quella scuola, che ne trasmette le risultanze al coordinamento. Il Comitato Genitori Rescaldina assume le decisioni del Comitato, definisce la posizione comune dei genitori e cura i rapporti con le scuole, il Comune e il territorio. Le decisioni si cercano prima di tutto attraverso il confronto; quando serve si vota, a maggioranza semplice dei presenti."],
   ["Che differenza c'è fra il comitato della mia scuola e il Comitato Genitori Rescaldina?",
     "Il comitato della tua scuola esamina le questioni interne a quell'istituto e ne trasmette le risultanze al coordinamento. Il Comitato Genitori Rescaldina assume le decisioni del Comitato, definisce la posizione comune dei genitori e cura i rapporti con le scuole, il Comune e il territorio."],
   ["Il Comitato può intervenire su un problema della classe di mio figlio?",
-    "Il Comitato non interviene nella gestione dei singoli casi e non si sostituisce ai docenti o al Dirigente scolastico. Può però ascoltare una segnalazione e, quando questa evidenzia una difficoltà di interesse più generale, rappresentarla nelle sedi competenti."],
+    "Il Comitato può raccogliere difficoltà, esigenze e problematiche emerse nel contesto scolastico e favorirne la corretta rappresentazione ai soggetti competenti. Non si sostituisce però ai docenti, al Dirigente scolastico o agli organi collegiali."],
   ["Come propongo un'iniziativa?",
     "Portandola a una riunione, oppure segnalandola al Coordinatore del comitato del proprio istituto. Le proposte vengono trasmesse al Comitato Genitori Rescaldina."],
 ];
@@ -139,7 +139,8 @@ export default function Home() {
             </ul>
 
             <h3>Come si partecipa</h3>
-            <p>Alle riunioni può partecipare qualsiasi genitore: intervenire, portare un problema, proporre un&apos;iniziativa. Non serve avere un incarico.</p>
+            <p>Alle riunioni dei Comitati di Istituto può partecipare qualsiasi genitore: intervenire, portare un problema, proporre un&apos;iniziativa. Non serve avere un incarico.</p>
+            <p>Alle riunioni del Comitato Genitori Rescaldina partecipano i suoi dodici componenti. Dirigenti scolastici, docenti, rappresentanti del Comune e altri soggetti utili possono essere invitati, senza diritto di voto.</p>
             <p>Le decisioni si cercano prima di tutto attraverso il confronto. Quando serve una votazione formale:</p>
             <ul>
               <li>nei <strong>Comitati di Istituto</strong> votano i rappresentanti dei genitori eletti nei Consigli di classe, di interclasse e di Istituto, come previsto dalla normativa scolastica. Il risultato costituisce la posizione dell&apos;istituto, che viene trasmessa al coordinamento;</li>
@@ -149,12 +150,12 @@ export default function Home() {
             <h3>Come si entra</h3>
             <p>Il percorso è questo:</p>
             <ul>
-              <li>all&apos;inizio dell&apos;anno scolastico si viene eletti rappresentanti dei genitori nel Consiglio di classe o di interclasse;</li>
+              <li>si viene eletti rappresentanti dei genitori in un Consiglio di classe o di interclasse, oppure nel Consiglio di Istituto;</li>
               <li>i rappresentanti eletti formano il Comitato Genitori del proprio istituto;</li>
               <li>nella prima assemblea utile dopo le elezioni, il Comitato di Istituto elegge fra i propri componenti il Coordinatore e i cinque collaboratori;</li>
               <li>Coordinatore e collaboratori entrano a far parte del Comitato Genitori Rescaldina.</li>
             </ul>
-            <p>Per partecipare alle riunioni e portare proposte, però, non occorre nulla di tutto questo: basta esserci.</p>
+            <p>Per partecipare alle riunioni del proprio Comitato di Istituto e portare proposte, però, non occorre avere un incarico.</p>
             <a className="text-link prose-link" href="#faq">Leggi le domande frequenti <Arrow /></a>
           </div>
         </section>
@@ -188,7 +189,7 @@ export default function Home() {
 
         <section className="section topics-section">
           <div className="topics-intro"><p className="eyebrow">Le priorità</p><h2>Su cosa lavoriamo</h2><p>Le esperienze quotidiane delle famiglie diventano confronto, collaborazione e proposta.</p></div>
-          <div className="topics-list">{topics.map((topic, index) => <a href="#partecipa" key={topic} aria-label={`Proponi un tema su: ${topic}`}><span>0{index + 1}</span><strong>{topic}</strong><Arrow /></a>)}</div>
+          <div className="topics-list">{topics.map((topic, index) => <div className="topic-item" key={topic}><span>0{index + 1}</span><strong>{topic}</strong></div>)}</div>
         </section>
 
         <section className="appointment-band" id="appuntamenti">
@@ -214,7 +215,7 @@ export default function Home() {
         </section>
 
         <section className="participate-section" id="partecipa">
-          <div className="participate-copy"><p className="eyebrow eyebrow-light">Partecipa</p><h2>Il Comitato inizia dall&apos;ascolto.</h2><p>Alle riunioni può partecipare qualsiasi genitore: intervenire, portare un problema, proporre un&apos;iniziativa.</p><p>Quando serve una votazione formale votano i rappresentanti eletti, come previsto dalla normativa scolastica.</p></div>
+          <div className="participate-copy"><p className="eyebrow eyebrow-light">Partecipa</p><h2>Il Comitato inizia dall&apos;ascolto.</h2><p>Alle riunioni dei Comitati di Istituto può partecipare qualsiasi genitore: intervenire, portare un problema, proporre un&apos;iniziativa.</p><p>Quando serve una votazione formale votano i rappresentanti eletti, come previsto dai regolamenti.</p></div>
           <div className="participate-links">
             <div className="whatsapp-link"><span>Canale principale</span><strong>Community WhatsApp — in attivazione</strong></div>
             <a href="#appuntamenti"><span>Incontri</span><strong>Partecipa al prossimo appuntamento</strong><Arrow /></a>

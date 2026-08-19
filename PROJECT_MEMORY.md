@@ -242,7 +242,7 @@ Testi approvati il 19 agosto 2026, dopo tre revisioni. Regola terminologica da r
 
 Non scrivere «assume le decisioni finali»: si legge in contrasto con «non decide al posto della scuola». Nei Comitati di Istituto la votazione formale produce **la posizione dell'istituto**, non la decisione conclusiva.
 
-Criterio adottato sui casi individuali, che **non deriva dai regolamenti** ma è una scelta di funzionamento: il Comitato non interviene nella gestione dei singoli casi e non si sostituisce a docenti o Dirigente, ma può ascoltare una segnalazione e rappresentarla nelle sedi competenti quando evidenzia una difficoltà di interesse più generale.
+Criterio sulle difficoltà scolastiche: non introdurre divieti ulteriori rispetto ai regolamenti. Il Comitato può raccogliere difficoltà, esigenze e problematiche emerse nel contesto scolastico e favorirne la corretta rappresentazione ai soggetti competenti; non sostituisce le competenze di docenti, Dirigenti, organi collegiali o altre istituzioni.
 
 ### Manutenibilità
 
@@ -263,7 +263,7 @@ La home attuale conserva comunicazioni, temi e documenti come array in `site/app
 
 ## Priorità aperte
 
-Stato al 19 agosto 2026. Il branch `contenuti-e-accessibilita` non è ancora unito a `main`: contiene i testi approvati, le correzioni di accessibilità, i metadati social e i test. Build verde, lint pulito, 7 test su 7.
+Stato al 20 agosto 2026. Il branch `contenuti-e-accessibilita` non è ancora unito a `main`: contiene i testi approvati, le correzioni di accessibilità, i metadati social e i test. Build verde, lint pulito, 10 test su 10.
 
 1. Revisionare collegialmente i testi dei due regolamenti e del protocollo d'intesa. I regolamenti sono la fonte preminente per i contenuti organizzativi del sito. I due istituti non hanno Consigli di intersezione: composizione, voto e percorso di ingresso citano quindi soltanto i Consigli di classe e di interclasse, oltre al Consiglio di Istituto dove previsto.
 2. Definire architettura e link della Community WhatsApp.
@@ -271,7 +271,7 @@ Stato al 19 agosto 2026. Il branch `contenuti-e-accessibilita` non è ancora uni
 4. Rendere aggiornabili comunicazioni, appuntamenti e documenti anche da non tecnici. Opzione raccomandata: file Markdown modificati dall'interfaccia web di GitHub. **Da verificare prima**: che OpenAI Sites ripubblichi in automatico da GitHub; altrimenti Cloudflare Pages, stesso stack e stesso costo.
 5. Collegare `comitatogenitorirescaldina.it`. Fino ad allora **non diffondere il link `.chatgpt.site`** nei gruppi: le anteprime restano in cache per anni. E non impostare `canonical` sul dominio finale prima che risolva.
 6. Completare pagine dedicate quando arriverà la prima comunicazione reale. Il momento della rottura non è un numero di sezioni: è quando qualcuno vorrà condividere **una singola comunicazione** su WhatsApp, perché un'ancora non ha metadati propri e l'anteprima mostrerebbe sempre la home.
-7. **Privacy prima del lancio**: manca l'informativa, ed è bloccata su chi sia il titolare del trattamento. Il Comitato non ha personalità giuridica, quindi non può esserlo: va indicato il Presidente pro tempore con recapito dedicato, oppure la persona fisica che gestisce sito e dominio. Il sito non imposta cookie propri; Cloudflare imposta `__cf_bm`, tecnico, da citare nell'informativa. Da verificare in incognito se OpenAI Sites ne aggiunga altri.
+7. **Privacy prima del lancio**: manca l'informativa e va individuato il titolare del trattamento verificando chi determina concretamente finalità e mezzi dei trattamenti collegati al sito. L'assenza di personalità giuridica non esclude automaticamente che un comitato possa essere qualificato come titolare. Prima di redigere l'informativa vanno inoltre verificati sul dominio definitivo hosting, log, cookie e servizi effettivamente attivi, senza attribuire preventivamente cookie o ruoli a soggetti non ancora accertati.
 8. Controllo finale di accessibilità, SEO e prestazioni prima del lancio.
 
 Non rientra negli obblighi della normativa italiana sull'accessibilità: non è PA, non ha personalità giuridica, non ha fatturato, non svolge attività economica. La valutazione cambierebbe se il sito venisse ospitato o co-brandizzato dai due Istituti, che invece sono soggetti obbligati.
@@ -290,3 +290,4 @@ Non rientra negli obblighi della normativa italiana sull'accessibilità: non è 
 - 19 agosto 2026: approvata la famiglia `brand/loghi/ridisegnato/` e installata nel sito (favicon, logo orizzontale, marchio dell'intestazione). Menu mobile riscritto come componente client, con chiusura su voce, Esc e click fuori, e ritorno del focus al pulsante dopo Esc; verificato per esecuzione. `#comitati` collegato all'accesso rapido «Capire come funziona».
 - 19 agosto 2026: branch `contenuti-e-accessibilita` committato (`6f881c8`, 15 file) e corretto (`e99fc6d`: Consigli di intersezione, «La sede del coordinamento e delle decisioni»). Dopo la conferma che i due istituti non hanno Consigli di intersezione e che i regolamenti sono la fonte preminente, il riferimento all'intersezione è stato rimosso dal sito. Sorgenti dei loghi, strumenti, `docs/` e questa memoria spostati dentro `site/`, unico repository git.
 - 19 agosto 2026: `header` e `footer` spostati fuori da `main`. Verificato per esecuzione che i ruoli `banner`, `main` e `contentinfo` risultino landmark di primo livello a 1440 e 390 px, con header ancora `sticky`, nessuna ancora morta e menu mobile funzionante. Aggiunto un test che impedisce il ritorno del difetto. Catena della favicon bloccata a versioni esatte.
+- 20 agosto 2026: riallineati i testi del sito ai due regolamenti prevalenti. La partecipazione libera è attribuita alle riunioni dei Comitati di Istituto; il coordinamento Rescaldina resta composto dai dodici membri e dagli eventuali invitati. Rimossa la regola non approvata sui casi individuali, corretto il percorso di ingresso e rese non interattive le priorità finché non esiste un canale reale per proporle. Corretta anche la premessa sul titolare del trattamento.

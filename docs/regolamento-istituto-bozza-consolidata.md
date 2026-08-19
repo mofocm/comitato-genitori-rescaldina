@@ -42,8 +42,6 @@ Fanno parte del Comitato:
 
 Tutti i genitori degli alunni dell'Istituto possono partecipare alle riunioni, intervenire e formulare proposte.
 
-Le decisioni sono assunte preferibilmente attraverso il confronto e la ricerca di una posizione condivisa. Quando sia necessario procedere a una votazione formale, hanno diritto di voto i rappresentanti dei genitori regolarmente eletti.
-
 ### Art. 4 - Coordinatore e collaboratori
 
 Il Comitato elegge tra i propri componenti un Coordinatore di Istituto e cinque collaboratori.

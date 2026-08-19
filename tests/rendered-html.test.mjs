@@ -154,3 +154,29 @@ test("header e footer restano fuori da main", () => {
     "C'è più di un elemento main.",
   );
 });
+
+test("la partecipazione libera è attribuita ai Comitati di Istituto", () => {
+  const html = renderedHtml();
+  assert.match(html, /Alle riunioni dei Comitati di Istituto può partecipare qualsiasi genitore/);
+  assert.match(html, /Alle riunioni del Comitato Genitori Rescaldina partecipano i suoi dodici componenti/);
+  assert.doesNotMatch(
+    html,
+    /Alle riunioni può partecipare qualsiasi genitore/,
+    "La partecipazione libera è tornata a essere attribuita indistintamente anche al coordinamento.",
+  );
+});
+
+test("non introduce una regola non approvata sui casi individuali", () => {
+  const html = renderedHtml();
+  assert.doesNotMatch(html, /non interviene nella gestione dei singoli casi/i);
+  assert.match(html, /può raccogliere difficoltà, esigenze e problematiche emerse nel contesto scolastico/i);
+});
+
+test("le priorità non fingono di essere proposte inviabili", () => {
+  const html = renderedHtml();
+  const topics = html.match(/<div class="topics-list">([\s\S]*?)<\/section>/)?.[1];
+
+  assert.ok(topics, "La sezione delle priorità non è stata trovata.");
+  assert.doesNotMatch(html, /aria-label="Proponi un tema su:/);
+  assert.doesNotMatch(topics, /<a\s/);
+});

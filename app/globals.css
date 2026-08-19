@@ -120,11 +120,9 @@ h2 { margin-bottom:22px; color:var(--navy); font-size:52px; font-weight:600; let
 .topics-section { display:grid; grid-template-columns:.72fr 1.28fr; gap:100px; align-items:start; }
 .topics-intro>p:last-child,.documents-heading>p:last-child { max-width:340px; color:var(--muted); font-size:15px; line-height:1.6; }
 .topics-list,.document-list { border-top:1px solid var(--line); }
-.topics-list a { min-height:66px; display:grid; grid-template-columns:48px 1fr 28px; align-items:center; gap:15px; border-bottom:1px solid var(--line); transition:padding .2s ease,color .2s ease; }
-.topics-list a:hover { padding-left:8px; color:var(--coral-text); }
-.topics-list a>span:first-child { color:var(--coral-text); font-size:10px; font-weight:800; }
+.topic-item { min-height:66px; display:grid; grid-template-columns:48px 1fr; align-items:center; gap:15px; border-bottom:1px solid var(--line); }
+.topic-item>span:first-child { color:var(--coral-text); font-size:10px; font-weight:800; }
 .topics-list strong { font-size:15px; font-weight:600; }
-.topics-list a>span:last-child { justify-self:end; font-size:18px; }
 
 .appointment-band { width:100%; display:grid; grid-template-columns:minmax(320px,.7fr) minmax(0,1.3fr); gap:100px; align-items:center; padding:82px max(32px,calc((100% - 1320px)/2)); background:var(--ochre); }
 .appointment-band .eyebrow { color:var(--navy-deep); }
@@ -199,14 +197,14 @@ h2 { margin-bottom:22px; color:var(--navy); font-size:52px; font-weight:600; let
   .brand-mark { width:34px; height:34px; transform:scale(.88); transform-origin:left center; }
   .header-cta { display:none; }
   .hero,.section,.site-footer { width:calc(100% - 40px); }
-  .hero { min-height:0; padding:38px 0 0; gap:30px; }
-  h1 { font-size:48px; line-height:.98; }
+  .hero { min-height:0; padding:28px 0 0; gap:20px; }
+  h1 { margin-bottom:18px; font-size:48px; line-height:.98; }
   h2 { font-size:38px; line-height:1.03; }
-  .hero-intro { font-size:17px; }
+  .hero-intro { margin-bottom:22px; font-size:17px; }
   .hero-actions { flex-direction:column; align-items:stretch; }
   .button { width:100%; }
-  /* Alzato da 280 a 330: a 280 il cerchio copriva la riga di testo sopra. */
-  .hero-visual { min-height:330px; margin:0 -20px; }
+  /* A 300 px il diagramma resta leggibile e lascia intravedere la sezione successiva. */
+  .hero-visual { min-height:300px; margin:0 -20px; }
   .visual-intro { top:22px; left:20px; }
   .visual-school { height:52%; padding:16px 20px; }
   .visual-school strong { font-size:19px; }
