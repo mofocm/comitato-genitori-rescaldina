@@ -46,3 +46,6 @@ yarn-error.log*
 
 # working dir degli script dei loghi
 /brand/strumenti/fav/
+
+# dipendenze locali degli script dei loghi
+/brand/strumenti/node_modules/

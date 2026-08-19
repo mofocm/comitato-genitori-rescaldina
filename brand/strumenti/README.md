@@ -11,9 +11,20 @@ node raster-fav.mjs     # 3. fav/colore-384.png
 python3 build-ico.py    # 4. fav/favicon.ico con 16, 32 e 48 px
 ```
 
-Dipendenze, **nessuna delle quali è fra quelle del sito**: `playwright` va
-installato a parte (`npm i playwright && npx playwright install chromium`),
-insieme a `pillow`, `numpy` e `scipy`.
+## Ambiente
+
+Le dipendenze **non sono quelle del sito** e sono versionate qui, perché la
+rasterizzazione dipende anche dalla revisione di Chromium che Playwright porta
+con sé: una versione diversa può produrre bordi antialiasati diversi e quindi
+file non identici.
+
+```sh
+npm ci                              # playwright 1.61.1, dal lockfile
+npx playwright install chromium     # revisione 1228 — Chromium 149.0.7827.55
+pip install -r requirements.txt     # pillow 12.1.1, numpy 2.4.4, scipy 1.17.1
+```
+
+Ambiente verificato: Node 22.23.1, Python 3.14.6.
 
 I file definitivi si copiano poi in `../loghi/ridisegnato/` e in
 `../../public/`. Verificato il 19 agosto 2026: la catena riproduce

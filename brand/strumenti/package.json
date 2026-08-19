@@ -1,0 +1,13 @@
+{
+  "name": "comitato-genitori-strumenti-loghi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rigenera favicon-16.png e favicon.ico dal marchio vettoriale. Pacchetto separato da quello del sito: playwright non è una dipendenza del sito e non deve diventarlo.",
+  "scripts": {
+    "favicon": "node rasterize.mjs && python3 build-favicon.py && node raster-fav.mjs && python3 build-ico.py"
+  },
+  "dependencies": {
+    "playwright": "1.61.1"
+  }
+}

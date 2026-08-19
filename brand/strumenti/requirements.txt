@@ -1,0 +1,6 @@
+# Versioni dell'ambiente in cui la catena ha prodotto favicon-16.png e
+# favicon.ico identici byte per byte ai file versionati (19 agosto 2026).
+# Python 3.14.6.
+pillow==12.1.1
+numpy==2.4.4
+scipy==1.17.1
