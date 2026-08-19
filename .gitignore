@@ -38,3 +38,8 @@ yarn-error.log*
 /.wrangler/
 /outputs/
 /work/
+
+# local audit output: screenshots and generated bundle
+/.artifacts/
+# playwright logs and temporary captures
+/.playwright-cli/
