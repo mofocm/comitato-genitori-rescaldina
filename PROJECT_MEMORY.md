@@ -213,6 +213,7 @@ I file in `public/` restano le copie usate dal sito. Nella cartella superiore re
 
 - Codice: `site/`. Richiede **Node 22.13+**; con Node 18 la build fallisce con un errore che non nomina mai la versione. Esiste `site/.nvmrc`.
 - Il server di sviluppo va spento prima di riverificare: un processo `vinext` rimasto attivo continua a servire una build vecchia e fa sembrare che le modifiche non abbiano effetto.
+- Per ispezionare i ruoli ARIA con Playwright si usa `locator.ariaSnapshot()`. **`page.accessibility.snapshot()` non esiste più** dalla 1.61: fallisce con `Cannot read properties of undefined (reading 'snapshot')`. Molti esempi in circolazione usano ancora la vecchia API.
 - La build produce un **worker SSR, non HTML statico**: i test interrogano il server, non leggono file da `dist/`.
 - Stack: React 19, TypeScript, vinext, Vite, Cloudflare runtime e OpenAI Sites.
 - Il sito è renderizzato sul server. L'**unica** eccezione è `site/app/MobileMenu.tsx`, un componente `"use client"` isolato: nessun altro JavaScript di interazione. Deciso il 19 agosto 2026; scartato lo `<script>` inline nel layout. Se serve altra interattività, aggiungere componenti client isolati, non script nel layout.
