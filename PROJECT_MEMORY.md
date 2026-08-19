@@ -163,7 +163,7 @@ Deciso il 19 agosto 2026: **DM Sans**, per il sito e per i loghi.
 
 ### Logo
 
-I riferimenti generati restano in radice: `logo-orizzontale-riferimento.png`, `logo-circolare-riferimento.png`, `logo-comitato-genitori-rescaldina.svg` (prima bozza, contiene spaziatura negativa e dipendenza da font: non usare).
+I riferimenti generati stanno in `brand/riferimenti/`: `logo-orizzontale-riferimento.png` e `logo-circolare-riferimento.png` sono i PNG da cui è stato vettorializzato il marchio, quindi le sorgenti originarie; `logo-comitato-genitori-rescaldina.svg` è la prima bozza e **non va usata**, perché contiene spaziatura negativa e dipende da un font installato.
 
 Il marchio è stato vettorializzato dal PNG di riferimento. In `brand/loghi/` esistono due versioni:
 
@@ -209,7 +209,7 @@ Struttura del repository, decisa il 19 agosto 2026. **`site/` è l'unico reposit
 - `docs/` — briefing e snapshot dei regolamenti;
 - `PROJECT_MEMORY.md` — questo file.
 
-I file in `public/` restano le copie usate dal sito. Nella cartella superiore restano solo `CLAUDE.md` e i tre riferimenti grafici generati (`logo-orizzontale-riferimento.png`, `logo-circolare-riferimento.png`, `logo-comitato-genitori-rescaldina.svg`): **non sono versionati**, quindi vanno spostati anche loro se si vuole conservarli.
+I file in `public/` restano le copie usate dal sito. Nella cartella superiore resta solo `CLAUDE.md`, che non è versionato: sta lì perché è il file di istruzioni letto dagli agenti all'apertura della cartella di progetto, e spostarlo cambierebbe chi lo legge.
 
 - Codice: `site/`. Richiede **Node 22.13+**; con Node 18 la build fallisce con un errore che non nomina mai la versione. Esiste `site/.nvmrc`.
 - Il server di sviluppo va spento prima di riverificare: un processo `vinext` rimasto attivo continua a servire una build vecchia e fa sembrare che le modifiche non abbiano effetto.

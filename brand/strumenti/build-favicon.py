@@ -3,7 +3,8 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-K = 10                       # erosione, in px di lavoro: allarga vuoti e distanze
+K = 12                       # erosione, in px di lavoro: allarga vuoti e distanze
+GAMMA = 0.65                 # recupera il peso che il tratto perde nel downsampling
 NAV = (0x12, 0x35, 0x5B)
 OUT = "fav/favicon-16.png"
 
@@ -25,6 +26,7 @@ canvas[oy:oy + crop.shape[0], ox:ox + crop.shape[1]] = crop
 
 a = np.asarray(Image.fromarray((canvas * 255).astype(np.uint8))
                .resize((size, size), Image.LANCZOS)).astype(np.float32) / 255.0
+a = np.clip(a, 0, 1) ** GAMMA
 rgb = np.stack([NAV[c] + (255 - NAV[c]) * a for c in range(3)], axis=-1)
 img = Image.fromarray(rgb.round().astype(np.uint8))
 img.save(OUT)

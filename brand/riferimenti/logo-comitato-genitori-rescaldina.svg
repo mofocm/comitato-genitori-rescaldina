@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Comitato Genitori Rescaldina - prima bozza vettoriale</title>
+  <desc id="desc">Logo orizzontale e badge circolare con tre forme organiche collegate.</desc>
+
+  <defs>
+    <style>
+      .navy { fill: #12355B; }
+      .green { fill: #6FA47C; }
+      .ochre { fill: #D99A16; }
+      .coral { fill: #E76F51; }
+      .wordmark { fill: #12355B; font-family: 'DM Sans', 'Avenir Next', Arial, sans-serif; }
+    </style>
+
+    <g id="mark">
+      <path class="green" d="M24 112C17 73 39 34 77 24c20-5 39 3 48 19-17-5-31 1-40 16-10 17-7 37-19 51-11 13-37 14-42 2Z"/>
+      <path class="navy" d="M216 112c7-39-15-78-53-88-20-5-39 3-48 19 17-5 31 1 40 16 10 17 7 37 19 51 11 13 37 14 42 2Z"/>
+      <path class="ochre" d="M51 139c18-17 39-17 56-1 14 13 21 29 38 31 20 3 39-13 52-30 5 25-8 56-36 73-36 22-85 11-106-18-14-19-15-40-4-55Z"/>
+      <circle cx="65" cy="67" r="16" fill="#fff"/>
+      <circle cx="175" cy="67" r="16" fill="#fff"/>
+      <circle cx="120" cy="174" r="16" fill="#fff"/>
+    </g>
+  </defs>
+
+  <!-- Primary horizontal version -->
+  <g transform="translate(54 142)">
+    <use href="#mark" transform="scale(.82)"/>
+    <text class="wordmark" x="218" y="100" font-size="42" font-weight="400" letter-spacing=".3">Comitato Genitori</text>
+    <text class="wordmark" x="218" y="161" font-size="72" font-weight="600" letter-spacing="-.5">Rescaldina</text>
+  </g>
+
+  <!-- Compact circular version -->
+  <g transform="translate(870 310)">
+    <circle r="178" fill="#fff" stroke="#12355B" stroke-width="6"/>
+    <path id="top-arc" d="M-137-96A167 167 0 0 1 137-96" fill="none"/>
+    <path id="bottom-arc" d="M-137 96A167 167 0 0 0 137 96" fill="none"/>
+    <text class="wordmark" font-size="23" font-weight="600" letter-spacing="3.2">
+      <textPath href="#top-arc" startOffset="50%" text-anchor="middle">COMITATO GENITORI</textPath>
+    </text>
+    <text class="wordmark" font-size="23" font-weight="600" letter-spacing="4.2">
+      <textPath href="#bottom-arc" startOffset="50%" text-anchor="middle">RESCALDINA</textPath>
+    </text>
+    <use href="#mark" transform="translate(-96 -96) scale(.8)"/>
+    <circle cx="-145" cy="0" r="5" class="coral"/>
+    <circle cx="145" cy="0" r="5" class="coral"/>
+  </g>
+</svg>
