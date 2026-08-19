@@ -131,3 +131,26 @@ test("non vengono annunciate comunicazioni o date non confermate", () => {
     "Lo stato vuoto delle comunicazioni è stato rimosso senza che ci siano comunicazioni reali.",
   );
 });
+
+test("header e footer restano fuori da main", () => {
+  const html = renderedHtml();
+  const header = html.indexOf("</header>");
+  const main = html.indexOf("<main");
+  const mainEnd = html.indexOf("</main>");
+  const footer = html.indexOf("<footer");
+
+  assert.ok(header !== -1 && main !== -1 && footer !== -1, "Manca uno fra header, main e footer.");
+  assert.ok(
+    header < main,
+    "L'header è finito dentro main: perde il ruolo landmark banner.",
+  );
+  assert.ok(
+    mainEnd < footer,
+    "Il footer è finito dentro main: perde il ruolo landmark contentinfo.",
+  );
+  assert.equal(
+    html.match(/<main[\s>]/g)?.length,
+    1,
+    "C'è più di un elemento main.",
+  );
+});

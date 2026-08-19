@@ -262,17 +262,16 @@ La home attuale conserva comunicazioni, temi e documenti come array in `site/app
 
 ## Priorità aperte
 
-Stato al 19 agosto 2026. Il branch `contenuti-e-accessibilita` non è ancora unito a `main`: contiene i testi approvati, le correzioni di accessibilità, i metadati social e i test. Build verde, lint pulito, 6 test su 6.
+Stato al 19 agosto 2026. Il branch `contenuti-e-accessibilita` non è ancora unito a `main`: contiene i testi approvati, le correzioni di accessibilità, i metadati social e i test. Build verde, lint pulito, 7 test su 7.
 
 1. Revisionare collegialmente i testi dei due regolamenti e del protocollo d'intesa. I regolamenti sono la fonte preminente per i contenuti organizzativi del sito. I due istituti non hanno Consigli di intersezione: composizione, voto e percorso di ingresso citano quindi soltanto i Consigli di classe e di interclasse, oltre al Consiglio di Istituto dove previsto.
-2. **`header` e `footer` sono dentro `main`** in `app/page.tsx`: non funzionano come landmark globali `banner` e `contentinfo`. Non è una regressione — era fuori dall'ambito approvato — ma va sistemato con un commit tecnico dedicato.
-3. Definire architettura e link della Community WhatsApp.
-4. Collegare PDF reali e **un recapito confermato**: senza, le FAQ non possono rispondere a «come vi contatto».
-5. Rendere aggiornabili comunicazioni, appuntamenti e documenti anche da non tecnici. Opzione raccomandata: file Markdown modificati dall'interfaccia web di GitHub. **Da verificare prima**: che OpenAI Sites ripubblichi in automatico da GitHub; altrimenti Cloudflare Pages, stesso stack e stesso costo.
-6. Collegare `comitatogenitorirescaldina.it`. Fino ad allora **non diffondere il link `.chatgpt.site`** nei gruppi: le anteprime restano in cache per anni. E non impostare `canonical` sul dominio finale prima che risolva.
-7. Completare pagine dedicate quando arriverà la prima comunicazione reale. Il momento della rottura non è un numero di sezioni: è quando qualcuno vorrà condividere **una singola comunicazione** su WhatsApp, perché un'ancora non ha metadati propri e l'anteprima mostrerebbe sempre la home.
-8. **Privacy prima del lancio**: manca l'informativa, ed è bloccata su chi sia il titolare del trattamento. Il Comitato non ha personalità giuridica, quindi non può esserlo: va indicato il Presidente pro tempore con recapito dedicato, oppure la persona fisica che gestisce sito e dominio. Il sito non imposta cookie propri; Cloudflare imposta `__cf_bm`, tecnico, da citare nell'informativa. Da verificare in incognito se OpenAI Sites ne aggiunga altri.
-9. Controllo finale di accessibilità, SEO e prestazioni prima del lancio.
+2. Definire architettura e link della Community WhatsApp.
+3. Collegare PDF reali e **un recapito confermato**: senza, le FAQ non possono rispondere a «come vi contatto».
+4. Rendere aggiornabili comunicazioni, appuntamenti e documenti anche da non tecnici. Opzione raccomandata: file Markdown modificati dall'interfaccia web di GitHub. **Da verificare prima**: che OpenAI Sites ripubblichi in automatico da GitHub; altrimenti Cloudflare Pages, stesso stack e stesso costo.
+5. Collegare `comitatogenitorirescaldina.it`. Fino ad allora **non diffondere il link `.chatgpt.site`** nei gruppi: le anteprime restano in cache per anni. E non impostare `canonical` sul dominio finale prima che risolva.
+6. Completare pagine dedicate quando arriverà la prima comunicazione reale. Il momento della rottura non è un numero di sezioni: è quando qualcuno vorrà condividere **una singola comunicazione** su WhatsApp, perché un'ancora non ha metadati propri e l'anteprima mostrerebbe sempre la home.
+7. **Privacy prima del lancio**: manca l'informativa, ed è bloccata su chi sia il titolare del trattamento. Il Comitato non ha personalità giuridica, quindi non può esserlo: va indicato il Presidente pro tempore con recapito dedicato, oppure la persona fisica che gestisce sito e dominio. Il sito non imposta cookie propri; Cloudflare imposta `__cf_bm`, tecnico, da citare nell'informativa. Da verificare in incognito se OpenAI Sites ne aggiunga altri.
+8. Controllo finale di accessibilità, SEO e prestazioni prima del lancio.
 
 Non rientra negli obblighi della normativa italiana sull'accessibilità: non è PA, non ha personalità giuridica, non ha fatturato, non svolge attività economica. La valutazione cambierebbe se il sito venisse ospitato o co-brandizzato dai due Istituti, che invece sono soggetti obbligati.
 
@@ -285,7 +284,8 @@ Non rientra negli obblighi della normativa italiana sull'accessibilità: non è 
 - Acquistato il dominio IONOS.
 - Realizzate esplorazioni del logo; il logo definitivo resta aperto.
 - Creata e pubblicata la seconda versione della home, verificata a 1440x900 e 390x844.
-- 19 agosto 2026: audit completo del sito, 39 rilievi. Sul branch `contenuti-e-accessibilita` sono stati implementati veridicità dei contenuti, contrasti, ancore, nuove sezioni (Chi siamo, I due istituti, FAQ), metadati Open Graph, DM Sans self-hostato e test riscritti (da 0 su 2 a 6 su 6, incluso il controllo automatico delle ancore rotte). Restano fuori per cautela: privacy, fonte contenuti, rimozione dei residui starter.
+- 19 agosto 2026: audit completo del sito, 39 rilievi. Sul branch `contenuti-e-accessibilita` sono stati implementati veridicità dei contenuti, contrasti, ancore, nuove sezioni (Chi siamo, I due istituti, FAQ), metadati Open Graph, DM Sans self-hostato e test riscritti (da 0 su 2 a 7 su 7, incluso il controllo automatico delle ancore rotte). Restano fuori per cautela: privacy, fonte contenuti, rimozione dei residui starter.
 - 19 agosto 2026: marchio vettorializzato dal PNG di riferimento, in due versioni alternative. Carattere DM Sans deciso per sito e loghi.
 - 19 agosto 2026: approvata la famiglia `brand/loghi/ridisegnato/` e installata nel sito (favicon, logo orizzontale, marchio dell'intestazione). Menu mobile riscritto come componente client, con chiusura su voce, Esc e click fuori, e ritorno del focus al pulsante dopo Esc; verificato per esecuzione. `#comitati` collegato all'accesso rapido «Capire come funziona».
 - 19 agosto 2026: branch `contenuti-e-accessibilita` committato (`6f881c8`, 15 file) e corretto (`e99fc6d`: Consigli di intersezione, «La sede del coordinamento e delle decisioni»). Dopo la conferma che i due istituti non hanno Consigli di intersezione e che i regolamenti sono la fonte preminente, il riferimento all'intersezione è stato rimosso dal sito. Sorgenti dei loghi, strumenti, `docs/` e questa memoria spostati dentro `site/`, unico repository git.
+- 19 agosto 2026: `header` e `footer` spostati fuori da `main`. Verificato per esecuzione che i ruoli `banner`, `main` e `contentinfo` risultino landmark di primo livello a 1440 e 390 px, con header ancora `sticky`, nessuna ancora morta e menu mobile funzionante. Aggiunto un test che impedisce il ritorno del difetto. Catena della favicon bloccata a versioni esatte.
