@@ -136,6 +136,10 @@ Due condizioni prima che il budget "non piu di 15 KB gzip aggiuntivi" diventi vi
 1. **Delimitare le sorgenti di Tailwind** ad `app/` e `components/`, disabilitando prima il rilevamento automatico, cosi la prosa non puo piu generare utility. Finche non e fatto, ogni documento nuovo sposta la baseline e il budget misura anche cio che scriviamo, non solo cio che costruiamo. Con Tailwind 4.2.1 la modifica dovra usare `source(none)` sull'import e dichiarazioni `@source` esplicite; la sintassi e i percorsi effettivi vanno verificati con una build.
 2. **Ripuntare la baseline** al primo commit del repository GitHub che contiene quella delimitazione, quando il repository esistera. Da quel momento la baseline ha uno SHA verificabile, come richiesto dal piano.
 
+### Chiusura delle condizioni in Fase 1
+
+Entrambe le condizioni sono state chiuse dal commit `cdddb3d`. `app/globals.css` usa `source(none)` e dichiara come sorgenti soltanto `app/` e `components/`; un test strutturale impedisce di perdere la delimitazione. Ricostruita con Node 22.23.1 e misurata tramite `scripts/measure-assets.mjs`, la build pulita del commit misura JavaScript 111.644 B gzip e CSS 5.318 B gzip. Lo script comprime separatamente ogni asset con `zlib` a livello 9 e somma i risultati in ordine stabile. Per il JavaScript si ammette una tolleranza tecnica di 32 B per identificatori e nomi hash generati dalla build. Questa e la baseline canonica vincolante della V2.
+
 Se il prototipo venisse committato nella forma attuale, la baseline partirebbe con circa 1,2 KB gzip gia spesi: **poco meno di un decimo del budget della V2, per codice che nessuna pagina usa**. Non e una ragione per rimuoverlo adesso, ma e una ragione per non committarlo cosi.
 
 ### Tempi

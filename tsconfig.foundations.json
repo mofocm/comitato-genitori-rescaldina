@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "tsBuildInfoFile": ".next/cache/tsconfig.foundations.tsbuildinfo"
+  },
+  "include": [
+    "config/**/*.ts",
+    "content/**/*.ts",
+    "components/ui/**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

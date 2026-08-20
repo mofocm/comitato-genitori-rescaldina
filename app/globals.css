@@ -1,4 +1,8 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@source "./";
+@source "../components";
 
 /* DM Sans, self-hostato. Un solo file variabile copre i pesi 400, 500 e 700:
    37 KB per tutto il latino, nessuna richiesta a terzi, nessun tema privacy.
@@ -12,10 +16,6 @@
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
-/* --muted e --coral-text sono i valori corretti per il contrasto AA su fondo carta.
-   --coral resta il corallo pieno, usato solo per superfici, bordi e stati: su quegli usi
-   basta un rapporto di 3:1, che soddisfa. Non usare --coral per il testo. */
-:root { --navy:#12355b; --navy-deep:#0b2340; --paper:#f7f4ee; --paper-dark:#ebe6dc; --white:#fffdf9; --ink:#14283e; --muted:#5d6873; --sage:#75a481; --ochre:#d9a01d; --coral:#dc6b52; --coral-text:#b4442b; --line:rgba(18,53,91,.18); }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--paper); color:var(--ink); font-family:"DM Sans","Avenir Next","Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; }

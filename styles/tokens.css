@@ -1,0 +1,37 @@
+:root {
+  /* Non usare --color-coral per il testo: su carta non raggiunge AA.
+     Per il testo usare --color-coral-text. */
+  --color-navy: #12355b;
+  --color-navy-deep: #0b2340;
+  --color-paper: #f7f4ee;
+  --color-paper-dark: #ebe6dc;
+  --color-white: #fffdf9;
+  --color-ink: #14283e;
+  --color-muted: #5d6873;
+  --color-sage: #75a481;
+  --color-ochre: #d9a01d;
+  --color-coral: #dc6b52;
+  --color-coral-text: #b4442b;
+  --color-line: rgba(18, 53, 91, 0.18);
+
+  --radius-control: 5px;
+  --radius-card: 8px;
+  --space-page: max(32px, calc((100% - 1320px) / 2));
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Alias temporanei: preservano la V1 mentre la V2 adotta i nomi semantici. */
+  --navy: var(--color-navy);
+  --navy-deep: var(--color-navy-deep);
+  --paper: var(--color-paper);
+  --paper-dark: var(--color-paper-dark);
+  --white: var(--color-white);
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --sage: var(--color-sage);
+  --ochre: var(--color-ochre);
+  --coral: var(--color-coral);
+  --coral-text: var(--color-coral-text);
+  --line: var(--color-line);
+}
