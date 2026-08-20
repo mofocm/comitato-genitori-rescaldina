@@ -1,0 +1,548 @@
+<!--
+  RIFERIMENTO, NON CODICE DI PRODUZIONE.
+
+  Questo file e la specifica visiva in forma leggibile: scala tipografica,
+  spaziature, fasce di colore, comportamento sotto gli 860px. Si apre nel
+  browser e si misura.
+
+  Tre cose non vanno copiate cosi come sono:
+  - i caratteri arrivano da Google Fonts; sul sito vanno auto-ospitati;
+  - i contenuti sono finti, nessun dato reale su eventi, documenti o recapiti;
+  - i tre cerchi sono un segnaposto del marchio, non il marchio.
+
+  Sta sotto docs/ e non entra nel pacchetto pubblicato: l'esportazione copia
+  soltanto dist/client. Non e nemmeno letto da Tailwind, che guarda app/ e
+  components/.
+
+  Vedi docs/DIREZIONE_VISIVA.md.
+-->
+<title>Voce Comune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+
+<style>
+  :root {
+    --ground:#f7f4ee;
+    --ground-2:#ebe6dc;
+    --ink:#14283e;
+    --muted:#5d6873;
+    --brand:#12355b;
+    --brand-deep:#0b2340;
+    --on-brand:#f7f4ee;
+    --coral:#dc6b52;
+    --on-coral:#0b2340;  /* fisso: la fascia corallo non cambia col tema */
+    --ochre:#d9a01d;
+    --sage:#75a481;
+    --rule:rgba(18,53,91,.16);
+    --shell:#dcd6ca;
+    --shell-text:#4a5058;
+
+    --display:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;
+    --body:"DM Sans","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:#0d1620;
+      --ground-2:#131f2c;
+      --ink:#e6edf5;
+      --muted:#94a3b3;
+      --brand:#1b3a5e;
+      --brand-deep:#132b47;
+      --on-brand:#f2f6fb;
+      --rule:rgba(168,198,232,.20);
+      --shell:#070c12;
+      --shell-text:#8a9099;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:#0d1620;
+    --ground-2:#131f2c;
+    --ink:#e6edf5;
+    --muted:#94a3b3;
+    --brand:#1b3a5e;
+    --brand-deep:#132b47;
+    --on-brand:#f2f6fb;
+    --rule:rgba(168,198,232,.20);
+    --shell:#070c12;
+    --shell-text:#8a9099;
+  }
+
+  * { box-sizing:border-box; }
+
+  body {
+    margin:0;
+    background:var(--shell);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:1.0625rem;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a { color:inherit; }
+
+  /* ─── cornice del mockup ─────────────────────────────────────── */
+
+  .avviso {
+    position:sticky; top:0; z-index:9;
+    background:var(--ochre); color:#221a05;
+    font-size:.8125rem; font-weight:700;
+    letter-spacing:.06em; text-transform:uppercase;
+    padding:9px 20px; text-align:center;
+  }
+  .avviso span { font-weight:400; text-transform:none; letter-spacing:0; }
+
+  .etichetta-schermo {
+    max-width:1180px; margin:0 auto; padding:44px 24px 14px;
+    font-family:var(--body);
+    font-size:.8125rem; font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--shell-text);
+  }
+
+  .sito {
+    max-width:1180px; margin:0 auto;
+    background:var(--ground);
+    overflow:hidden;
+  }
+
+  /* ─── testata ────────────────────────────────────────────────── */
+
+  .testata {
+    display:flex; align-items:center; gap:14px;
+    padding:22px 40px;
+  }
+  .segno { width:34px; height:34px; flex:none; }
+  .testata .nome {
+    font-family:var(--display);
+    font-weight:700; font-size:1.0625rem; letter-spacing:-.015em;
+  }
+  .menu { margin-left:auto; display:flex; gap:26px; font-size:.9375rem; }
+  .menu a { text-decoration:none; color:var(--muted); }
+  .menu a.attivo { color:var(--ink); font-weight:500; }
+
+  /* ─── apertura ───────────────────────────────────────────────── */
+
+  .apertura { padding:40px 40px 72px; display:grid; gap:40px; grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr); align-items:center; }
+
+  .apertura h1 {
+    font-family:var(--display);
+    font-size:clamp(2.75rem,7.4vw,5.6rem);
+    font-weight:800;
+    line-height:.94;
+    letter-spacing:-.045em;
+    margin:0 0 24px;
+    text-wrap:balance;
+  }
+  .apertura .lede {
+    margin:0; max-width:44ch;
+    font-size:clamp(1.0625rem,1.5vw,1.3125rem);
+    line-height:1.45; color:var(--muted);
+  }
+  .apertura .lede b { color:var(--ink); font-weight:500; }
+
+  .stemma { width:100%; height:auto; display:block; }
+
+  /* ─── fascia appuntamenti ────────────────────────────────────── */
+
+  .fascia { padding:56px 40px 64px; }
+  .fascia.chiara { background:var(--ground-2); }
+
+  .occhio {
+    font-family:var(--body);
+    font-size:.8125rem; font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase;
+    color:var(--muted); margin:0 0 22px;
+  }
+
+  .h2 {
+    font-family:var(--display);
+    font-size:clamp(1.9rem,3.4vw,2.7rem);
+    font-weight:700; line-height:1.02; letter-spacing:-.03em;
+    margin:0 0 28px; text-wrap:balance;
+  }
+
+  .eventi { display:grid; gap:0; }
+  .evento {
+    display:grid; grid-template-columns:104px minmax(0,1fr) auto;
+    gap:24px; align-items:start;
+    padding:22px 0; border-top:1px solid var(--rule);
+    text-decoration:none;
+  }
+  .evento:last-child { border-bottom:1px solid var(--rule); }
+  .evento .quando { font-variant-numeric:tabular-nums; line-height:1; }
+  .evento .gg { display:block; font-size:.8125rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .evento .nn {
+    display:block; font-family:var(--display);
+    font-size:2.9rem; font-weight:800; letter-spacing:-.05em; line-height:.85;
+  }
+  .evento .mm { display:block; font-size:.8125rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-top:6px; }
+  .evento .titolo { font-family:var(--display); font-size:1.375rem; font-weight:600; letter-spacing:-.02em; line-height:1.2; }
+  .evento .dove { display:block; margin-top:6px; font-family:var(--body); font-size:.9375rem; font-weight:400; color:var(--muted); }
+  .evento .vai { align-self:center; font-size:.9375rem; color:var(--brand); white-space:nowrap; }
+  :root[data-theme="dark"] .evento .vai { color:var(--ochre); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .evento .vai { color:var(--ochre); } }
+
+  .chi {
+    display:inline-block; margin-top:10px; padding:2px 8px;
+    border:1px solid currentColor; color:var(--muted);
+    font-family:var(--body); font-size:.6875rem; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase;
+  }
+
+  .ritmo {
+    margin:0; padding:22px 0 0; border-top:1px solid var(--rule);
+    font-size:.9375rem; color:var(--muted); max-width:52ch;
+  }
+
+  /* ─── unisciti: due porte, stesso peso ───────────────────────── */
+
+  .porte { background:var(--brand); color:var(--on-brand); padding:64px 40px 72px; }
+  .porte .occhio { color:rgba(242,246,251,.7); }
+  .porte .h2 { max-width:22ch; }
+  .porte-griglia { display:grid; gap:1px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); background:rgba(242,246,251,.28); margin-top:36px; }
+  .porta { background:var(--brand); padding:30px 28px 32px; }
+  .porta h3 {
+    margin:0 0 10px; font-family:var(--display);
+    font-size:1.5rem; font-weight:700; letter-spacing:-.025em;
+  }
+  .porta p { margin:0 0 20px; font-size:.9375rem; line-height:1.5; color:rgba(242,246,251,.82); max-width:34ch; }
+  .porta .azione {
+    display:inline-block; padding:12px 20px;
+    background:var(--ochre); color:#221a05;
+    font-weight:700; font-size:.9375rem; text-decoration:none;
+  }
+  .porta .azione.secondaria { background:transparent; color:var(--on-brand); border:1px solid rgba(242,246,251,.5); }
+  .porta small { display:block; margin-top:14px; font-size:.8125rem; color:rgba(242,246,251,.62); }
+
+  /* ─── campo corallo ──────────────────────────────────────────── */
+
+  .campo { background:var(--coral); color:var(--on-coral); padding:64px 40px 68px; }
+  .campo .occhio { color:var(--on-coral); opacity:1; }
+  .campo .h2 { max-width:20ch; }
+  .campo p { margin:0 0 26px; max-width:50ch; font-size:1.125rem; line-height:1.5; }
+  .campo .link {
+    font-family:var(--display); font-weight:700; font-size:1.125rem;
+    text-decoration:none; border-bottom:2px solid currentColor; padding-bottom:2px;
+  }
+
+  /* ─── documenti ──────────────────────────────────────────────── */
+
+  .doc-riga {
+    display:flex; align-items:baseline; gap:18px;
+    padding:18px 0; border-top:1px solid var(--rule); text-decoration:none;
+  }
+  .doc-riga:last-of-type { border-bottom:1px solid var(--rule); }
+  .doc-riga .t { font-family:var(--display); font-size:1.1875rem; font-weight:600; letter-spacing:-.015em; }
+  .doc-riga .k { margin-left:auto; font-size:.8125rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
+
+  /* ─── piede ──────────────────────────────────────────────────── */
+
+  .piede { background:var(--brand-deep); color:var(--on-brand); padding:44px 40px; font-size:.9375rem; }
+  .piede a { color:var(--on-brand); }
+  .piede .righe { display:flex; flex-wrap:wrap; gap:28px 48px; }
+  .piede p { margin:0; color:rgba(242,246,251,.72); max-width:38ch; }
+
+  /* ─── pagina interna ─────────────────────────────────────────── */
+
+  .interna { padding:44px 40px 72px; }
+  .interna .titolone {
+    font-family:var(--display);
+    font-size:clamp(2.4rem,5.6vw,4.2rem); font-weight:800;
+    line-height:.95; letter-spacing:-.04em; margin:0 0 26px; max-width:16ch;
+  }
+  .interna .apertura-testo {
+    font-size:clamp(1.125rem,1.7vw,1.4375rem); line-height:1.42;
+    max-width:40ch; margin:0 0 48px; color:var(--ink);
+  }
+  .colonne { display:grid; gap:44px; grid-template-columns:minmax(0,1fr) minmax(0,320px); align-items:start; }
+  .testo { max-width:62ch; }
+  .testo h3 {
+    font-family:var(--display); font-size:1.4375rem; font-weight:700;
+    letter-spacing:-.02em; margin:34px 0 10px;
+  }
+  .testo h3:first-child { margin-top:0; }
+  .testo p { margin:0 0 14px; }
+  .lato { border-top:3px solid var(--brand); padding-top:18px; }
+  .lato h4 { margin:0 0 4px; font-family:var(--display); font-size:1.0625rem; font-weight:700; }
+  .lato p { margin:0 0 18px; font-size:.9375rem; color:var(--muted); }
+
+  /* ─── note ───────────────────────────────────────────────────── */
+
+  .note { max-width:1180px; margin:0 auto; padding:64px 24px 96px; }
+  .note h2 { font-family:var(--display); font-size:1.75rem; letter-spacing:-.025em; margin:0 0 8px; color:#e8eaed; }
+  .note > p { color:#9aa1aa; max-width:60ch; margin:0 0 28px; }
+  .note dl { display:grid; gap:1px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); background:#2b3138; border:1px solid #2b3138; margin:0; }
+  .note .cella { background:#161a1f; padding:18px 20px; }
+  .note dt { font-family:var(--body); font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#d9a01d; margin-bottom:6px; }
+  .note dd { margin:0; font-size:.9375rem; line-height:1.5; color:#c6ccd3; }
+
+  @media (max-width:860px) {
+    .apertura { grid-template-columns:1fr; gap:28px; padding:24px 24px 56px; }
+    .apertura .figura { order:-1; max-width:200px; }
+    .testata { padding:18px 24px; }
+    .menu { display:none; }
+    .fascia,.porte,.campo,.interna,.piede { padding-left:24px; padding-right:24px; }
+    .evento { grid-template-columns:76px minmax(0,1fr); }
+    .evento .vai { grid-column:2; }
+    .evento .nn { font-size:2.3rem; }
+    .colonne { grid-template-columns:1fr; }
+  }
+
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+
+<p class="avviso">Mockup — <span>contenuti finti, nessun dato reale su eventi, documenti o recapiti</span></p>
+
+<p class="etichetta-schermo">Home</p>
+
+<div class="sito">
+
+  <header class="testata">
+    <svg class="segno" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="12" cy="13" r="8" fill="#12355b"/>
+      <circle cx="27" cy="13" r="6" fill="#d9a01d"/>
+      <circle cx="19" cy="28" r="7" fill="#dc6b52"/>
+    </svg>
+    <span class="nome">Comitato Genitori Rescaldina</span>
+    <nav class="menu">
+      <a href="#s" class="attivo">Home</a>
+      <a href="#s">Il Comitato</a>
+      <a href="#s">Appuntamenti</a>
+      <a href="#s">Documenti</a>
+      <a href="#s">Unisciti</a>
+    </nav>
+  </header>
+
+  <section class="apertura">
+    <div>
+      <h1>Prima ci parliamo tra noi.</h1>
+      <p class="lede">
+        Il Comitato riunisce le famiglie dell'<b>I.C. Dante Alighieri</b> e dell'<b>I.C. Manzoni</b>.
+        Portiamo alla scuola e al Comune i temi che riguardano tutti — non i casi singoli, per quelli
+        c'è un percorso diverso e te lo indichiamo volentieri.
+      </p>
+    </div>
+    <div class="figura">
+      <svg class="stemma" viewBox="0 0 300 300" aria-hidden="true">
+        <circle cx="108" cy="104" r="86" fill="#12355b"/>
+        <circle cx="222" cy="118" r="60" fill="#d9a01d"/>
+        <circle cx="160" cy="222" r="72" fill="#dc6b52"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="fascia chiara">
+    <p class="occhio">Appuntamenti</p>
+    <h2 class="h2">Cosa succede nelle prossime settimane</h2>
+
+    <div class="eventi">
+      <a class="evento" href="#s">
+        <span class="quando"><span class="gg">gio</span><span class="nn">17</span><span class="mm">set</span></span>
+        <span class="titolo">Assemblea di inizio anno
+          <span class="dove">Aula magna Dante Alighieri · 20:45</span>
+          <span class="chi">Comitato</span>
+        </span>
+        <span class="vai">Dettagli ↗</span>
+      </a>
+      <a class="evento" href="#s">
+        <span class="quando"><span class="gg">sab</span><span class="nn">03</span><span class="mm">ott</span></span>
+        <span class="titolo">Mercatino del libro usato
+          <span class="dove">Cortile della primaria · dalle 9:00</span>
+          <span class="chi">Comitato</span>
+        </span>
+        <span class="vai">Dettagli ↗</span>
+      </a>
+      <a class="evento" href="#s">
+        <span class="quando"><span class="gg">mer</span><span class="nn">14</span><span class="mm">ott</span></span>
+        <span class="titolo">Serata sull'uso degli smartphone
+          <span class="dove">Biblioteca comunale · 21:00 · iscrizione richiesta</span>
+          <span class="chi">Comune</span>
+        </span>
+        <span class="vai">Iscriviti ↗</span>
+      </a>
+    </div>
+
+    <p class="ritmo">
+      Il Comitato si riunisce di norma una volta al mese. Le date si annunciano qui e sul gruppo,
+      appena vengono fissate.
+    </p>
+  </section>
+
+  <section class="porte">
+    <p class="occhio">Unisciti</p>
+    <h2 class="h2">Due modi per starci dentro. Vanno bene entrambi.</h2>
+
+    <div class="porte-griglia">
+      <div class="porta">
+        <h3>Il gruppo WhatsApp</h3>
+        <p>
+          È lì che si discute, si chiede e si organizza. Canale ufficiale del Comitato, aperto a
+          tutte le famiglie dei due istituti.
+        </p>
+        <a class="azione" href="#s">Entra nella community</a>
+        <small>Prima di entrare, le regole della community stanno qui sul sito.</small>
+      </div>
+      <div class="porta">
+        <h3>Una mail, quando serve</h3>
+        <p>
+          Per comunicazioni e segnalazioni importanti. Non serve entrare in nessun gruppo: se i
+          gruppi non fanno per te, questo canale vale esattamente quanto l'altro.
+        </p>
+        <a class="azione secondaria" href="#s">Scrivi al Comitato</a>
+        <small>Ti risponde una persona, non un automatismo.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="campo">
+    <p class="occhio">Il Comitato</p>
+    <h2 class="h2">Chi siamo, come decidiamo, cosa possiamo fare davvero.</h2>
+    <p>
+      Nessun organigramma. Una pagina che spiega come funziona il Comitato nei due istituti, cosa
+      rientra nel nostro raggio d'azione e cosa no — così sai cosa aspettarti quando ci scrivi.
+    </p>
+    <a class="link" href="#s">Leggi la pagina →</a>
+  </section>
+
+  <section class="fascia">
+    <p class="occhio">Documenti</p>
+    <h2 class="h2">Quello che è meglio non perdere in chat</h2>
+    <a class="doc-riga" href="#s"><span class="t">Regolamento del Comitato Genitori</span><span class="k">PDF</span></a>
+    <a class="doc-riga" href="#s"><span class="t">Regolamento di istituto</span><span class="k">PDF</span></a>
+    <a class="doc-riga" href="#s"><span class="t">Regole della community WhatsApp</span><span class="k">Pagina</span></a>
+    <a class="doc-riga" href="#s"><span class="t">Verbale dell'ultima assemblea</span><span class="k">PDF</span></a>
+  </section>
+
+  <footer class="piede">
+    <div class="righe">
+      <p>Comitato Genitori Rescaldina — I.C. Dante Alighieri e I.C. Manzoni.</p>
+      <div>
+        <a href="#s">Scrivi al Comitato</a> · <a href="#s">Gruppo WhatsApp</a><br>
+        <a href="#s">Privacy</a> · <a href="#s">Regole della community</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<p class="etichetta-schermo">Pagina interna — Il Comitato</p>
+
+<div class="sito">
+
+  <header class="testata">
+    <svg class="segno" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="12" cy="13" r="8" fill="#12355b"/>
+      <circle cx="27" cy="13" r="6" fill="#d9a01d"/>
+      <circle cx="19" cy="28" r="7" fill="#dc6b52"/>
+    </svg>
+    <span class="nome">Comitato Genitori Rescaldina</span>
+    <nav class="menu">
+      <a href="#s">Home</a>
+      <a href="#s" class="attivo">Il Comitato</a>
+      <a href="#s">Appuntamenti</a>
+      <a href="#s">Documenti</a>
+      <a href="#s">Unisciti</a>
+    </nav>
+  </header>
+
+  <section class="interna">
+    <h1 class="titolone">Un posto dove mettersi d'accordo.</h1>
+    <p class="apertura-testo">
+      Il Comitato esiste perché una richiesta portata da trenta famiglie pesa diversamente da trenta
+      richieste separate.
+    </p>
+
+    <div class="colonne">
+      <div class="testo">
+        <h3>Cosa facciamo</h3>
+        <p>
+          Raccogliamo i temi che tornano — l'organizzazione delle uscite, gli spazi, le iniziative
+          per le famiglie — e li portiamo dove si decidono: la dirigenza scolastica, il consiglio di
+          istituto, l'amministrazione comunale.
+        </p>
+        <p>
+          Organizziamo anche cose nostre: incontri per i genitori, il mercatino del libro usato, la
+          festa di fine anno.
+        </p>
+
+        <h3>Cosa non facciamo</h3>
+        <p>
+          Non trattiamo i casi individuali: un problema con un docente o con la classe di tuo figlio
+          ha un percorso proprio, che comincia dal docente e passa dal rappresentante di classe.
+          Scrivici lo stesso, se hai un dubbio su quale sia la strada.
+        </p>
+
+        <h3>Come si partecipa</h3>
+        <p>
+          Le riunioni sono aperte a tutti i genitori dei due istituti. Non serve un incarico, non
+          serve essere rappresentanti: basta esserci.
+        </p>
+      </div>
+
+      <aside class="lato">
+        <h4>I due istituti</h4>
+        <p>
+          Il Comitato è unico e coordina le famiglie dell'I.C. Dante Alighieri e dell'I.C. Manzoni.
+          Alcune iniziative sono comuni, altre riguardano un solo istituto: quando è così, lo
+          scriviamo sull'appuntamento.
+        </p>
+        <h4>I documenti</h4>
+        <p>
+          Il regolamento del Comitato e quello di istituto sono la fonte: se qualcosa in queste
+          pagine sembra dire il contrario, valgono loro.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="piede">
+    <div class="righe">
+      <p>Comitato Genitori Rescaldina — I.C. Dante Alighieri e I.C. Manzoni.</p>
+      <div>
+        <a href="#s">Scrivi al Comitato</a> · <a href="#s">Gruppo WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<section class="note">
+  <h2>Note di progetto</h2>
+  <p>Le scelte che stanno dietro a quello che hai appena visto, e che vale la pena discutere prima di scrivere codice.</p>
+  <dl>
+    <div class="cella">
+      <dt>Due caratteri</dt>
+      <dd>Bricolage Grotesque per i titoli, DM Sans per il testo. È il display a fare metà del lavoro: senza, resta un sito ordinato ma anonimo.</dd>
+    </div>
+    <div class="cella">
+      <dt>Colore come superficie</dt>
+      <dd>Navy e corallo occupano fasce intere. Il portale comunale usa il colore come bordino; è questa la differenza più visibile.</dd>
+    </div>
+    <div class="cella">
+      <dt>Due porte alla pari</dt>
+      <dd>WhatsApp e mail hanno la stessa larghezza, lo stesso titolo, lo stesso peso. Chi non vuole i gruppi non deve sentirsi in fondo alla fila.</dd>
+    </div>
+    <div class="cella">
+      <dt>Niente blocco notizie</dt>
+      <dd>È la macchina che produce deserto. L'unica sezione datata è l'agenda, e si aggiorna cancellando l'evento passato.</dd>
+    </div>
+    <div class="cella">
+      <dt>L'agenda vuota non resta vuota</dt>
+      <dd>Sotto gli eventi c'è la riga sul ritmo mensile. Quando non ci sono date, resta lei: dice che l'organismo è vivo invece che la pagina è vuota.</dd>
+    </div>
+    <div class="cella">
+      <dt>Il segno, grande</dt>
+      <dd>I tre cerchi qui sono un segnaposto per il marchio vero. L'idea è usarlo come elemento grafico, non come francobollo in alto a sinistra.</dd>
+    </div>
+    <div class="cella">
+      <dt>Contrasti verificati</dt>
+      <dd>Testo scuro su corallo 4,72:1, carta su navy 11,35:1, navy profondo su ocra 6,77:1. Tutti oltre AA, in chiaro e in scuro.</dd>
+    </div>
+    <div class="cella">
+      <dt>Manutenzione</dt>
+      <dd>A regime si tocca solo l'agenda. Tutto il resto è testo stabile che non chiede di essere riverificato.</dd>
+    </div>
+  </dl>
+</section>
