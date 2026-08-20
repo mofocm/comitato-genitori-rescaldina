@@ -283,7 +283,18 @@ Criterio sulle difficoltà scolastiche: non introdurre divieti ulteriori rispett
 
 ### Manutenibilità
 
-La home attuale conserva comunicazioni, temi e documenti come array in `site/app/page.tsx`. È semplice per uno sviluppatore ma non ancora abbastanza semplice per genitori non tecnici. È una priorità aperta scegliere e implementare una fonte contenuti facile da aggiornare senza aumentare costi e complessità. Non introdurre un CMS o un database senza concordare prima la soluzione.
+La V1 conserva ancora comunicazioni, temi e documenti come array in `app/page.tsx`. La V2 userà **Notion come CMS editoriale soltanto per Comunicazioni e Agenda**, mantenendo nel repository regolamenti, privacy, struttura del Comitato, testi identitari e configurazione. Il sito resta statico: Notion viene letto durante la build e nessun token o chiamata API arriva al browser.
+
+Le fondazioni V2 sono state implementate il 20 agosto 2026 sul branch `v2/fondazioni`, senza modificare contenuti o composizione della V1:
+
+- Tailwind analizza soltanto `app/` e `components/`, quindi la documentazione non genera più CSS pubblico;
+- baseline vincolante al commit `cdddb3d`: JavaScript 110.810 B gzip, CSS 5.346 B gzip;
+- `config/site.ts`, `config/navigation.ts` e `config/institutes.ts` sono le fonti canoniche di configurazione;
+- `content/types.ts`, `content/schemas.ts`, `content/repository.ts` e `content/local-repository.ts` definiscono e validano il modello editoriale normalizzato;
+- le fixture sono marcate come fittizie, richiedono consenso esplicito e non possono essere importate dall'applicazione;
+- `styles/` e `components/ui/` contengono token e componenti server accessibili, senza nuovo JavaScript client.
+
+Questi contratti sono congelati per la Fase 2. Modificarli soltanto con una decisione coordinata, perché saranno condivisi da componenti, integrazione Notion ed esportazione statica.
 
 ## Vincoli di progettazione
 
@@ -303,7 +314,7 @@ La home attuale conserva comunicazioni, temi e documenti come array in `site/app
 Stato al 20 agosto 2026. Il branch `contenuti-e-accessibilita` non è ancora unito a `main`. Lint pulito, build ed esportazione statica verdi, 14 test su 14.
 
 1. Definire architettura, amministratori e link della Community WhatsApp; fino ad allora il sito deve continuare a indicarla come «prossimamente».
-2. Rendere aggiornabili comunicazioni, appuntamenti e documenti anche da non tecnici. Conservare il sito statico e non introdurre database o CMS senza approvazione.
+2. Realizzare il redesign statico V2 sui contratti congelati; collegare Notion a Comunicazioni e Agenda soltanto nella Fase 4.
 3. Completare pagine dedicate quando arriverà la prima comunicazione reale, così ogni notizia potrà avere URL e anteprima WhatsApp propri.
 4. Finalizzare e approvare il protocollo d'intesa con il Comune.
 5. Valutare il merge del branch in `main` dopo revisione collegiale del diff pubblicato.

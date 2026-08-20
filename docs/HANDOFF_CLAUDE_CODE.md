@@ -46,6 +46,22 @@ Lo stesso script genera i due `.htaccess` (radice e `_next/static/`) con compres
 
 Stato verificato il 20 agosto 2026: lint pulito, 14 test su 14, build ed esportazione verdi.
 
+## Fondazioni V2 pronte per revisione
+
+Branch GitHub: `v2/fondazioni`, basato su `github/main` al commit `c4a8334`.
+
+Commit del branch:
+
+- `cdddb3d` — sorgenti Tailwind limitate a `app/` e `components/`;
+- `847fa6c` — baseline prestazionale vincolante;
+- `346cd04` — configurazione canonica di sito, navigazione e istituti;
+- `8ddd409` — tipi, validazione Zod, repository locale e fixture editoriali;
+- `a87d49c` — token e componenti UI server accessibili.
+
+Contratti congelati: `config/*.ts`, `content/types.ts`, `content/schemas.ts` e `content/repository.ts`. Prima di proporre modifiche, verificare l'impatto con chi lavora sui componenti. La prossima area assegnabile a Claude è l'adattatore Notion (`content/notion-repository.ts` e `content/transforms.ts`), ma va iniziata dopo la revisione e integrazione di questo branch. Non modificare `app/page.tsx` durante tale lavoro.
+
+Verifica del branch: lint e typecheck dedicato verdi, 25 test su 25, esportazione statica riuscita. Con i componenti UI presenti ma non ancora usati, il CSS è 5.909 B gzip e il JavaScript 111.644 B gzip; la crescita CSS rispetto alla baseline è 563 B e resta ampiamente entro il budget V2. Il sito pubblico e la composizione V1 non sono stati modificati.
+
 ## Architettura e contenuti
 
 File principali:
