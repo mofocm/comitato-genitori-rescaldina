@@ -164,14 +164,15 @@ static
 
 La radice non espone directory esterne, altri domini o directory di sistema. `/static` e il document root; `/.spike` e `/.deploy-state` sono directory sorelle esterne al sito pubblico.
 
-Il workflow manuale `Spike 0.6 - SFTP isolato` usa permessi GitHub minimi, segreti del repository e chiave pubblica IONOS fissata tramite impronta ED25519. L'esecuzione `32411011640`, sul commit `62447da4bd10fe9eb31b484dd5e015b6d3bb7a9a`, ha:
+Il workflow manuale `Spike 0.6 - SFTP isolato` usa permessi GitHub minimi, segreti del repository, chiave pubblica IONOS fissata tramite impronta ED25519 e un file `netrc` temporaneo con permessi `0600`, cosi la password non compare negli argomenti di `curl`. L'esecuzione finale `32413736293`, sul commit `353dee9a3d686a34484b0906443e6a3cd5af4b6f`, ha:
 
 1. scritto e riletto un canary in `/.spike/`;
-2. interrogato sei percorsi HTTP con `curl --path-as-is`;
-3. verificato per ogni risposta sia lo stato non 200 sia l'assenza del canary nel corpo;
-4. rimosso sempre file e directory di prova con uno step `always()`.
+2. scritto e riletto un marcatore JSON finto in `/.deploy-state/`;
+3. interrogato dodici percorsi HTTP diretti, relativi e codificati con `curl --path-as-is`;
+4. verificato per ogni risposta sia lo stato non 200 sia l'assenza del canary nel corpo;
+5. rimosso sempre file e directory di prova con uno step `always()`.
 
-Una verifica locale indipendente ha osservato `404` sul percorso diretto e `400` sui cinque tentativi di attraversamento, senza esposizione del canary. La prova del marcatore in `/.deploy-state/` viene aggiunta allo stesso workflow e registrata con la successiva esecuzione riuscita.
+Una verifica locale indipendente ha osservato `404` sul percorso diretto e `400` sui cinque tentativi di attraversamento di `/.spike`, senza esposizione del canary. Il run finale ha confermato la stessa proprieta anche per `/.deploy-state/` e si e concluso con tutti i passaggi verdi.
 
 ## 5. Stato del repository al termine dei blocchi A e D
 
