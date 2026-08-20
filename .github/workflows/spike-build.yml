@@ -1,0 +1,58 @@
+name: Spike 0.5 - build di prova
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Dipendenze
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Esportazione statica
+        run: npm run build:static
+
+      - name: Misure
+        shell: bash
+        run: |
+          echo "Commit:     $GITHUB_SHA"
+          echo "JS grezzo:  $(cat dist/static/_next/static/chunks/*.js | wc -c)"
+          echo "JS gzip:    $(cat dist/static/_next/static/chunks/*.js | gzip -c | wc -c)"
+          echo "CSS gzip:   $(cat dist/static/_next/static/css/*.css | gzip -c | wc -c)"
+          echo "File totali: $(find dist/static -type f | wc -l)"
+          test -f dist/static/.htaccess
+          test -f dist/static/_next/static/.htaccess
+          test -f dist/static/404.html
+          test -f dist/static/privacy/index.html
+          test -f dist/static/documenti/regolamento-comitato-genitori-rescaldina.pdf
+          test -f dist/static/documenti/regolamento-comitato-genitori-istituto.pdf
+
+      - name: Pacchetto statico
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-static
+          path: dist/static
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3
