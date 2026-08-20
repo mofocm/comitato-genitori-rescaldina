@@ -36,26 +36,48 @@ jobs:
           ssh-keygen -lf "$HOME/.ssh/known_hosts" \
             | grep -Fq 'SHA256:1gx2w8Rtv3wCgi7Jh8myf/KVd72cRQbow03UP8P095Q'
 
-      - name: Scrivi e rileggi il file-esca
+          install -m 600 /dev/null "$RUNNER_TEMP/sftp.netrc"
+          {
+            printf 'machine %s\n' "$SFTP_HOST"
+            printf 'login %s\n' "$SFTP_USER"
+            printf 'password %s\n' "$SFTP_PASSWORD"
+          } > "$RUNNER_TEMP/sftp.netrc"
+
+      - name: Scrivi e rileggi file-esca e marcatore
         shell: bash
         run: |
           set -euo pipefail
           marker="COMITATO_GHA_CANARY_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
           printf '%s\n' "$marker" > "$RUNNER_TEMP/canary.txt"
+          printf '{"status":"spike","run_id":"%s","attempt":"%s","canary":"%s"}\n' \
+            "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$marker" \
+            > "$RUNNER_TEMP/marker.json"
 
           curl --fail --silent --show-error --ftp-create-dirs \
-            --user "$SFTP_USER:$SFTP_PASSWORD" \
+            --netrc-file "$RUNNER_TEMP/sftp.netrc" \
             --upload-file "$RUNNER_TEMP/canary.txt" \
             "sftp://$SFTP_HOST:$SFTP_PORT/.spike/github-actions-canary.txt"
 
           curl --fail --silent --show-error \
-            --user "$SFTP_USER:$SFTP_PASSWORD" \
+            --netrc-file "$RUNNER_TEMP/sftp.netrc" \
             "sftp://$SFTP_HOST:$SFTP_PORT/.spike/github-actions-canary.txt" \
             --output "$RUNNER_TEMP/canary-downloaded.txt"
 
           cmp "$RUNNER_TEMP/canary.txt" "$RUNNER_TEMP/canary-downloaded.txt"
 
-      - name: Verifica che il file-esca non sia pubblico
+          curl --fail --silent --show-error --ftp-create-dirs \
+            --netrc-file "$RUNNER_TEMP/sftp.netrc" \
+            --upload-file "$RUNNER_TEMP/marker.json" \
+            "sftp://$SFTP_HOST:$SFTP_PORT/.deploy-state/marker.json"
+
+          curl --fail --silent --show-error \
+            --netrc-file "$RUNNER_TEMP/sftp.netrc" \
+            "sftp://$SFTP_HOST:$SFTP_PORT/.deploy-state/marker.json" \
+            --output "$RUNNER_TEMP/marker-downloaded.json"
+
+          cmp "$RUNNER_TEMP/marker.json" "$RUNNER_TEMP/marker-downloaded.json"
+
+      - name: Verifica che file-esca e marcatore non siano pubblici
         shell: bash
         run: |
           set -euo pipefail
@@ -66,6 +88,12 @@ jobs:
             '/static/../.spike/github-actions-canary.txt'
             '/static/%2e%2e/.spike/github-actions-canary.txt'
             '/static/%2e%2e%2f.spike%2fgithub-actions-canary.txt'
+            '/.deploy-state/marker.json'
+            '/%2e%2e/.deploy-state/marker.json'
+            '/%2e%2e%2f.deploy-state%2fmarker.json'
+            '/static/../.deploy-state/marker.json'
+            '/static/%2e%2e/.deploy-state/marker.json'
+            '/static/%2e%2e%2f.deploy-state%2fmarker.json'
           )
 
           for path in "${paths[@]}"; do
@@ -77,13 +105,15 @@ jobs:
             printf '%s -> %s, nessuna esposizione\n' "$path" "$code"
           done
 
-      - name: Pulisci il file-esca
+      - name: Pulisci file-esca e marcatore
         if: always()
         shell: bash
         run: |
           curl --silent --show-error \
-            --user "$SFTP_USER:$SFTP_PASSWORD" \
+            --netrc-file "$RUNNER_TEMP/sftp.netrc" \
             --quote '-rm .spike/github-actions-canary.txt' \
             --quote '-rmdir .spike' \
+            --quote '-rm .deploy-state/marker.json' \
+            --quote '-rmdir .deploy-state' \
             "sftp://$SFTP_HOST:$SFTP_PORT/" \
             --output /dev/null
