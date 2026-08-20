@@ -1154,7 +1154,7 @@ Budget iniziali per una visita mobile alla home, esclusi contenuti fotografici s
 - nessuna richiesta a Google Fonts;
 - nessuna chiamata Notion dal browser.
 
-Baseline canonica provvisoria ratificata sul checkout pulito `e853698`, coincidente con il sito online: JavaScript 111.657 B gzip e CSS 5.580 B gzip. Il budget incrementale di 15 KB non diventa vincolante finche Tailwind non viene limitato esplicitamente a `app/` e `components/` e la baseline non viene rimisurata sul primo commit GitHub contenente tale delimitazione. Documentazione e file non applicativi non devono influenzare il CSS generato.
+Baseline canonica della V2 fissata sul commit `cdddb3d`: JavaScript 110.810 B gzip e CSS 5.346 B gzip. Da questo commit il budget incrementale di 15 KB gzip e vincolante. Tailwind usa `source(none)` e analizza esplicitamente soltanto `app/` e `components/`; documentazione e file non applicativi non influenzano piu il CSS generato.
 
 Strategie:
 
