@@ -288,10 +288,11 @@ La V1 conserva ancora comunicazioni, temi e documenti come array in `app/page.ts
 Le fondazioni V2 sono state implementate il 20 agosto 2026 sul branch `v2/fondazioni`, senza modificare contenuti o composizione della V1:
 
 - Tailwind analizza soltanto `app/` e `components/`, quindi la documentazione non genera più CSS pubblico;
-- baseline vincolante al commit `cdddb3d`: JavaScript 110.810 B gzip, CSS 5.346 B gzip;
+- baseline vincolante al commit `cdddb3d`, misurata con `scripts/measure-assets.mjs`: JavaScript 111.644 B gzip, CSS 5.318 B gzip; per il JavaScript si ammette una tolleranza tecnica di 32 B dovuta agli hash generati dalla build;
 - `config/site.ts`, `config/navigation.ts` e `config/institutes.ts` sono le fonti canoniche di configurazione;
 - `content/types.ts`, `content/schemas.ts`, `content/repository.ts` e `content/local-repository.ts` definiscono e validano il modello editoriale normalizzato;
 - le fixture sono marcate come fittizie, richiedono consenso esplicito e non possono essere importate dall'applicazione;
+- gli appuntamenti annullati restano visibili nell'Agenda con stato `cancelled`, perché l'annullamento è un'informazione pubblica utile alle famiglie;
 - `styles/` e `components/ui/` contengono token e componenti server accessibili, senza nuovo JavaScript client.
 
 Questi contratti sono congelati per la Fase 2. Modificarli soltanto con una decisione coordinata, perché saranno condivisi da componenti, integrazione Notion ed esportazione statica.

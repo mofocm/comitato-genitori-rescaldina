@@ -1154,7 +1154,7 @@ Budget iniziali per una visita mobile alla home, esclusi contenuti fotografici s
 - nessuna richiesta a Google Fonts;
 - nessuna chiamata Notion dal browser.
 
-Baseline canonica della V2 fissata sul commit `cdddb3d`: JavaScript 110.810 B gzip e CSS 5.346 B gzip. Da questo commit il budget incrementale di 15 KB gzip e vincolante. Tailwind usa `source(none)` e analizza esplicitamente soltanto `app/` e `components/`; documentazione e file non applicativi non influenzano piu il CSS generato.
+Baseline canonica della V2 fissata sul commit `cdddb3d`: JavaScript 111.644 B gzip e CSS 5.318 B gzip. La misura usa `node scripts/measure-assets.mjs <directory-asset>`, comprime separatamente ogni file `.js` e `.css` con `zlib` a livello 9 e somma i risultati in ordine stabile. Per il JavaScript e ammessa una tolleranza di 32 B, perche vinext genera identificatori e nomi hash che possono cambiare senza modificare il codice spedito; il budget incrementale di 15 KB si applica oltre tale tolleranza. Tailwind usa `source(none)` e analizza esplicitamente soltanto `app/` e `components/`; documentazione e file non applicativi non influenzano piu il CSS generato.
 
 Strategie:
 

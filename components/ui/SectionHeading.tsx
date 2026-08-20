@@ -20,7 +20,7 @@ export function SectionHeading({
   const Heading = `h${headingLevel}` as "h2" | "h3";
 
   return (
-    <div aria-labelledby={id} className="ui-section-heading">
+    <div className="ui-section-heading">
       <div className="ui-section-heading__copy">
         {eyebrow ? <p className="ui-section-heading__eyebrow">{eyebrow}</p> : null}
         <Heading className="ui-section-heading__title" id={id}>

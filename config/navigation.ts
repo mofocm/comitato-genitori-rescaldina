@@ -15,4 +15,13 @@ export const navigation = [
 ] as const satisfies readonly NavigationLink[];
 
 export const primaryNavigation = navigation.filter((link) => !link.emphasis);
-export const participationLink = navigation.find((link) => link.emphasis)!;
+
+export function findParticipationLink(links: readonly NavigationLink[]) {
+  const link = links.find(({ emphasis }) => emphasis);
+  if (!link) {
+    throw new Error('La navigazione deve contenere il collegamento "Partecipa" in enfasi');
+  }
+  return link;
+}
+
+export const participationLink = findParticipationLink(navigation);

@@ -31,7 +31,7 @@ export class LocalContentRepository implements ContentRepository {
 
   async listEvents(): Promise<readonly Event[]> {
     return this.#content.events
-      .filter(({ status }) => status === "published")
+      .filter(({ status }) => status === "published" || status === "cancelled")
       .toSorted((left, right) => Date.parse(left.startsAt) - Date.parse(right.startsAt));
   }
 }

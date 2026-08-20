@@ -60,7 +60,7 @@ Commit del branch:
 
 Contratti congelati: `config/*.ts`, `content/types.ts`, `content/schemas.ts` e `content/repository.ts`. Prima di proporre modifiche, verificare l'impatto con chi lavora sui componenti. La prossima area assegnabile a Claude è l'adattatore Notion (`content/notion-repository.ts` e `content/transforms.ts`), ma va iniziata dopo la revisione e integrazione di questo branch. Non modificare `app/page.tsx` durante tale lavoro.
 
-Verifica del branch: lint e typecheck dedicato verdi, 25 test su 25, esportazione statica riuscita. Con i componenti UI presenti ma non ancora usati, il CSS è 5.909 B gzip e il JavaScript 111.644 B gzip; la crescita CSS rispetto alla baseline è 563 B e resta ampiamente entro il budget V2. Il sito pubblico e la composizione V1 non sono stati modificati.
+Verifica del branch dopo la revisione: lint e typecheck dedicato verdi, 28 test su 28, esportazione statica riuscita. Con i componenti UI presenti ma non ancora usati, `scripts/measure-assets.mjs` rileva CSS 5.895 B gzip e JavaScript 111.643 B gzip; la crescita CSS rispetto alla baseline è 577 B e resta ampiamente entro il budget V2. Il sito pubblico e la composizione V1 non sono stati modificati.
 
 ## Architettura e contenuti
 

@@ -138,7 +138,7 @@ Due condizioni prima che il budget "non piu di 15 KB gzip aggiuntivi" diventi vi
 
 ### Chiusura delle condizioni in Fase 1
 
-Entrambe le condizioni sono state chiuse dal commit `cdddb3d`. `app/globals.css` usa `source(none)` e dichiara come sorgenti soltanto `app/` e `components/`; un test strutturale impedisce di perdere la delimitazione. La build pulita del commit misura JavaScript 110.810 B gzip e CSS 5.346 B gzip. Questa e la baseline canonica vincolante della V2.
+Entrambe le condizioni sono state chiuse dal commit `cdddb3d`. `app/globals.css` usa `source(none)` e dichiara come sorgenti soltanto `app/` e `components/`; un test strutturale impedisce di perdere la delimitazione. Ricostruita con Node 22.23.1 e misurata tramite `scripts/measure-assets.mjs`, la build pulita del commit misura JavaScript 111.644 B gzip e CSS 5.318 B gzip. Lo script comprime separatamente ogni asset con `zlib` a livello 9 e somma i risultati in ordine stabile. Per il JavaScript si ammette una tolleranza tecnica di 32 B per identificatori e nomi hash generati dalla build. Questa e la baseline canonica vincolante della V2.
 
 Se il prototipo venisse committato nella forma attuale, la baseline partirebbe con circa 1,2 KB gzip gia spesi: **poco meno di un decimo del budget della V2, per codice che nessuna pagina usa**. Non e una ragione per rimuoverlo adesso, ma e una ragione per non committarlo cosi.
 

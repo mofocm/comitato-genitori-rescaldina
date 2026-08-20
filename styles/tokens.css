@@ -1,4 +1,6 @@
 :root {
+  /* Non usare --color-coral per il testo: su carta non raggiunge AA.
+     Per il testo usare --color-coral-text. */
   --color-navy: #12355b;
   --color-navy-deep: #0b2340;
   --color-paper: #f7f4ee;

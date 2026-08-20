@@ -11,6 +11,7 @@ test("i token V2 conservano la palette approvata e definiscono il movimento acce
   assert.match(tokens, /--color-navy:\s*#12355b/);
   assert.match(tokens, /--color-paper:\s*#f7f4ee/);
   assert.match(tokens, /--radius-control:\s*5px/);
+  assert.match(tokens, /non usare.*coral.*testo/i);
   assert.match(base, /prefers-reduced-motion:\s*reduce/);
 });
 
@@ -27,6 +28,6 @@ test("i componenti UI di base restano server component e accessibili", async () 
   assert.match(iconButton, /aria-label/);
   assert.match(iconButton, /type = "button"/);
   assert.match(iconButton, /type=\{type\}/);
-  assert.match(heading, /aria-labelledby/);
+  assert.doesNotMatch(heading, /aria-labelledby/);
   assert.match(hidden, /ui-visually-hidden/);
 });

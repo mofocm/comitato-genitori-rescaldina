@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { institutes } from "../config/institutes.ts";
+import type { InstituteId } from "../config/institutes.ts";
 import type { ContentBundle } from "./types.ts";
 
 const textSchema = z.string().trim().min(1);
@@ -11,9 +13,14 @@ const httpUrlSchema = z
     message: "URL con protocollo non ammesso",
   });
 const assetUrlSchema = z.string().refine(
-  (value) => value.startsWith("/") || httpUrlSchema.safeParse(value).success,
+  (value) =>
+    (value.startsWith("/") && !value.startsWith("//")) ||
+    httpUrlSchema.safeParse(value).success,
   { message: "URL asset non valido" },
 );
+
+const instituteIds = institutes.map(({ id }) => id);
+const audienceSchema = z.enum(["all", ...instituteIds] as ["all", ...InstituteId[]]);
 
 const imageAssetSchema = z.object({
   src: assetUrlSchema,
@@ -44,7 +51,7 @@ const communicationSchema = z.object({
   title: textSchema,
   summary: textSchema,
   body: z.array(contentBlockSchema),
-  audience: z.enum(["all", "dante", "manzoni"]),
+  audience: audienceSchema,
   category: z.enum(["notice", "update", "initiative", "report", "document"]),
   status: z.enum(["draft", "review", "published", "archived"]),
   publishedAt: dateTimeSchema,
@@ -62,7 +69,7 @@ const eventSchema = z
     id: textSchema,
     title: textSchema,
     summary: textSchema.optional(),
-    audience: z.enum(["all", "dante", "manzoni"]),
+    audience: audienceSchema,
     status: z.enum(["draft", "review", "published", "archived", "cancelled"]),
     startsAt: dateTimeSchema,
     endsAt: dateTimeSchema.optional(),
@@ -77,13 +84,48 @@ const eventSchema = z
     path: ["endsAt"],
   });
 
-const contentBundleSchema = z
+const contentBundleSchema: z.ZodType<ContentBundle> = z
   .object({
     communications: z.array(communicationSchema),
     events: z.array(eventSchema),
   })
-  .strict();
+  .strict()
+  .superRefine((bundle, context) => {
+    const ids = new Set<string>();
+    const routeIds = new Set<string>();
+
+    bundle.communications.forEach((communication, index) => {
+      if (ids.has(communication.id)) {
+        context.addIssue({
+          code: "custom",
+          message: "L'identificatore del contenuto deve essere univoco",
+          path: ["communications", index, "id"],
+        });
+      }
+      ids.add(communication.id);
+
+      if (routeIds.has(communication.routeId)) {
+        context.addIssue({
+          code: "custom",
+          message: "Il routeId della comunicazione deve essere univoco",
+          path: ["communications", index, "routeId"],
+        });
+      }
+      routeIds.add(communication.routeId);
+    });
+
+    bundle.events.forEach((event, index) => {
+      if (ids.has(event.id)) {
+        context.addIssue({
+          code: "custom",
+          message: "L'identificatore del contenuto deve essere univoco",
+          path: ["events", index, "id"],
+        });
+      }
+      ids.add(event.id);
+    });
+  });
 
 export function parseContentBundle(input: unknown): ContentBundle {
-  return contentBundleSchema.parse(input) as ContentBundle;
+  return contentBundleSchema.parse(input);
 }

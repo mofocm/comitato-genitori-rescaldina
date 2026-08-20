@@ -10,7 +10,7 @@ test("la configurazione del sito non attiva WhatsApp prima del link approvato", 
 });
 
 test("desktop e mobile derivano dalla stessa navigazione", async () => {
-  const { navigation, primaryNavigation, participationLink } = await import(
+  const { findParticipationLink, navigation, primaryNavigation, participationLink } = await import(
     "../config/navigation.ts"
   );
 
@@ -28,6 +28,10 @@ test("desktop e mobile derivano dalla stessa navigazione", async () => {
   assert.deepEqual(primaryNavigation, navigation.filter((link) => !link.emphasis));
   assert.equal(participationLink, navigation.at(-1));
   assert.equal(new Set(navigation.map(({ id }) => id)).size, navigation.length);
+  assert.throws(
+    () => findParticipationLink(navigation.map((link) => ({ ...link, emphasis: false }))),
+    /Partecipa|enfasi/i,
+  );
 });
 
 test("gli istituti sono configurati senza Consigli di intersezione", async () => {
