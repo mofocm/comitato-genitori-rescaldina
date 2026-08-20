@@ -297,6 +297,10 @@ Le fondazioni V2 sono state implementate il 20 agosto 2026 sul branch `v2/fondaz
 
 Questi contratti sono congelati per la Fase 2. Modificarli soltanto con una decisione coordinata, perché saranno condivisi da componenti, integrazione Notion ed esportazione statica.
 
+La composizione visiva V2 è stata realizzata il 20 agosto 2026 sul branch `v2/home-redesign`, basato su `github/main` al commit `dba90c3`. La home è ora composta da sette sezioni autonome in `components/home/`; header, menu mobile, footer e telaio delle pagine sono in `components/layout/`; gli stati editoriali riutilizzabili sono in `components/content/`. Esistono pagine statiche reali per `/comunicazioni/`, `/appuntamenti/`, `/comitato/` e `/risorse/`, tutte incluse in `scripts/export-static.mjs`.
+
+Il redesign non introduce contenuti dimostrativi né nuove dipendenze runtime. Il solo componente client resta il menu mobile. La resa è stata verificata con browser reale a 390x844, 834x1112 e 1440x900: nessun overflow orizzontale e un solo `h1`. Build statica verde e 33 test su 33. Misura asset: CSS 8.057 B gzip, JavaScript 111.827 B gzip; rispetto alla baseline `cdddb3d`, +2.739 B CSS e +183 B JavaScript, entro il budget V2.
+
 ## Vincoli di progettazione
 
 - Mobile first e nessuno scorrimento orizzontale.
@@ -315,7 +319,7 @@ Questi contratti sono congelati per la Fase 2. Modificarli soltanto con una deci
 Stato al 20 agosto 2026. Il branch `contenuti-e-accessibilita` non è ancora unito a `main`. Lint pulito, build ed esportazione statica verdi, 14 test su 14.
 
 1. Definire architettura, amministratori e link della Community WhatsApp; fino ad allora il sito deve continuare a indicarla come «prossimamente».
-2. Realizzare il redesign statico V2 sui contratti congelati; collegare Notion a Comunicazioni e Agenda soltanto nella Fase 4.
+2. Revisionare e integrare il redesign statico V2; collegare poi Notion a Comunicazioni e Agenda senza modificare la composizione visiva.
 3. Completare pagine dedicate quando arriverà la prima comunicazione reale, così ogni notizia potrà avere URL e anteprima WhatsApp propri.
 4. Finalizzare e approvare il protocollo d'intesa con il Comune.
 5. Valutare il merge del branch in `main` dopo revisione collegiale del diff pubblicato.
@@ -351,3 +355,4 @@ Non rientra negli obblighi della normativa italiana sull'accessibilità: non è 
 - 20 agosto 2026: aggiunta l'esportazione statica riproducibile con `npm run build:static`; pubblicato il sito su IONOS Hosting Plus in `/public/static`; associati dominio principale e `www`; configurati i reindirizzamenti a HTTPS e al dominio canonico.
 - 20 agosto 2026: verifiche reali concluse su mobile e desktop. Lint pulito, 12 test su 12, nessun errore browser, Lighthouse mobile 87/100/100/100 e controlli HTTP positivi per home, privacy, robots, sitemap e PDF.
 - 20 agosto 2026: revisione critica del sito pubblicato. Recepiti compressione degli asset, cache con `immutable` limitato ai file con hash, pagina 404 propria, HSTS senza preload, `/privacy/` con barra finale e rimozione dei residui dello starter e degli artefatti di build. Restano volutamente fermi: architettura RSC, riproducibilità della build, PDF del regolamento di istituto e formulazione del titolare privacy.
+- 20 agosto 2026: realizzata in worktree isolato la composizione V2 della home e delle quattro destinazioni principali. Design editoriale responsive, movimento CSS con fallback `prefers-reduced-motion`, navigazione senza rotte morte, nessun contenuto inventato. Verifiche: lint e typecheck verdi, 33/33 test, export statico riuscito, nessun overflow a 390/834/1440 px.

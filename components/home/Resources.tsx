@@ -1,0 +1,5 @@
+const resources = [{ label: "Regolamento del coordinamento", meta: "Approvato · PDF", href: "/documenti/regolamento-comitato-genitori-rescaldina.pdf" }, { label: "Regolamento dei Comitati di Istituto", meta: "Approvato · PDF", href: "/documenti/regolamento-comitato-genitori-istituto.pdf" }, { label: "Protocollo d'intesa con il Comune", meta: "In lavorazione", href: null }] as const;
+
+export function Resources() {
+  return <section className="v2-resources" id="risorse" aria-labelledby="risorse-title"><div><p className="v2-kicker">Risorse</p><h2 id="risorse-title">Documenti chiari.<br />Sempre reperibili.</h2><p>Regolamenti e accordi, con lo stato aggiornato di ogni testo.</p></div><div className="v2-resources__list">{resources.map((resource) => resource.href ? <a href={resource.href} key={resource.label}><span>{resource.meta}</span><strong>{resource.label}</strong><b aria-hidden="true">↓</b></a> : <div key={resource.label}><span>{resource.meta}</span><strong>{resource.label}</strong></div>)}</div></section>;
+}

@@ -60,16 +60,31 @@ Commit del branch:
 
 Contratti congelati: `config/*.ts`, `content/types.ts`, `content/schemas.ts` e `content/repository.ts`. Prima di proporre modifiche, verificare l'impatto con chi lavora sui componenti. La prossima area assegnabile a Claude è l'adattatore Notion (`content/notion-repository.ts` e `content/transforms.ts`), ma va iniziata dopo la revisione e integrazione di questo branch. Non modificare `app/page.tsx` durante tale lavoro.
 
-Verifica del branch dopo la revisione: lint e typecheck dedicato verdi, 28 test su 28, esportazione statica riuscita. Con i componenti UI presenti ma non ancora usati, `scripts/measure-assets.mjs` rileva CSS 5.895 B gzip e JavaScript 111.643 B gzip; la crescita CSS rispetto alla baseline è 577 B e resta ampiamente entro il budget V2. Il sito pubblico e la composizione V1 non sono stati modificati.
+Verifica del branch dopo la revisione: lint e typecheck dedicato verdi, 28 test su 28, esportazione statica riuscita. Con i componenti UI presenti ma non ancora usati, `scripts/measure-assets.mjs` rileva CSS 5.895 B gzip e JavaScript 111.643 B gzip; la crescita CSS rispetto alla baseline è 577 B e resta ampiamente entro il budget V2.
+
+## Redesign V2 pronto per revisione
+
+Branch: `v2/home-redesign`, basato su `github/main` al commit `dba90c3`. Il lavoro è stato svolto in worktree isolato e non modifica il sito pubblico.
+
+- `components/home/`: sette sezioni della home;
+- `components/layout/`: header, footer, menu mobile e telaio delle pagine;
+- `components/content/`: stati editoriali ed eventi;
+- `styles/home.css` e `styles/layout.css`: composizione responsive e movimento CSS;
+- `app/{comunicazioni,appuntamenti,comitato,risorse}/page.tsx`: destinazioni reali della navigazione;
+- `scripts/export-static.mjs`: esporta tutte le nuove rotte.
+
+Non modificare questi file durante il lavoro sull'adattatore Notion. Claudio può lavorare in `content/notion-repository.ts` e `content/transforms.ts`; il collegamento dei dati ai componenti avverrà dopo la revisione di entrambi i rami.
+
+Verifica eseguita: lint e typecheck verdi, 33 test su 33, build statica riuscita. Browser reale a 390x844, 834x1112 e 1440x900: nessun overflow orizzontale, un solo `h1`, menu responsive corretto. Asset: CSS 8.057 B gzip, JavaScript 111.827 B gzip; incremento dalla baseline V2 rispettivamente 2.739 B e 183 B.
 
 ## Architettura e contenuti
 
 File principali:
 
-- `app/page.tsx`: home e contenuti;
+- `app/page.tsx`: composizione della home V2;
 - `app/privacy/page.tsx`: informativa privacy;
-- `app/globals.css`: design responsive;
-- `app/MobileMenu.tsx`: unico componente client interattivo;
+- `app/globals.css`: ingresso degli stili;
+- `components/layout/MobileMenu.tsx`: unico componente client interattivo;
 - `scripts/export-static.mjs`: esportazione e configurazione Apache;
 - `public/documenti/`: PDF approvati;
 - `brand/`: sorgenti e strumenti del logo;

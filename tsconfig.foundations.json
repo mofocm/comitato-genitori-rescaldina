@@ -8,7 +8,12 @@
   "include": [
     "config/**/*.ts",
     "content/**/*.ts",
-    "components/ui/**/*.tsx"
+    "components/**/*.tsx",
+    "app/page.tsx",
+    "app/comunicazioni/page.tsx",
+    "app/appuntamenti/page.tsx",
+    "app/comitato/page.tsx",
+    "app/risorse/page.tsx"
   ],
   "exclude": [
     "node_modules"
