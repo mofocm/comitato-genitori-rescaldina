@@ -1,0 +1,81 @@
+name: Spike 0.6 - SFTP isolato
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sftp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
+      SFTP_PORT: ${{ secrets.IONOS_SFTP_PORT }}
+      SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
+      SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
+      PUBLIC_SITE: https://comitatogenitorirescaldina.it
+
+    steps:
+      - name: Verifica configurazione
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SFTP_HOST"
+          test -n "$SFTP_PORT"
+          test -n "$SFTP_USER"
+          test -n "$SFTP_PASSWORD"
+          curl --version | grep -qw sftp
+
+      - name: Scrivi e rileggi il file-esca
+        shell: bash
+        run: |
+          set -euo pipefail
+          marker="COMITATO_GHA_CANARY_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
+          printf '%s\n' "$marker" > "$RUNNER_TEMP/canary.txt"
+
+          curl --fail --silent --show-error --ftp-create-dirs \
+            --user "$SFTP_USER:$SFTP_PASSWORD" \
+            --upload-file "$RUNNER_TEMP/canary.txt" \
+            "sftp://$SFTP_HOST:$SFTP_PORT/.spike/github-actions-canary.txt"
+
+          curl --fail --silent --show-error \
+            --user "$SFTP_USER:$SFTP_PASSWORD" \
+            "sftp://$SFTP_HOST:$SFTP_PORT/.spike/github-actions-canary.txt" \
+            --output "$RUNNER_TEMP/canary-downloaded.txt"
+
+          cmp "$RUNNER_TEMP/canary.txt" "$RUNNER_TEMP/canary-downloaded.txt"
+
+      - name: Verifica che il file-esca non sia pubblico
+        shell: bash
+        run: |
+          set -euo pipefail
+          paths=(
+            '/.spike/github-actions-canary.txt'
+            '/%2e%2e/.spike/github-actions-canary.txt'
+            '/%2e%2e%2f.spike%2fgithub-actions-canary.txt'
+            '/static/../.spike/github-actions-canary.txt'
+            '/static/%2e%2e/.spike/github-actions-canary.txt'
+            '/static/%2e%2e%2f.spike%2fgithub-actions-canary.txt'
+          )
+
+          for path in "${paths[@]}"; do
+            code=$(curl --path-as-is --silent --show-error \
+              --output "$RUNNER_TEMP/http-body" --write-out '%{http_code}' \
+              "$PUBLIC_SITE$path")
+            test "$code" != 200
+            ! grep -q 'COMITATO_GHA_CANARY_' "$RUNNER_TEMP/http-body"
+            printf '%s -> %s, nessuna esposizione\n' "$path" "$code"
+          done
+
+      - name: Pulisci il file-esca
+        if: always()
+        shell: bash
+        run: |
+          curl --silent --show-error \
+            --user "$SFTP_USER:$SFTP_PASSWORD" \
+            --quote '-rm .spike/github-actions-canary.txt' \
+            --quote '-rmdir .spike' \
+            "sftp://$SFTP_HOST:$SFTP_PORT/" \
+            --output /dev/null
