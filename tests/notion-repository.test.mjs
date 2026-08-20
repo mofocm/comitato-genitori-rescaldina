@@ -172,15 +172,33 @@ test("i dati fittizi non passano senza un consenso esplicito", async () => {
   await assert.rejects(() => repo.listCommunications(), /fixture/i);
 });
 
-test("un errore di trasformazione nomina la pagina Notion", async () => {
+test("una pagina malformata viene lasciata indietro, non trascina il sito", async () => {
   const client = fakeClient({
-    communications: [communicationPage({ properties: { Percorso: text("Non Valido") } })],
+    communications: [
+      communicationPage({
+        page: { id: "fixture-malformata" },
+        properties: { Percorso: text("Non Valido") },
+      }),
+      communicationPage(),
+    ],
   });
+  const repo = repository(client);
 
-  await assert.rejects(
-    () => repository(client).listCommunications(),
-    /Pagina Notion fixture-comunicazione-1/,
+  assert.deepEqual(
+    (await repo.listCommunications()).map(({ id }) => id),
+    ["fixture-comunicazione-1"],
   );
+
+  const issues = await repo.issues();
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].pageId, "fixture-malformata");
+  assert.match(issues[0].message, /Percorso/);
+});
+
+test("senza problemi l'elenco delle segnalazioni resta vuoto", async () => {
+  const client = fakeClient({ communications: [communicationPage()] });
+
+  assert.deepEqual(await repository(client).issues(), []);
 });
 
 test("due comunicazioni con lo stesso percorso vengono fermate dagli schemi", async () => {
@@ -229,11 +247,11 @@ test("uno stato irriconoscibile non viene scambiato per una bozza", async () => 
   const client = fakeClient({
     communications: [communicationPage({ properties: { Stato: select("Bozza?") } })],
   });
+  const repo = repository(client);
 
-  await assert.rejects(
-    () => repository(client).listCommunications(),
-    /valore non previsto per "Stato"/,
-  );
+  // Non passa per bozza: la pagina non viene pubblicata e il motivo si legge.
+  assert.deepEqual(await repo.listCommunications(), []);
+  assert.match((await repo.issues())[0].message, /valore non previsto per "Stato"/);
 });
 
 test("archiviati e annullati restano di competenza del repository locale", async () => {

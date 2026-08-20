@@ -78,6 +78,25 @@ export class NotionTransformError extends Error {
   }
 }
 
+/**
+ * Un problema che non impedisce di pubblicare, ma che qualcuno deve vedere.
+ *
+ * Esiste perche il silenzio e l'unica risposta davvero inaccettabile. Quando
+ * un contenuto non e rappresentabile - un'immagine senza misure, un allegato
+ * con indirizzo a scadenza - le alternative sono scartarlo di nascosto o
+ * fermare la pubblicazione di tutto il sito. La prima perde contenuto senza
+ * dirlo a nessuno, la seconda punisce tutti per l'errore di uno. Si scarta il
+ * pezzo e lo si racconta.
+ */
+export type ContentIssue = {
+  readonly pageId: string;
+  readonly message: string;
+};
+
+export type IssueReporter = (issue: ContentIssue) => void;
+
+const ignoreIssues: IssueReporter = () => {};
+
 /* ------------------------------------------------------------------ *
  * Lettura delle proprieta
  * ------------------------------------------------------------------ */
@@ -327,27 +346,40 @@ function attachmentId(pageId: string, index: number): string {
   return `${pageId}-allegato-${index + 1}`;
 }
 
-export function transformFiles(page: NotionPage, name: string): Attachment[] {
+export function transformFiles(
+  page: NotionPage,
+  name: string,
+  report: IssueReporter = ignoreIssues,
+): Attachment[] {
   const value = property(page, name);
   if (!value) return [];
   if (value.type !== "files") {
     throw new NotionTransformError(page.id, `la proprieta "${name}" non contiene file`);
   }
 
-  return value.files.map((file, index) => {
+  const attachments: Attachment[] = [];
+
+  value.files.forEach((file, index) => {
     if (!file.external) {
-      throw new NotionTransformError(
-        page.id,
-        `l'allegato "${file.name ?? index + 1}" e ospitato da Notion e il suo indirizzo scade. ` +
-          "Caricare il file fra gli asset del sito e indicarlo come collegamento esterno.",
-      );
+      // Si perde l'allegato, non la comunicazione: il testo resta pubblicato e
+      // il problema viene segnalato a chi puo sistemarlo.
+      report({
+        pageId: page.id,
+        message:
+          `l'allegato "${file.name ?? index + 1}" e ospitato da Notion e il suo indirizzo ` +
+          "scade dopo circa un'ora: non e stato pubblicato. Caricare il file fra gli asset " +
+          "del sito e indicarlo come collegamento esterno.",
+      });
+      return;
     }
-    return {
+    attachments.push({
       id: attachmentId(page.id, index),
       label: file.name?.trim() || `Allegato ${index + 1}`,
       href: file.external.url,
-    } satisfies Attachment;
+    });
   });
+
+  return attachments;
 }
 
 /* ------------------------------------------------------------------ *
@@ -364,8 +396,46 @@ function blockText(block: NotionBlock): string {
   return plainText(payload(block).rich_text);
 }
 
+/**
+ * I collegamenti nascosti dentro un testo.
+ *
+ * In Notion un link puo stare dentro una frase: "iscrizioni <a>a questo
+ * modulo</a>". Il contratto congelato non ha un blocco di testo ricco - un
+ * paragrafo e una stringa e basta - quindi quell'indirizzo non ha dove
+ * andare. Scartarlo lascerebbe il rimando senza destinazione: chi legge
+ * vedrebbe "a questo modulo" senza poterci arrivare, e nessuno se ne
+ * accorgerebbe. Viene quindi riproposto come blocco `link` subito dopo il
+ * testo che lo conteneva, con la parola cliccata come etichetta.
+ */
+function collectLinks(richText: readonly NotionRichText[] | undefined): ContentBlock[] {
+  if (!richText) return [];
+  const seen = new Set<string>();
+  const links: ContentBlock[] = [];
+
+  for (const fragment of richText) {
+    const href = fragment.href;
+    if (!href || seen.has(href)) continue;
+    seen.add(href);
+    links.push({ type: "link", label: fragment.plain_text?.trim() || href, href });
+  }
+
+  return links;
+}
+
 const LIST_TYPES: Readonly<Record<string, boolean>> = {
   bulleted_list_item: false,
+  numbered_list_item: true,
+};
+
+// I tipi che il sito rende davvero. Un annidamento sotto un divisore non
+// interessa nessuno; uno sotto una voce di elenco e contenuto che sparisce.
+const RENDERED_TYPES: Readonly<Record<string, true>> = {
+  paragraph: true,
+  heading_1: true,
+  heading_2: true,
+  heading_3: true,
+  quote: true,
+  bulleted_list_item: true,
   numbered_list_item: true,
 };
 
@@ -380,7 +450,11 @@ const LIST_TYPES: Readonly<Record<string, boolean>> = {
  * I blocchi vuoti si scartano: in Notion un a capo e un paragrafo senza
  * testo, e lo schema rifiuta il testo vuoto.
  */
-export function transformBlocks(pageId: string, blocks: readonly NotionBlock[]): ContentBlock[] {
+export function transformBlocks(
+  pageId: string,
+  blocks: readonly NotionBlock[],
+  report: IssueReporter = ignoreIssues,
+): ContentBlock[] {
   const output: ContentBlock[] = [];
   let openList: { ordered: boolean; items: string[] } | null = null;
 
@@ -391,26 +465,49 @@ export function transformBlocks(pageId: string, blocks: readonly NotionBlock[]):
     openList = null;
   };
 
+  // I link trovati dentro le voci di un elenco escono dopo l'elenco intero,
+  // non in mezzo: spezzarlo renderebbe due elenchi da una voce.
+  let listLinks: ContentBlock[] = [];
+  const closeListWithLinks = () => {
+    closeList();
+    output.push(...listLinks);
+    listLinks = [];
+  };
+
   for (const block of blocks) {
+    if (block.has_children === true && block.type in RENDERED_TYPES) {
+      report({
+        pageId,
+        message:
+          `un blocco "${block.type}" contiene elementi annidati che non sono stati ` +
+          "pubblicati: il contratto editoriale non prevede annidamenti. Portare quel " +
+          "contenuto al primo livello.",
+      });
+    }
+
     const ordered = LIST_TYPES[block.type];
 
     if (ordered !== undefined) {
       const text = blockText(block);
       if (!text) continue;
       if (!openList || openList.ordered !== ordered) {
-        closeList();
+        closeListWithLinks();
         openList = { ordered, items: [] };
       }
       openList.items.push(text);
+      listLinks.push(...collectLinks(payload(block).rich_text));
       continue;
     }
 
-    closeList();
+    closeListWithLinks();
 
     switch (block.type) {
       case "paragraph": {
         const text = blockText(block);
-        if (text) output.push({ type: "paragraph", text });
+        if (text) {
+          output.push({ type: "paragraph", text });
+          output.push(...collectLinks(payload(block).rich_text));
+        }
         break;
       }
       case "heading_1":
@@ -428,7 +525,10 @@ export function transformBlocks(pageId: string, blocks: readonly NotionBlock[]):
       }
       case "quote": {
         const text = blockText(block);
-        if (text) output.push({ type: "quote", text });
+        if (text) {
+          output.push({ type: "quote", text });
+          output.push(...collectLinks(payload(block).rich_text));
+        }
         break;
       }
       case "bookmark":
@@ -439,15 +539,17 @@ export function transformBlocks(pageId: string, blocks: readonly NotionBlock[]):
         break;
       }
       case "image": {
-        // Lo schema pretende larghezza e altezza, che l'API Notion non
-        // espone. Indovinarle produrrebbe salti di impaginazione a caricamento
-        // avvenuto; scartare l'immagine in silenzio perderebbe contenuto.
-        throw new NotionTransformError(
+        // Lo schema pretende larghezza e altezza, che l'API Notion non espone.
+        // Indovinarle produrrebbe salti di impaginazione a caricamento avvenuto.
+        // L'immagine resta fuori, ma non in silenzio.
+        report({
           pageId,
-          "le immagini nel corpo non sono ancora supportate: l'API non fornisce " +
-            "larghezza e altezza, obbligatorie per lo schema. Vanno inserite come " +
-            "asset del sito.",
-        );
+          message:
+            "un'immagine nel corpo non e stata pubblicata: l'API Notion non fornisce " +
+            "larghezza e altezza, obbligatorie per lo schema. Va inserita fra gli asset " +
+            "del sito.",
+        });
+        break;
       }
       default:
         // Divisori, indici, incorporamenti: non hanno resa nel sito e non
@@ -456,7 +558,7 @@ export function transformBlocks(pageId: string, blocks: readonly NotionBlock[]):
     }
   }
 
-  closeList();
+  closeListWithLinks();
   return output;
 }
 
@@ -507,6 +609,7 @@ function readTimestamp(page: NotionPage, name: string, label: string): string | 
 export function transformCommunication(
   page: NotionPage,
   blocks: readonly NotionBlock[] = [],
+  report: IssueReporter = ignoreIssues,
 ): Communication {
   const P = COMMUNICATION_PROPERTIES;
 
@@ -539,7 +642,7 @@ export function transformCommunication(
     routeId,
     title: requireText(page, P.title),
     summary: requireText(page, P.summary),
-    body: transformBlocks(page.id, blocks),
+    body: transformBlocks(page.id, blocks, report),
     audience: lookup(page, P.audience, readChoice(page, P.audience), audiences, "all"),
     category: lookup(page, P.category, readChoice(page, P.category), categories),
     status: lookup(page, P.status, readChoice(page, P.status), publicationStatuses),
@@ -547,7 +650,7 @@ export function transformCommunication(
     updatedAt,
     ...optionalField("sourceLabel", optionalText(page, P.sourceLabel)),
     ...optionalField("sourceUrl", readUrl(page, P.sourceUrl)),
-    attachments: transformFiles(page, P.attachments),
+    attachments: transformFiles(page, P.attachments, report),
     featured: readCheckbox(page, P.featured),
     ...optionalField("urgentUntil", readTimestamp(page, P.urgentUntil, P.urgentUntil)),
   };
@@ -610,17 +713,53 @@ export type NotionPageWithBlocks = {
   readonly blocks: readonly NotionBlock[];
 };
 
-/** Assembla il pacchetto grezzo, che va poi passato a `parseContentBundle`. */
-export function transformContentBundle(input: {
-  readonly communications: readonly NotionPageWithBlocks[];
-  readonly events: readonly NotionPage[];
-}) {
-  return {
-    communications: input.communications.map(({ page, blocks }) =>
-      transformCommunication(page, blocks),
-    ),
-    events: input.events.map((page) => transformEvent(page)),
-  };
+/**
+ * Assembla il pacchetto grezzo, che va poi passato a `parseContentBundle`.
+ *
+ * Ogni pagina viene trasformata per conto suo. Una che non ce la fa - percorso
+ * malformato, sommario mai scritto - viene lasciata indietro e segnalata,
+ * invece di far cadere l'intera pubblicazione: il sito di un comitato non deve
+ * restare fermo perche una pagina su trenta ha un campo sbagliato.
+ *
+ * Vale per i problemi della singola pagina. I conflitti fra pagine - due
+ * comunicazioni con lo stesso indirizzo pubblico - restano bloccanti, perche
+ * scegliere quale delle due tenere non spetta a questo codice.
+ */
+export function transformContentBundle(
+  input: {
+    readonly communications: readonly NotionPageWithBlocks[];
+    readonly events: readonly NotionPage[];
+  },
+  report: IssueReporter = ignoreIssues,
+) {
+  const communications: Communication[] = [];
+  const events: Event[] = [];
+
+  for (const { page, blocks } of input.communications) {
+    try {
+      communications.push(transformCommunication(page, blocks, report));
+    } catch (error) {
+      report({ pageId: page.id, message: describe(error) });
+    }
+  }
+
+  for (const page of input.events) {
+    try {
+      events.push(transformEvent(page));
+    } catch (error) {
+      report({ pageId: page.id, message: describe(error) });
+    }
+  }
+
+  return { communications, events };
+}
+
+function describe(error: unknown): string {
+  if (error instanceof NotionTransformError) {
+    // Il prefisso con l'id e gia nella segnalazione: qui resta il solo motivo.
+    return error.message.slice(error.message.indexOf(": ") + 2);
+  }
+  return error instanceof Error ? error.message : String(error);
 }
 
 /* ------------------------------------------------------------------ *

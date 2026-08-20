@@ -13,7 +13,7 @@
 import { LocalContentRepository } from "./local-repository.ts";
 import type { ContentRepository } from "./repository.ts";
 import { isWorkInProgress, transformContentBundle } from "./transforms.ts";
-import type { NotionBlock, NotionPage } from "./transforms.ts";
+import type { ContentIssue, NotionBlock, NotionPage } from "./transforms.ts";
 import type { Communication, Event } from "./types.ts";
 
 /** Una pagina di risultati dell'API Notion. */
@@ -68,9 +68,14 @@ async function collect<T>(
   throw new Error(`${label}: superate ${MAX_PAGES} pagine di risultati`);
 }
 
+type Loaded = {
+  readonly repository: LocalContentRepository;
+  readonly issues: readonly ContentIssue[];
+};
+
 export class NotionContentRepository implements ContentRepository {
   readonly #options: NotionRepositoryOptions;
-  #loaded: Promise<LocalContentRepository> | undefined;
+  #loaded: Promise<Loaded> | undefined;
 
   constructor(options: NotionRepositoryOptions) {
     this.#options = options;
@@ -85,7 +90,7 @@ export class NotionContentRepository implements ContentRepository {
    * stesso contenuto. La promessa viene conservata prima di essere attesa,
    * cosi anche richieste simultanee condividono la stessa lettura.
    */
-  #load(): Promise<LocalContentRepository> {
+  #load(): Promise<Loaded> {
     if (!this.#loaded) {
       this.#loaded = this.#read().catch((error) => {
         // Un errore non deve restare in cache: la lettura successiva deve
@@ -97,7 +102,7 @@ export class NotionContentRepository implements ContentRepository {
     return this.#loaded;
   }
 
-  async #read(): Promise<LocalContentRepository> {
+  async #read(): Promise<Loaded> {
     const { client, communicationsDatabaseId, eventsDatabaseId, allowFixtures } = this.#options;
 
     const [allCommunicationPages, allEventPages] = await Promise.all([
@@ -124,17 +129,34 @@ export class NotionContentRepository implements ContentRepository {
       })),
     );
 
-    const bundle = transformContentBundle({ communications, events: eventPages });
+    const issues: ContentIssue[] = [];
+    const bundle = transformContentBundle(
+      { communications, events: eventPages },
+      (issue) => issues.push(issue),
+    );
+
     // parseContentBundle e dentro LocalContentRepository: la validazione resta
     // una sola, quella congelata negli schemi.
-    return new LocalContentRepository(bundle, { allowFixtures });
+    const repository = new LocalContentRepository(bundle, { allowFixtures });
+    return { repository, issues };
   }
 
   async listCommunications(): Promise<readonly Communication[]> {
-    return (await this.#load()).listCommunications();
+    return (await this.#load()).repository.listCommunications();
   }
 
   async listEvents(): Promise<readonly Event[]> {
-    return (await this.#load()).listEvents();
+    return (await this.#load()).repository.listEvents();
+  }
+
+  /**
+   * Cio che non e stato pubblicato, e perche.
+   *
+   * Va letto dopo l'esportazione e mostrato a qualcuno. Un elenco che nessuno
+   * guarda equivale a non averlo raccolto: la differenza fra scartare in
+   * silenzio e segnalare sta tutta in chi legge questa lista.
+   */
+  async issues(): Promise<readonly ContentIssue[]> {
+    return (await this.#load()).issues;
   }
 }

@@ -99,16 +99,24 @@ test("i destinatari seguono config/institutes.ts", async () => {
   }
 });
 
-test("un allegato ospitato da Notion viene rifiutato perche l'indirizzo scade", () => {
+test("un allegato ospitato da Notion viene scartato ma segnalato", () => {
   const page = communicationPage({
     properties: {
       Allegati: files([
         { name: "verbale.pdf", file: { url: "https://s3.amazonaws.com/x?X-Amz-Expires=3600" } },
+        { name: "Locandina", external: { url: "https://comitatogenitorirescaldina.it/l.pdf" } },
       ]),
     },
   });
+  const issues = [];
 
-  assert.throws(() => transformCommunication(page), /scade|asset del sito/);
+  const communication = transformCommunication(page, [], (issue) => issues.push(issue));
+
+  // La comunicazione resta pubblicata, con l'allegato buono.
+  assert.deepEqual(communication.attachments.map(({ label }) => label), ["Locandina"]);
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].pageId, "fixture-comunicazione-1");
+  assert.match(issues[0].message, /scade|asset del sito/);
 });
 
 test("un allegato esterno conserva etichetta e indirizzo", () => {
@@ -154,11 +162,68 @@ test("i paragrafi vuoti spariscono invece di far fallire la validazione", async 
   parseContentBundle({ communications: [communication], events: [] });
 });
 
-test("un'immagine nel corpo si ferma con un errore invece di sparire", () => {
-  assert.throws(
-    () => transformBlocks("fixture-comunicazione-1", [{ id: "b", type: "image", image: {} }]),
-    /larghezza e altezza/,
+test("un'immagine nel corpo sparisce ma lascia traccia", () => {
+  const issues = [];
+  const body = transformBlocks(
+    "fixture-comunicazione-1",
+    [block("paragraph", "Testo."), { id: "b", type: "image", image: {} }],
+    (issue) => issues.push(issue),
   );
+
+  assert.deepEqual(body, [{ type: "paragraph", text: "Testo." }]);
+  assert.match(issues[0].message, /larghezza e altezza/);
+});
+
+test("un collegamento dentro una frase non si perde", () => {
+  const body = transformBlocks("fixture-comunicazione-1", [
+    {
+      id: "b",
+      type: "paragraph",
+      paragraph: {
+        rich_text: [
+          { plain_text: "Le iscrizioni si aprono " },
+          { plain_text: "a questo modulo", href: "https://example.invalid/modulo" },
+          { plain_text: "." },
+        ],
+      },
+    },
+  ]);
+
+  // Il contratto non ha testo ricco: l'indirizzo tornerebbe irraggiungibile,
+  // lasciando "a questo modulo" senza destinazione.
+  assert.deepEqual(body, [
+    { type: "paragraph", text: "Le iscrizioni si aprono a questo modulo." },
+    { type: "link", label: "a questo modulo", href: "https://example.invalid/modulo" },
+  ]);
+});
+
+test("i collegamenti di un elenco escono dopo l'elenco, non dentro", () => {
+  const item = (text, href) => ({
+    id: `b-${text}`,
+    type: "bulleted_list_item",
+    bulleted_list_item: { rich_text: [{ plain_text: text, href }] },
+  });
+  const body = transformBlocks("fixture-comunicazione-1", [
+    item("Primo", "https://example.invalid/uno"),
+    item("Secondo", "https://example.invalid/due"),
+  ]);
+
+  assert.deepEqual(body, [
+    { type: "list", ordered: false, items: ["Primo", "Secondo"] },
+    { type: "link", label: "Primo", href: "https://example.invalid/uno" },
+    { type: "link", label: "Secondo", href: "https://example.invalid/due" },
+  ]);
+});
+
+test("il contenuto annidato non sparisce in silenzio", () => {
+  const issues = [];
+  transformBlocks(
+    "fixture-comunicazione-1",
+    [{ id: "b", type: "bulleted_list_item", has_children: true, bulleted_list_item: { rich_text: [{ plain_text: "Voce" }] } }],
+    (issue) => issues.push(issue),
+  );
+
+  assert.match(issues[0].message, /annidati/);
 });
 
 test("una data senza ora prende la mezzanotte di Roma, ora legale compresa", () => {
