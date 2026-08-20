@@ -622,3 +622,128 @@ export function transformContentBundle(input: {
     events: input.events.map((page) => transformEvent(page)),
   };
 }
+
+/* ------------------------------------------------------------------ *
+ * Lavori in corso
+ *
+ * Una bozza in Notion e per definizione incompleta: il sommario manca, la
+ * data non c'e ancora, il percorso non e stato deciso. Trasformarla
+ * significherebbe pretendere da lei cio che vale per un contenuto finito, e
+ * un errore su una bozza fermerebbe la build dell'intero sito. Chi ha appena
+ * aperto una pagina nuova in Notion non deve poter mettere offline le
+ * comunicazioni gia pubblicate.
+ *
+ * Queste pagine vengono quindi scartate prima di essere trasformate. La
+ * lettura e volutamente indulgente: se lo stato non si riconosce, la pagina
+ * viene tenuta e sara la trasformazione a fermarsi con un errore chiaro. Un
+ * refuso nella tendina non deve passare per bozza.
+ *
+ * Restano invece pubblicati, archiviati e annullati: sono contenuti finiti, e
+ * la decisione su quali di essi siano pubblici non e presa qui. Quella regola
+ * vive in LocalContentRepository e deve continuare a stare in un posto solo.
+ * ------------------------------------------------------------------ */
+
+const STATUS_PROPERTY = "Stato";
+const WORK_IN_PROGRESS: ReadonlySet<EventStatus> = new Set<EventStatus>(["draft", "review"]);
+
+export function isWorkInProgress(page: NotionPage): boolean {
+  const value = page.properties[STATUS_PROPERTY];
+  if (!value) return false;
+
+  const raw =
+    value.type === "select"
+      ? value.select?.name
+      : value.type === "status"
+        ? value.status?.name
+        : undefined;
+  if (!raw) return false;
+
+  const status = eventStatuses[normalizeKey(raw)];
+  return status !== undefined && WORK_IN_PROGRESS.has(status);
+}
+
+/* ------------------------------------------------------------------ *
+ * Selettori
+ *
+ * Funzioni pure sui contenuti gia validati. Stanno qui e non nei componenti
+ * perche sono decisioni sui dati, non sulla resa, e vanno provate senza
+ * montare una pagina.
+ * ------------------------------------------------------------------ */
+
+const romeDayFormat = new Intl.DateTimeFormat("en-CA", {
+  timeZone: ROME,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+/**
+ * L'istante oltre il quale un appuntamento e da considerarsi concluso.
+ *
+ * Quando la fine e dichiarata si usa quella. Quando manca si prende la fine
+ * della giornata romana in cui l'incontro cade, non il suo inizio: altrimenti
+ * una riunione delle 18:00 senza orario di chiusura sparirebbe dalla pagina
+ * alle 18:00 in punto, cioe proprio mentre qualcuno la sta cercando per
+ * raggiungerla. Sbagliare per eccesso costa una riga in piu in agenda per
+ * qualche ora; sbagliare per difetto nasconde un incontro a chi voleva esserci.
+ */
+function endOfEvent(event: Event): number {
+  if (event.endsAt) return Date.parse(event.endsAt);
+  const romeDay = romeDayFormat.format(new Date(event.startsAt));
+  const nextDay = new Date(`${romeDay}T00:00:00Z`);
+  nextDay.setUTCDate(nextDay.getUTCDate() + 1);
+  return Date.parse(romeMidnight(romeDayFormat.format(nextDay)));
+}
+
+/**
+ * Gli appuntamenti non ancora conclusi, dal piu vicino.
+ *
+ * `listEvents` restituisce tutto l'archivio, passato compreso: una sezione
+ * intitolata "Prossimi appuntamenti" mostrerebbe le riunioni dell'anno scorso.
+ */
+export function upcomingEvents(
+  events: readonly Event[],
+  now: Date = new Date(),
+): readonly Event[] {
+  const instant = now.getTime();
+  return events.filter((event) => endOfEvent(event) >= instant);
+}
+
+/** Gli appuntamenti gia conclusi, dal piu recente. */
+export function pastEvents(events: readonly Event[], now: Date = new Date()): readonly Event[] {
+  const instant = now.getTime();
+  return events.filter((event) => endOfEvent(event) < instant).toReversed();
+}
+
+export type LeadOptions = {
+  readonly now?: Date;
+  readonly limit?: number;
+};
+
+/**
+ * Le comunicazioni da mettere in cima alla home.
+ *
+ * `urgentUntil` esiste negli schemi ma nessuno lo leggeva: senza questo
+ * passaggio una comunicazione urgente resterebbe dov'e finita per data, cioe
+ * eventualmente sotto una in evidenza piu vecchia. L'urgenza vale finche la
+ * scadenza non e passata, poi il contenuto torna nell'ordine consueto senza
+ * bisogno che qualcuno tolga la spunta.
+ *
+ * L'ordine di partenza - in evidenza, poi per data - arriva dal repository e
+ * qui non viene rifatto: si sposta soltanto cio che e urgente adesso.
+ */
+export function leadCommunications(
+  communications: readonly Communication[],
+  { now = new Date(), limit }: LeadOptions = {},
+): readonly Communication[] {
+  const instant = now.getTime();
+  const isUrgent = (communication: Communication) =>
+    communication.urgentUntil !== undefined && Date.parse(communication.urgentUntil) > instant;
+
+  const ordered = [
+    ...communications.filter(isUrgent),
+    ...communications.filter((communication) => !isUrgent(communication)),
+  ];
+
+  return limit === undefined ? ordered : ordered.slice(0, limit);
+}

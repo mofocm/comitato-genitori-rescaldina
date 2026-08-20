@@ -12,7 +12,7 @@
 
 import { LocalContentRepository } from "./local-repository.ts";
 import type { ContentRepository } from "./repository.ts";
-import { transformContentBundle } from "./transforms.ts";
+import { isWorkInProgress, transformContentBundle } from "./transforms.ts";
 import type { NotionBlock, NotionPage } from "./transforms.ts";
 import type { Communication, Event } from "./types.ts";
 
@@ -100,11 +100,20 @@ export class NotionContentRepository implements ContentRepository {
   async #read(): Promise<LocalContentRepository> {
     const { client, communicationsDatabaseId, eventsDatabaseId, allowFixtures } = this.#options;
 
-    const [communicationPages, eventPages] = await Promise.all([
+    const [allCommunicationPages, allEventPages] = await Promise.all([
       collect((cursor) => client.queryDatabase(communicationsDatabaseId, cursor), "Comunicazioni"),
       collect((cursor) => client.queryDatabase(eventsDatabaseId, cursor), "Appuntamenti"),
     ]);
 
+    // Le bozze escono di scena prima di essere trasformate: sono incomplete
+    // per definizione e un loro errore fermerebbe la pubblicazione di tutto il
+    // resto. Vedi isWorkInProgress per il perche la lettura sia indulgente.
+    const communicationPages = allCommunicationPages.filter((page) => !isWorkInProgress(page));
+    const eventPages = allEventPages.filter((page) => !isWorkInProgress(page));
+
+    // I blocchi si leggono solo per le pagine rimaste: e una richiesta per
+    // comunicazione, e su un archivio pieno di bozze sarebbero quasi tutte
+    // sprecate per contenuto che nessuno vedra.
     const communications = await Promise.all(
       communicationPages.map(async (page) => ({
         page,

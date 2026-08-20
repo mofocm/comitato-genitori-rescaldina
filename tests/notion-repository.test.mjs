@@ -9,6 +9,7 @@ import {
   block,
   select,
   text,
+  title,
 } from "./notion-fixtures.mjs";
 
 const { NotionContentRepository } = await import("../content/notion-repository.ts");
@@ -191,4 +192,67 @@ test("due comunicazioni con lo stesso percorso vengono fermate dagli schemi", as
   });
 
   await assert.rejects(() => repository(client).listCommunications(), /routeId/i);
+});
+
+test("una bozza incompleta non manda offline le comunicazioni pubblicate", async () => {
+  // La pagina appena aperta in Notion: nessun sommario, percorso non deciso,
+  // date mancanti. Trasformarla fallirebbe, e con lei tutta la build.
+  const bozza = {
+    id: "fixture-bozza-appena-aperta",
+    properties: { Titolo: title("[FIXTURE] Senza titolo"), Stato: select("Bozza") },
+  };
+  const client = fakeClient({ communications: [bozza, communicationPage()] });
+
+  const communications = await repository(client).listCommunications();
+
+  assert.deepEqual(communications.map(({ id }) => id), ["fixture-comunicazione-1"]);
+});
+
+test("i blocchi non si leggono per le pagine in lavorazione", async () => {
+  const client = fakeClient({
+    communications: [
+      communicationPage(),
+      communicationPage({
+        page: { id: "fixture-comunicazione-bozza" },
+        properties: { Percorso: text("fixture-bozza"), Stato: select("In revisione") },
+      }),
+    ],
+  });
+
+  await repository(client).listCommunications();
+
+  // Una sola richiesta di blocchi: quella per la comunicazione pubblicata.
+  assert.equal(client.calls.listBlockChildren, 1);
+});
+
+test("uno stato irriconoscibile non viene scambiato per una bozza", async () => {
+  const client = fakeClient({
+    communications: [communicationPage({ properties: { Stato: select("Bozza?") } })],
+  });
+
+  await assert.rejects(
+    () => repository(client).listCommunications(),
+    /valore non previsto per "Stato"/,
+  );
+});
+
+test("archiviati e annullati restano di competenza del repository locale", async () => {
+  const client = fakeClient({
+    communications: [
+      communicationPage(),
+      communicationPage({
+        page: { id: "fixture-archiviata" },
+        properties: { Percorso: text("fixture-archiviata"), Stato: select("Archiviato") },
+      }),
+    ],
+    events: [eventPage({ properties: { Stato: select("Annullato") } })],
+  });
+  const repo = repository(client);
+
+  // L'archiviata attraversa la trasformazione e viene scartata dopo, non prima.
+  assert.deepEqual(
+    (await repo.listCommunications()).map(({ id }) => id),
+    ["fixture-comunicazione-1"],
+  );
+  assert.deepEqual((await repo.listEvents()).map(({ status }) => status), ["cancelled"]);
 });
