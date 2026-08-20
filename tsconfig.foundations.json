@@ -7,7 +7,8 @@
   },
   "include": [
     "config/**/*.ts",
-    "content/**/*.ts"
+    "content/**/*.ts",
+    "components/ui/**/*.tsx"
   ],
   "exclude": [
     "node_modules"
