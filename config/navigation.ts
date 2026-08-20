@@ -6,11 +6,11 @@ export type NavigationLink = {
 };
 
 export const navigation = [
-  { id: "home", label: "Home", href: "/" },
-  { id: "communications", label: "Comunicazioni", href: "/comunicazioni/" },
-  { id: "agenda", label: "Agenda", href: "/appuntamenti/" },
-  { id: "committee", label: "Il Comitato", href: "/comitato/" },
-  { id: "resources", label: "Risorse", href: "/risorse/" },
+  { id: "home", label: "Home", href: "/", emphasis: false },
+  { id: "communications", label: "Comunicazioni", href: "/comunicazioni/", emphasis: false },
+  { id: "agenda", label: "Agenda", href: "/appuntamenti/", emphasis: false },
+  { id: "committee", label: "Il Comitato", href: "/comitato/", emphasis: false },
+  { id: "resources", label: "Risorse", href: "/risorse/", emphasis: false },
   { id: "participate", label: "Partecipa", href: "/#partecipa", emphasis: true },
 ] as const satisfies readonly NavigationLink[];
 
