@@ -15,6 +15,7 @@ jobs:
       SFTP_PORT: ${{ secrets.IONOS_SFTP_PORT }}
       SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
       SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
+      SFTP_KNOWN_HOSTS: ${{ secrets.IONOS_SFTP_KNOWN_HOSTS }}
       PUBLIC_SITE: https://comitatogenitorirescaldina.it
 
     steps:
@@ -26,7 +27,14 @@ jobs:
           test -n "$SFTP_PORT"
           test -n "$SFTP_USER"
           test -n "$SFTP_PASSWORD"
+          test -n "$SFTP_KNOWN_HOSTS"
           curl --version | grep -qw sftp
+
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$SFTP_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+          ssh-keygen -lf "$HOME/.ssh/known_hosts" \
+            | grep -Fq 'SHA256:1gx2w8Rtv3wCgi7Jh8myf/KVd72cRQbow03UP8P095Q'
 
       - name: Scrivi e rileggi il file-esca
         shell: bash
