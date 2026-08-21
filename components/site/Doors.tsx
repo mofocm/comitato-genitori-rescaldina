@@ -35,7 +35,7 @@ export function Doors() {
         <a className="v3-cta v3-cta--outline" href={`mailto:${siteConfig.email}`}>
           Scrivi al Comitato
         </a>
-        <small>Ti risponde una persona.</small>
+        <small>Le legge il Comitato, non un risponditore automatico.</small>
       </div>
     </div>
   );

@@ -22,13 +22,14 @@ export default function Committee() {
         <p className="v3-lede">
           Nell&apos;I.C. Dante Alighieri e nell&apos;I.C. Manzoni c&apos;è un
           Comitato Genitori per ciascuno. Il Comitato Genitori Rescaldina è il
-          tavolo dove i due si parlano e decidono insieme.
+          tavolo dove i due si parlano, e dove si arriva a una posizione
+          comune.
         </p>
 
         <div className="v3-cols">
           <div className="v3-prose">
             {/* Istituto, art. 3 */}
-            <h3 className="v3-h3">Nella tua scuola puoi entrare e basta</h3>
+            <h3 className="v3-h3">Alle riunioni della tua scuola puoi venire e basta</h3>
             <p>
               Alle riunioni del Comitato del tuo istituto può partecipare
               qualsiasi genitore: si interviene, si fanno proposte. Non serve
@@ -73,29 +74,34 @@ export default function Committee() {
                 Non prendono il posto delle decisioni della scuola, del Comune o
                 di chi ha la responsabilità di prenderle.
               </strong>{" "}
-              Quello che possiamo fare è farle arrivare, insieme, con il peso di
-              tutte le famiglie invece che di una sola.
+              Quello che possiamo fare è farle arrivare come posizione comune
+              dei genitori delle due scuole, invece che come voce di una
+              famiglia sola.
             </p>
 
             {/* Linee guida Community, paragrafo 7 */}
             <h3 className="v3-h3">Come arriva una proposta</h3>
             <ol className="v3-steps">
               <li>Ne parli nel gruppo Famiglie della tua scuola.</li>
-              <li>I moderatori raccolgono i temi che tornano.</li>
+              <li>I moderatori raccolgono i temi pertinenti e quello che ne esce.</li>
               <li>
                 Il Coordinatore li porta al tavolo comune e, se serve, al Comitato
                 del tuo istituto.
               </li>
               <li>Il Comitato di Istituto esamina quello che riguarda la sua scuola.</li>
-              <li>Il tavolo comune mette insieme le due posizioni e decide.</li>
               <li>
-                Quello che si decide torna nel gruppo Annunci e, quando ha senso,
-                qui sul sito.
+                Il tavolo comune mette insieme le due posizioni e decide quello
+                che spetta a lui.
+              </li>
+              <li>
+                Le comunicazioni ufficiali tornano nel gruppo Annunci e, quando
+                ha senso, qui sul sito.
               </li>
             </ol>
             <p>
               I sondaggi su WhatsApp aiutano a capire come la pensa la gente, ma
-              le decisioni vere si prendono in riunione e finiscono a verbale.
+              le decisioni formali si prendono in riunione, con un voto, e
+              finiscono a verbale.
             </p>
           </div>
 

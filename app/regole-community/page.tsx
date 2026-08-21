@@ -13,7 +13,15 @@ export const metadata: Metadata = {
    Comitato, separato da un filetto e NON dietro un clic — nascondere le regole
    e un altro modo di dire che non contano.
 
-   Il riassunto non aggiunge e non toglie nulla: fonti nei paragrafi 2, 5 e 6.
+   Il riassunto e piu corto della fonte, e lo dice. Due regole diverse:
+   - quello che c'e non deve essere piu largo dell'originale. Vietare "la
+     politica" invece della propaganda politica sembra una semplificazione
+     innocua e invece proibisce anche parlare di una delibera comunale;
+   - quello che manca non si finge coperto. "Senza fare nomi" non equivale al
+     divieto di polemiche su episodi riconoscibili, "catene" non comprende i
+     messaggi ripetuti: l'ultimo paragrafo rimanda al testo integrale e gli da
+     la precedenza, invece di sostenere un'equivalenza che non c'e.
+   Fonti: paragrafi 2, 5, 6 e 7.
    Il testo integrale e generato da docs/linee-guida-community-whatsapp.md. */
 export default function CommunityRules() {
   return (
@@ -30,24 +38,27 @@ export default function CommunityRules() {
             {"Scrivi pure quando qualcosa non va, "}<strong>{"ma senza fare nomi."}</strong>{" \u00abLe uscite sono disorganizzate\u00bb \u00e8 una segnalazione che possiamo portare avanti. \u00abLa maestra X ha detto Y\u00bb no, e mette tutti in difficolt\u00e0 \u2014 te compreso."}
           </p>
           <p>
-            {"Niente foto o informazioni che rendano riconoscibili bambini, famiglie o personale della scuola. Niente politica, sindacato, religione, pubblicit\u00e0, catene."}
+            {"Niente foto o informazioni che rendano riconoscibili bambini, famiglie o personale della scuola. Niente propaganda politica, sindacale o religiosa, niente pubblicit\u00e0 e niente catene: parlare di una decisione del Comune o di un\u2019iniziativa della parrocchia si pu\u00f2, farne campagna no."}
           </p>
           <p>
-            {"I casi personali non si trattano nei gruppi. Se riguarda solo te, scrivici in privato e vediamo insieme a chi va portato."}
+            {"Niente messaggi offensivi o discriminatori, e niente che non c\u2019entri con la scuola e con il Comitato."}
           </p>
           <p>
-            {"Se un messaggio non rispetta le regole te lo diciamo, e se serve lo togliamo. Se succede di nuovo ne parliamo in privato. Si arriva a togliere qualcuno dal gruppo solo per cose gravi o che si ripetono."}
+            {"I casi personali non si trattano nei gruppi. Se un problema riguarda solo te, puoi comunque raccontarlo in termini generali, senza nomi: serve a farlo arrivare a chi se ne deve occupare."}
+          </p>
+          <p>
+            {"Se un messaggio non rispetta le regole te lo diciamo, se serve lo togliamo e poi te ne scriviamo in privato. Si arriva a togliere qualcuno dal gruppo solo per cose gravi o che si ripetono. Davanti a un messaggio gravemente offensivo gli amministratori intervengono subito."}
           </p>
           <p>
             {"Se hai qualcosa da ridire sulla moderazione, scrivilo agli amministratori in privato invece che nel gruppo."}
+          </p>
+          <p className="v3-rhythm" style={{ marginTop: 26 }}>
+            {"Queste sono le regole principali, in breve. Qui sotto c\u2019\u00e8 il testo completo: contiene anche gli altri contenuti che non sono ammessi, ed \u00e8 quello che vale se hai un dubbio."}
           </p>
         </div>
 
         <section className="v3-full">
           <h2 className="v3-h2">Il testo integrale</h2>
-          <p className="v3-rhythm" style={{ border: 0, padding: 0, marginBottom: 26 }}>
-            {"Quello che hai letto qui sopra \u00e8 un riassunto. Se le due versioni sembrano dire cose diverse, vale il testo completo."}
-          </p>
           <div className="v3-prose">
             <h3 className="v3-h3">{"Comitato Genitori Rescaldina"}</h3>
             <p>{"Stato: struttura operativa approvata il 20 agosto 2026. I collegamenti di accesso e l'apertura effettiva della Community saranno definiti successivamente."}</p>
@@ -159,13 +170,9 @@ export default function CommunityRules() {
             <blockquote>{"Gruppo riservato ai 12 componenti del Comitato Genitori Rescaldina per coordinamento, preparazione delle riunioni e organizzazione delle attività. Le decisioni formali e i verbali seguono le modalità previste dal Regolamento."}</blockquote>
             <h3 className="v3-h3">{"9. Messaggio di benvenuto"}</h3>
             <blockquote>{"Benvenuta/o nella Community WhatsApp del Comitato Genitori Rescaldina."}</blockquote>
-            <p>{">"}</p>
             <blockquote>{"Qui trovi le comunicazioni comuni alle famiglie dell'I.C. Dante Alighieri e dell'I.C. Manzoni. Il gruppo Annunci è riservato alle comunicazioni del Comitato; per partecipare al confronto puoi entrare nel gruppo Famiglie del tuo istituto."}</blockquote>
-            <p>{">"}</p>
             <blockquote>{"Nei gruppi delle famiglie puoi condividere esigenze generali, osservazioni, proposte e iniziative. Ti chiediamo di non pubblicare casi personali, nomi, immagini o informazioni riconoscibili su minori, famiglie, docenti o personale e di mantenere sempre un tono rispettoso e pertinente."}</blockquote>
-            <p>{">"}</p>
             <blockquote>{"Le proposte raccolte vengono esaminate e portate al Comitato. WhatsApp facilita il confronto, ma non sostituisce le riunioni e le decisioni previste dai regolamenti."}</blockquote>
-            <p>{">"}</p>
             <blockquote>{"I gruppi delle singole classi restano autonomi e non fanno parte di questa Community. Per informazioni sul Comitato: https://comitatogenitorirescaldina.it/"}</blockquote>
           </div>
         </section>

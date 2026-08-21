@@ -18,8 +18,8 @@ export default function Home() {
           <p className="v3-lede">
             In ogni istituto c&apos;è un Comitato Genitori. Il{" "}
             <strong>Comitato Genitori Rescaldina</strong> è il tavolo dove i due
-            si mettono d&apos;accordo, e portano quello che serve alle famiglie a
-            chi può deciderlo.
+            si mettono d&apos;accordo: mette insieme le due voci e porta quello
+            che serve alle famiglie a chi può deciderlo.
           </p>
         </div>
         <BrandArt />
@@ -46,9 +46,10 @@ export default function Home() {
           <p className="v3-eyebrow">Il Comitato</p>
           <h2 className="v3-h2">Chi siamo, e cosa possiamo fare</h2>
           <p>
-            In ogni scuola c&apos;è un Comitato aperto a tutti i genitori. Sopra,
-            un tavolo di dodici persone che mette insieme le due voci. Qui trovi
-            come funziona, senza giri di parole.
+            In ogni scuola c&apos;è un Comitato, e alle sue riunioni può venire
+            qualsiasi genitore. Poi c&apos;è il tavolo comune, dodici persone,
+            dove le due scuole si parlano. Qui trovi come funziona, senza giri
+            di parole.
           </p>
           <a className="v3-link" href="/comitato/">
             Leggi la pagina →

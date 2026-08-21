@@ -40,8 +40,9 @@ programma". Al suo posto resta una riga che dice come funziona la convocazione:
 *"Le riunioni sono convocate quando se ne ravvisa la necessita. Le date compaiono
 qui e nel gruppo Annunci appena vengono fissate."*
 
-Quella riga e presa dall'art. 7 del Regolamento Rescaldina, che non prevede
-alcuna periodicita. **Una cadenza inventata per riempire il vuoto e esattamente
+Quella riga e presa dagli art. 6 e 7 del Regolamento Rescaldina: il minimo e
+di due riunioni per anno scolastico, e non esiste nessun'altra periodicita.
+**Una cadenza inventata per riempire il vuoto e esattamente
 l'errore che questa direzione vuole evitare:** se un giorno il Comitato decidera
 di darsi un ritmo fisso, quella riga si potra riscrivere, ma sara una decisione
 verbalizzata, non un riempitivo di impaginazione.
@@ -256,7 +257,7 @@ finisca in produzione per distrazione.
 | "Il Comitato e unico" | Esistono due Comitati di Istituto piu il coordinamento Rescaldina. La frase appiattisce proprio la distinzione che i regolamenti proteggono. |
 | "Non trattiamo i casi individuali", con percorso docente → rappresentante → Dirigente | Nessun regolamento prevede quel percorso. Era gia stato rimosso una volta. Al suo posto vale la formula dei regolamenti: le proposte del Comitato non sostituiscono le competenze degli organi scolastici. |
 | "Le riunioni sono aperte a tutti i genitori dei due istituti" | Vale per i **Comitati di Istituto**. Al coordinamento partecipano i dodici componenti; altri possono essere invitati, senza diritto di voto. |
-| "Il Comitato si riunisce di norma una volta al mese" | L'art. 7 non prevede periodicita: le riunioni sono convocate quando se ne ravvisa la necessita. |
+| "Il Comitato si riunisce di norma una volta al mese" | Nessuna cadenza mensile. L'art. 6 fissa un minimo di due riunioni per anno scolastico, l'art. 7 disciplina la convocazione: le riunioni si tengono anche ogni volta che se ne ravvisa la necessita. Attenzione all'errore opposto, gia commesso: togliendo il mese era sparito anche il minimo. |
 | Feste, mercatini e serate indicati come attivita svolte | Sono inventati. I regolamenti autorizzano *categorie* di attivita, non questi eventi. Nel mockup sono ora segnaposto marcati. |
 
 Il punto non e il singolo errore: e che un mockup viene letto come testo pronto.

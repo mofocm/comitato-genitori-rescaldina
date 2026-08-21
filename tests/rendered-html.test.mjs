@@ -18,6 +18,7 @@ let html;
 let privacyHtml;
 let notFoundHtml;
 let committeeHtml;
+let communityHtml;
 
 before(async () => {
   // vinext produce un worker SSR, non HTML statico: la pagina va chiesta al server.
@@ -39,6 +40,9 @@ before(async () => {
         const committee = await fetch(`http://localhost:${PORT}/comitato/`);
         assert.ok(committee.ok, "La pagina del Comitato non risponde.");
         committeeHtml = await committee.text();
+        const community = await fetch(`http://localhost:${PORT}/regole-community/`);
+        assert.ok(community.ok, "La pagina delle regole non risponde.");
+        communityHtml = await community.text();
         const notFound = await fetch(`http://localhost:${PORT}/rotta-inesistente`);
         assert.equal(notFound.status, 404, "Una rotta inesistente non risponde 404.");
         notFoundHtml = await notFound.text();
@@ -169,8 +173,40 @@ test("senza appuntamenti la pagina spiega la convocazione, non finge una cadenza
   assert.match(html, /Le convoca il Presidente quando serve/);
   // L'art. 7 non prevede periodicita: una cadenza inventata sarebbe falsa.
   assert.doesNotMatch(html, /una volta al mese|ogni mese|mensilmente/i);
+  // Ma l'art. 6 fissa un minimo, e togliendo il mese era sparito anche quello:
+  // e l'errore opposto, e altrettanto falso.
+  assert.match(html, /almeno due volte per anno scolastico/);
   // E mai un riquadro che dichiara il vuoto.
   assert.doesNotMatch(html, /Nessun appuntamento|Nessuna data/i);
+});
+
+test("il riassunto dichiara di essere parziale e cede al testo integrale", () => {
+  // Non elenca ogni divieto e non deve fingere di farlo: la nota sta alla
+  // fine del riassunto, dove la legge anche chi non scorre fino in fondo.
+  assert.match(communityHtml, /anche gli altri contenuti che non sono ammessi/);
+  assert.match(communityHtml, /quello che vale se hai un dubbio/);
+});
+
+test("il riassunto della Community non allarga i divieti della fonte", () => {
+  // La fonte vieta la propaganda politica, sindacale e confessionale. "Niente
+  // politica" vieterebbe anche di parlare di una delibera comunale.
+  assert.match(communityHtml, /propaganda politica, sindacale o religiosa/);
+  assert.doesNotMatch(communityHtml, /Niente politica/);
+  // E non ne omette: offensivi e discriminatori mancavano del tutto.
+  assert.match(communityHtml, /offensivi o discriminatori/);
+});
+
+test("il riassunto non promette un servizio sui casi individuali", () => {
+  // Le linee guida non prevedono che il Comitato indirizzi il singolo caso in
+  // privato: prevedono che la difficolta si racconti in termini generali.
+  assert.doesNotMatch(communityHtml, /scrivici in privato/i);
+  assert.doesNotMatch(communityHtml, /a chi va portato/i);
+  assert.match(communityHtml, /in termini generali/);
+});
+
+test("il testo integrale non pubblica i separatori del markdown", () => {
+  // I ">" delle citazioni erano diventati paragrafi con dentro un solo segno.
+  assert.doesNotMatch(communityHtml, /<p[^>]*>\s*&gt;\s*<\/p>/);
 });
 
 test("header e footer restano fuori da main", () => {
