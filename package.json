@@ -14,7 +14,8 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "measure:assets": "node scripts/measure-assets.mjs dist/static/_next/static",
     "typecheck:foundations": "tsc -p tsconfig.foundations.json",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "content:notion": "node scripts/fetch-notion.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
