@@ -13,6 +13,7 @@
 import { LocalContentRepository } from "./local-repository.ts";
 import type { CommunicationView } from "./local-repository.ts";
 import type { ContentRepository } from "./repository.ts";
+import type { MirrorInput } from "./media-mirror.ts";
 import { isWorkInProgress, transformContentBundle } from "./transforms.ts";
 import type { ContentIssue, NotionBlock, NotionPage } from "./transforms.ts";
 import type { Communication, Event } from "./types.ts";
@@ -41,6 +42,15 @@ export type NotionRepositoryOptions = {
   readonly eventsDatabaseId: string;
   /** Come in LocalContentRepository: i dati di prova richiedono un consenso. */
   readonly allowFixtures?: boolean;
+  /**
+   * Copia i file di Notion sul sito prima della trasformazione.
+   *
+   * Sta qui e non dentro le trasformazioni perche richiede rete e disco,
+   * che le trasformazioni non hanno e non devono avere. Quando manca, i file
+   * caricati su Notion restano con il loro indirizzo firmato e transforms.ts
+   * li rifiuta: e il comportamento di prima, e va bene per i test.
+   */
+  readonly mirror?: (input: MirrorInput) => Promise<MirrorInput>;
 };
 
 // Una risposta che continua a dichiarare altre pagine senza mai finire
@@ -131,8 +141,17 @@ export class NotionContentRepository implements ContentRepository {
     );
 
     const issues: ContentIssue[] = [];
+
+    // La copia dei file avviene qui, fra la lettura e la trasformazione: e
+    // l'ultimo momento in cui esistono ancora gli indirizzi firmati, e il
+    // primo in cui si sa quali pagine verranno davvero pubblicate. Farla
+    // prima significherebbe scaricare gli allegati delle bozze.
+    const { communications: mirroredCommunications, events: mirroredEvents } = this.#options.mirror
+      ? await this.#options.mirror({ communications, events: eventPages })
+      : { communications, events: eventPages };
+
     const bundle = transformContentBundle(
-      { communications, events: eventPages },
+      { communications: mirroredCommunications, events: mirroredEvents },
       (issue) => issues.push(issue),
     );
 

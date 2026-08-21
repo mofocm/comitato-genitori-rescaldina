@@ -50,3 +50,7 @@ yarn-error.log*
 
 # dipendenze locali degli script dei loghi
 /brand/strumenti/node_modules/
+
+# I file specchiati da Notion: si rigenerano a ogni pubblicazione,
+# hanno il nome della loro impronta e non vanno versionati.
+public/media/generated/

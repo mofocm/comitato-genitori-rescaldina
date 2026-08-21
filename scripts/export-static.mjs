@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
 import { allPages, buildSitemap } from "./pages.mjs";
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -114,6 +115,14 @@ try {
 
   await writeFile(new URL(".htaccess", output), HTACCESS);
   await writeFile(new URL("_next/static/.htaccess", output), CACHE_IMMUTABLE);
+
+  // Anche i file specchiati da Notion hanno il nome della loro impronta:
+  // cambiando il file cambia l'indirizzo, quindi la cache puo essere lunga
+  // senza rischiare di servire una versione vecchia.
+  const media = new URL("media/generated/", output);
+  if (existsSync(media)) {
+    await writeFile(new URL(".htaccess", media), CACHE_IMMUTABLE);
+  }
 
   console.log(`Sito statico esportato in ${join(root.pathname, "dist/static")}`);
 } finally {

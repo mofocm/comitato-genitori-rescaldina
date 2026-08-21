@@ -102,6 +102,17 @@ jobs:
           ! grep -rqF '[PROVA]' dist/static
           ! grep -rqF '[FIXTURE]' dist/static
 
+          # Nessun indirizzo firmato di Notion nel pacchetto. Scadono entro
+          # l'ora: sarebbero allegati funzionanti al deploy e rotti nel
+          # pomeriggio, senza che niente lo segnali.
+          ! grep -rqE 'amazonaws\.com|notion-static\.com|file\.notion\.so' \
+            --include='*.html' --include='*.xml' --include='*.js' dist/static
+
+          if [ -d dist/static/media/generated ]; then
+            printf 'file specchiati da Notion: %s\n' \
+              "$(find dist/static/media/generated -type f ! -name '.htaccess' | wc -l)"
+          fi
+
       - name: Credenziali e impronta del server
         shell: bash
         run: |

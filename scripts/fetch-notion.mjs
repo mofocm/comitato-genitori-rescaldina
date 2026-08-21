@@ -26,7 +26,9 @@ import { writeFile } from "node:fs/promises";
 
 import { NotionHttpClient } from "../content/notion-client.ts";
 import { NotionContentRepository } from "../content/notion-repository.ts";
+import { findTemporaryUrls, mirrorContent } from "../content/media-mirror.ts";
 import { summarizeRead } from "../content/notion-summary.ts";
+import { createMediaStore } from "./media-store.mjs";
 
 const target = new URL("../content/generated/content.ts", import.meta.url);
 const strict = process.argv.includes("--strict");
@@ -72,10 +74,18 @@ if (!token || !communicationsDatabaseId || !eventsDatabaseId) {
   process.exit(0);
 }
 
+// Gli allegati e le immagini caricati su Notion vivono dietro indirizzi
+// firmati che scadono entro l'ora. Vengono copiati sul sito prima della
+// trasformazione, e quello che non si puo copiare viene segnalato invece di
+// sparire in silenzio.
+const mediaStore = createMediaStore();
+const mediaIssues = [];
+
 const repository = new NotionContentRepository({
   client: new NotionHttpClient({ token }),
   communicationsDatabaseId,
   eventsDatabaseId,
+  mirror: (input) => mirrorContent(input, mediaStore, (issue) => mediaIssues.push(issue)),
 });
 
 // listCommunications e listEvents condividono una sola lettura: il repository
@@ -90,12 +100,36 @@ const [communications, events, issues] = await Promise.all([
 ]);
 
 const bundle = { communications: [...communications], events: [...events] };
+
+// Ultimo controllo prima di scrivere. Se qui salta fuori un indirizzo
+// firmato, vuol dire che la copia non ha coperto un caso: il file
+// funzionerebbe alla pubblicazione e sarebbe rotto nel pomeriggio, senza che
+// niente lo segnali. Meglio non pubblicare affatto.
+const leftovers = findTemporaryUrls(bundle);
+if (leftovers.length > 0) {
+  console.error("Indirizzi temporanei di Notion rimasti nel contenuto:");
+  for (const leftover of leftovers) console.error(`  - ${leftover.pageId}: ${leftover.message}`);
+  console.error("Non scrivo niente: quei collegamenti si romperebbero entro un'ora.");
+  process.exit(1);
+}
+
 await writeFile(target, render(bundle, "Notion"));
-for (const line of summarizeRead({ bundle, issues, origin: "Notion" })) {
+for (const line of summarizeRead({ bundle, issues: [...mediaIssues, ...issues], origin: "Notion" })) {
   console.log(line);
 }
 
-if (strict && issues.length > 0) {
+const assets = mediaStore.assets();
+if (assets.length > 0) {
+  const total = assets.reduce((sum, asset) => sum + asset.bytes, 0);
+  console.log(`File copiati sul sito: ${assets.length} (${Math.round(total / 1024)} KB)`);
+  for (const asset of assets) {
+    const saved = asset.originalBytes - asset.bytes;
+    const note = saved > 0 ? `, ${Math.round((saved / asset.originalBytes) * 100)}% in meno` : "";
+    console.log(`  - ${asset.name} ${Math.round(asset.bytes / 1024)} KB${note}`);
+  }
+}
+
+if (strict && issues.length + mediaIssues.length > 0) {
   console.error("Interrotto: --strict non ammette contenuti scartati.");
   process.exit(1);
 }
