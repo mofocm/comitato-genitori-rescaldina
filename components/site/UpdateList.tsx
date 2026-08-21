@@ -48,6 +48,26 @@ export function isUrgentNow(communication: Communication, now: Date = new Date()
   );
 }
 
+const romeDay = new Intl.DateTimeFormat("en-CA", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  timeZone: ROME,
+});
+
+/**
+ * Se una comunicazione e stata davvero aggiornata dopo la pubblicazione.
+ *
+ * Il confronto e fra giorni, non fra istanti. Notion tiene "ultima modifica"
+ * al secondo e quasi non coincide mai con la data di pubblicazione, che e un
+ * giorno: confrontando gli istanti, ogni comunicazione direbbe "aggiornata
+ * il" fin dal primo minuto, e la parola smetterebbe di voler dire qualcosa.
+ */
+export function isUpdatedLater(communication: Communication) {
+  return romeDay.format(new Date(communication.updatedAt)) >
+    romeDay.format(new Date(communication.publishedAt));
+}
+
 export function UpdateRow({ communication }: { communication: Communication }) {
   const archived = communication.status === "archived";
   const urgent = isUrgentNow(communication);

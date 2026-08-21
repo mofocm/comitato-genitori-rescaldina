@@ -55,6 +55,18 @@ export default function RootLayout({
   return (
     <html lang="it">
       <head>
+        {/* Prima che la pagina venga disegnata, non dopo. Applicare la
+            preferenza da React significherebbe mostrare per un istante il
+            tema sbagliato a ogni caricamento: su una pagina chiara chi ha
+            scelto lo scuro riceverebbe un lampo bianco in faccia, di sera.
+            Sono quattro righe e devono restare qui. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('tema');" +
+              "if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}",
+          }}
+        />
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f4ee" />
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1620" />
         {/* Entrambi i caratteri sono nel percorso critico: il display disegna
