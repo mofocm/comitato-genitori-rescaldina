@@ -1,0 +1,48 @@
+name: Controlli
+
+# Su ogni PR e su main. Nessun segreto: questo workflow non tocca il sito
+# pubblico e non deve poterlo fare.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controlli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Dipendenze
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tipi dei contratti
+        run: npm run typecheck:foundations
+
+      # npm test esegue gia la build del worker. L'esportazione statica e un
+      # passo in piu: e il pacchetto che finisce davvero online, e fallisce da
+      # sola se una rotta nuova non e stata aggiunta all'elenco delle pagine.
+      - name: Test
+        run: npm test
+
+      - name: Esportazione statica
+        run: npm run build:static
+
+      - name: Peso degli asset
+        run: npm run measure:assets
