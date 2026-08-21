@@ -1,0 +1,195 @@
+name: Pubblicazione
+
+# Solo a mano, e per ora deve restare cosi. Il primo deploy sovrascrive un
+# sito che esiste gia: finche non l'abbiamo visto funzionare almeno una volta,
+# nessun push deve poter cambiare quello che vedono le famiglie.
+on:
+  workflow_dispatch:
+    inputs:
+      conferma:
+        description: 'Scrivere "pubblica" per procedere'
+        required: true
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pubblicazione
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: produzione
+    env:
+      SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
+      SFTP_PORT: ${{ secrets.IONOS_SFTP_PORT }}
+      SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
+      SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
+      SFTP_KNOWN_HOSTS: ${{ secrets.IONOS_SFTP_KNOWN_HOSTS }}
+      PUBLIC_SITE: https://comitatogenitorirescaldina.it
+
+    steps:
+      - name: Conferma esplicita
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ inputs.conferma }}" = "pubblica"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Dipendenze
+        run: npm ci
+
+      # Gli stessi controlli della CI, rieseguiti qui. Pubblicare e l'unico
+      # momento in cui saltarli costerebbe davvero qualcosa.
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Esportazione statica
+        run: npm run build:static
+
+      - name: Verifica il pacchetto prima di toccare il server
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f dist/static/index.html
+          test -f dist/static/.htaccess
+          test -f dist/static/404.html
+          grep -q 'Comitato Genitori Rescaldina' dist/static/index.html
+          # Un pacchetto quasi vuoto e il modo piu facile per cancellare un
+          # sito senza accorgersene.
+          count=$(find dist/static -type f | wc -l)
+          echo "File da pubblicare: $count"
+          test "$count" -ge 20
+
+      - name: Credenziali e impronta del server
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SFTP_HOST"
+          test -n "$SFTP_PORT"
+          test -n "$SFTP_USER"
+          test -n "$SFTP_PASSWORD"
+          test -n "$SFTP_KNOWN_HOSTS"
+          curl --version | grep -qw sftp
+
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$SFTP_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+          # Impronta fissata durante la Fase 0.5. Se il server cambia chiave il
+          # deploy si ferma qui, invece di fidarsi di chi risponde.
+          ssh-keygen -lf "$HOME/.ssh/known_hosts" \
+            | grep -Fq 'SHA256:1gx2w8Rtv3wCgi7Jh8myf/KVd72cRQbow03UP8P095Q'
+
+          install -m 600 /dev/null "$RUNNER_TEMP/sftp.netrc"
+          {
+            printf 'machine %s\n' "$SFTP_HOST"
+            printf 'login %s\n' "$SFTP_USER"
+            printf 'password %s\n' "$SFTP_PASSWORD"
+          } > "$RUNNER_TEMP/sftp.netrc"
+
+      # La radice SFTP dell'account e la radice web coincidono? Nella sonda
+      # della Fase 0.5 il file di prova stava in una cartella nascosta e non
+      # era raggiungibile, il che non distingue fra "cartella diversa" e
+      # "Apache non serve i file nascosti". Qui la domanda ha una risposta:
+      # un file non nascosto, cercato dal web, poi rimosso.
+      - name: Accerta che la radice SFTP sia la radice web
+        shell: bash
+        run: |
+          set -euo pipefail
+          marker="COMITATO_DEPLOY_PROBE_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
+          name="deploy-probe-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
+          printf '%s\n' "$marker" > "$RUNNER_TEMP/$name"
+
+          curl --fail --silent --show-error --ftp-create-dirs \
+            --netrc-file "$RUNNER_TEMP/sftp.netrc" \
+            --upload-file "$RUNNER_TEMP/$name" \
+            "sftp://$SFTP_HOST:$SFTP_PORT/$name"
+
+          ok=no
+          for _ in 1 2 3 4 5 6; do
+            if curl --fail --silent --show-error "$PUBLIC_SITE/$name" \
+                 | grep -Fq "$marker"; then
+              ok=yes
+              break
+            fi
+            sleep 5
+          done
+
+          curl --silent --show-error \
+            --netrc-file "$RUNNER_TEMP/sftp.netrc" \
+            --quote "-rm $name" \
+            "sftp://$SFTP_HOST:$SFTP_PORT/" --output /dev/null
+
+          test "$ok" = yes
+
+      # Un unico curl con tutte le coppie file/destinazione: riusa la stessa
+      # sessione SSH. Aprirne una per file costerebbe minuti.
+      #
+      # Nessuna cancellazione del remoto. Sul server c'e ancora il sito
+      # precedente e questo deploy lo sovrascrive dov'e sovrapposto, senza
+      # rimuovere quello che non conosce. Fare pulizia e una decisione
+      # separata, da prendere guardando cosa c'e davvero.
+      - name: Carica il sito
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist/static
+
+          args=()
+          while IFS= read -r -d '' file; do
+            rel="${file#./}"
+            args+=(--upload-file "$rel" "sftp://$SFTP_HOST:$SFTP_PORT/$rel")
+          done < <(find . -type f -print0)
+
+          echo "Caricamento di $(( ${#args[@]} / 3 )) file"
+          curl --fail --silent --show-error --ftp-create-dirs \
+            --netrc-file "$RUNNER_TEMP/sftp.netrc" "${args[@]}"
+
+      - name: Controlla il sito pubblicato
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in / /comitato/ /appuntamenti/ /documenti/ /unisciti/ \
+                      /regole-community/ /privacy/; do
+            code=$(curl --silent --show-error --output "$RUNNER_TEMP/body" \
+              --write-out '%{http_code}' "$PUBLIC_SITE$path")
+            test "$code" = 200
+            grep -q 'Comitato Genitori Rescaldina' "$RUNNER_TEMP/body"
+            printf '%s -> %s\n' "$path" "$code"
+          done
+
+          # I due regolamenti sono il motivo per cui molti apriranno il sito.
+          for pdf in regolamento-comitato-genitori-rescaldina \
+                     regolamento-comitato-genitori-istituto; do
+            code=$(curl --silent --show-error --output "$RUNNER_TEMP/pdf" \
+              --write-out '%{http_code}' "$PUBLIC_SITE/documenti/$pdf.pdf")
+            test "$code" = 200
+            head -c 5 "$RUNNER_TEMP/pdf" | grep -q '%PDF-'
+            printf '%s.pdf -> %s\n' "$pdf" "$code"
+          done
+
+          # Una rotta inesistente deve dare 404 con la pagina del Comitato,
+          # non la pagina di errore dell'hosting.
+          code=$(curl --silent --show-error --output "$RUNNER_TEMP/body" \
+            --write-out '%{http_code}' "$PUBLIC_SITE/rotta-inesistente")
+          test "$code" = 404
+          grep -q 'Pagina non trovata' "$RUNNER_TEMP/body"
+
+      - name: Pulisci le credenziali
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/sftp.netrc" "$HOME/.ssh/known_hosts"
