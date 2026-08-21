@@ -1,0 +1,95 @@
+name: Ricognizione SFTP
+
+# Sola lettura. Non carica, non cancella, non modifica niente.
+#
+# Serve a una domanda sola: dove sta la radice del sito rispetto alla radice
+# dell'account SFTP. La pubblicazione si e fermata proprio li - il file di
+# prova era caricato ma non raggiungibile dal web - e la risposta non si
+# indovina, si guarda.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ricognizione:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: produzione
+    env:
+      SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
+      SFTP_PORT: ${{ secrets.IONOS_SFTP_PORT }}
+      SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
+      SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
+      SFTP_KNOWN_HOSTS: ${{ secrets.IONOS_SFTP_KNOWN_HOSTS }}
+
+    steps:
+      - name: Credenziali e impronta del server
+        shell: bash
+        run: |
+          set -euo pipefail
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$SFTP_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+          ssh-keygen -lf "$HOME/.ssh/known_hosts" \
+            | grep -Fq 'SHA256:1gx2w8Rtv3wCgi7Jh8myf/KVd72cRQbow03UP8P095Q'
+
+          install -m 600 /dev/null "$RUNNER_TEMP/sftp.netrc"
+          {
+            printf 'machine %s\n' "$SFTP_HOST"
+            printf 'login %s\n' "$SFTP_USER"
+            printf 'password %s\n' "$SFTP_PASSWORD"
+          } > "$RUNNER_TEMP/sftp.netrc"
+
+      - name: Cosa c'e nella radice dell'account
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "--- radice ---"
+          curl --fail --silent --show-error --list-only \
+            --netrc-file "$RUNNER_TEMP/sftp.netrc" \
+            "sftp://$SFTP_HOST:$SFTP_PORT/" | sed 's/^/  /'
+
+      - name: Un livello sotto, dove esiste
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Solo nomi, mai contenuti: un elenco di cartelle non e un segreto,
+          # il file che ci sta dentro potrebbe esserlo.
+          mapfile -t entries < <(
+            curl --fail --silent --show-error --list-only \
+              --netrc-file "$RUNNER_TEMP/sftp.netrc" \
+              "sftp://$SFTP_HOST:$SFTP_PORT/"
+          )
+
+          for entry in "${entries[@]}"; do
+            [ -n "$entry" ] || continue
+            echo "--- /$entry/ ---"
+            if curl --fail --silent --show-error --list-only \
+                 --netrc-file "$RUNNER_TEMP/sftp.netrc" \
+                 "sftp://$SFTP_HOST:$SFTP_PORT/$entry/" 2>/dev/null | head -40 | sed 's/^/  /'; then
+              :
+            else
+              echo "  (non e una cartella, o non e leggibile)"
+            fi
+          done
+
+      - name: Resta in giro qualche file di prova?
+        shell: bash
+        run: |
+          set -euo pipefail
+          # La pubblicazione interrotta doveva rimuovere il proprio file di
+          # prova. Questo passo verifica che l'abbia fatto davvero.
+          if curl --fail --silent --show-error --list-only \
+               --netrc-file "$RUNNER_TEMP/sftp.netrc" \
+               "sftp://$SFTP_HOST:$SFTP_PORT/" | grep -i 'deploy-probe'; then
+            echo "ATTENZIONE: un file di prova e rimasto sul server."
+            exit 1
+          fi
+          echo "Nessun file di prova rimasto."
+
+      - name: Pulisci le credenziali
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/sftp.netrc" "$HOME/.ssh/known_hosts"
