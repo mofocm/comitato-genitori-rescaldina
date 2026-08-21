@@ -1,15 +1,15 @@
-import type { Event } from "../content/types.ts";
 import { BrandArt } from "../components/site/BrandArt.tsx";
 import { Doors } from "../components/site/Doors.tsx";
 import { EventList } from "../components/site/EventList.tsx";
 import { SiteFrame } from "../components/layout/SiteFrame.tsx";
 
-// Gli appuntamenti arriveranno da Notion. Finche l'adattatore non e collegato
-// l'elenco e vuoto, e la pagina mostra la riga sulla convocazione: e il
-// comportamento previsto, non un ripiego.
-const upcoming: readonly Event[] = [];
+import { listUpcomingEvents } from "../content/site-content.ts";
 
-export default function Home() {
+// La home mostra solo i prossimi. L'archivio sta in /appuntamenti/: qui
+// servirebbe a niente e allontanerebbe le due porte.
+export default async function Home() {
+  const upcoming = await listUpcomingEvents();
+
   return (
     <SiteFrame current="home">
       <section className="v3-open v3-pad v3-wide">

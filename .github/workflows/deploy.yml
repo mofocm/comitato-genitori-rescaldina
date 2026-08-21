@@ -58,6 +58,15 @@ jobs:
       - name: Test
         run: npm test
 
+      # I test girano sul contenuto committato, che e vuoto: restano
+      # deterministici. Notion si legge dopo, e solo qui.
+      - name: Leggi Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_COMMUNICATIONS_DATABASE_ID: ${{ vars.NOTION_COMMUNICATIONS_DATABASE_ID }}
+          NOTION_EVENTS_DATABASE_ID: ${{ vars.NOTION_EVENTS_DATABASE_ID }}
+        run: npm run content:notion
+
       - name: Esportazione statica
         run: npm run build:static
 
@@ -74,6 +83,13 @@ jobs:
           count=$(find dist/static -type f | wc -l)
           echo "File da pubblicare: $count"
           test "$count" -ge 20
+
+          # Nell'archivio Notion ci sono due record di prova in stato Bozza.
+          # I test lo verificano sul server di sviluppo; qui si verifica sul
+          # pacchetto che sta per partire, che e l'unica cosa che il pubblico
+          # vedra davvero.
+          ! grep -rqF '[PROVA]' dist/static
+          ! grep -rqF '[FIXTURE]' dist/static
 
       - name: Credenziali e impronta del server
         shell: bash

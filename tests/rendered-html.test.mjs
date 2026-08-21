@@ -19,6 +19,7 @@ let privacyHtml;
 let notFoundHtml;
 let committeeHtml;
 let communityHtml;
+let agendaHtml;
 
 before(async () => {
   // vinext produce un worker SSR, non HTML statico: la pagina va chiesta al server.
@@ -43,6 +44,9 @@ before(async () => {
         const community = await fetch(`http://localhost:${PORT}/regole-community/`);
         assert.ok(community.ok, "La pagina delle regole non risponde.");
         communityHtml = await community.text();
+        const agenda = await fetch(`http://localhost:${PORT}/appuntamenti/`);
+        assert.ok(agenda.ok, "La pagina degli appuntamenti non risponde.");
+        agendaHtml = await agenda.text();
         const notFound = await fetch(`http://localhost:${PORT}/rotta-inesistente`);
         assert.equal(notFound.status, 404, "Una rotta inesistente non risponde 404.");
         notFoundHtml = await notFound.text();
@@ -207,6 +211,16 @@ test("il riassunto non promette un servizio sui casi individuali", () => {
 test("il testo integrale non pubblica i separatori del markdown", () => {
   // I ">" delle citazioni erano diventati paragrafi con dentro un solo segno.
   assert.doesNotMatch(communityHtml, /<p[^>]*>\s*&gt;\s*<\/p>/);
+});
+
+test("nessun contenuto di prova arriva alle pagine", () => {
+  // Nell'archivio Notion ci sono due record [PROVA] in stato Bozza. Devono
+  // essere letti dall'API e fermati prima della trasformazione: qui si guarda
+  // l'unica cosa che conta davvero, cioe l'HTML che finisce nel pacchetto.
+  for (const page of [renderedHtml(), agendaHtml, committeeHtml, communityHtml]) {
+    assert.doesNotMatch(page, /\[PROVA\]/);
+    assert.doesNotMatch(page, /\[FIXTURE\]/);
+  }
 });
 
 test("header e footer restano fuori da main", () => {

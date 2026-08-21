@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-import type { Event } from "../../content/types.ts";
 import { EventList } from "../../components/site/EventList.tsx";
 import { SiteFrame } from "../../components/layout/SiteFrame.tsx";
+import { listPastEvents, listUpcomingEvents } from "../../content/site-content.ts";
 
 export const metadata: Metadata = {
   title: "Appuntamenti | Comitato Genitori Rescaldina",
@@ -10,12 +10,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/appuntamenti/" },
 };
 
-// In arrivo da Notion. L'archivio non si cancella: gli appuntamenti passati
-// restano qui, compresi quelli annullati.
-const upcoming: readonly Event[] = [];
-const past: readonly Event[] = [];
+// L'archivio non si cancella: gli appuntamenti passati restano qui, compresi
+// quelli annullati. Chi contava di esserci deve poterlo ritrovare anche dopo.
+export default async function Agenda() {
+  const [upcoming, past] = await Promise.all([listUpcomingEvents(), listPastEvents()]);
 
-export default function Agenda() {
   return (
     <SiteFrame current="agenda">
       <div className="v3-page v3-pad v3-wide">
