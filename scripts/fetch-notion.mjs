@@ -12,17 +12,25 @@
 //   NOTION_COMMUNICATIONS_DATABASE_ID   variabile
 //   NOTION_EVENTS_DATABASE_ID           variabile
 //
-// Uso: node scripts/fetch-notion.mjs [--strict]
-// Con --strict un contenuto scartato fa fallire il comando invece di
-// comparire solo nel riepilogo.
+// Uso: node scripts/fetch-notion.mjs [--require-source] [--strict]
+//
+//   --require-source  senza configurazione il comando fallisce invece di
+//                     scrivere un archivio vuoto. Lo usa la pubblicazione:
+//                     un archivio davvero vuoto e legittimo, una variabile
+//                     cancellata o rinominata no, e senza questo interruttore
+//                     i due casi producono lo stesso sito.
+//   --strict          un contenuto scartato fa fallire il comando invece di
+//                     comparire solo nel riepilogo.
 
 import { writeFile } from "node:fs/promises";
 
 import { NotionHttpClient } from "../content/notion-client.ts";
 import { NotionContentRepository } from "../content/notion-repository.ts";
+import { summarizeRead } from "../content/notion-summary.ts";
 
 const target = new URL("../content/generated/content.ts", import.meta.url);
 const strict = process.argv.includes("--strict");
+const requireSource = process.argv.includes("--require-source");
 
 const token = process.env.NOTION_TOKEN;
 const communicationsDatabaseId = process.env.NOTION_COMMUNICATIONS_DATABASE_ID;
@@ -42,33 +50,21 @@ export const generatedContent: ContentBundle = ${JSON.stringify(bundle, null, 2)
 `;
 }
 
-// Il riepilogo e l'unica cosa che questo script stampa sul contenuto: quante
-// voci, e cosa e stato scartato con quale motivo. Mai il corpo di una
-// comunicazione, mai un identificativo di database, mai il token.
-function summarize(bundle, issues) {
-  console.log(
-    `Notion: ${bundle.communications.length} comunicazioni, ${bundle.events.length} appuntamenti.`,
-  );
-
-  if (issues.length === 0) {
-    console.log("Nessun contenuto scartato.");
-    return;
-  }
-
-  console.log(`Contenuti scartati: ${issues.length}`);
-  for (const issue of issues) {
-    // L'id di pagina non e un segreto - sta nell'URL che l'autore ha aperto -
-    // ed e l'unico modo per ritrovare la pagina da correggere.
-    console.log(`  - ${issue.pageId}: ${issue.reason}`);
-  }
-}
-
 if (!token || !communicationsDatabaseId || !eventsDatabaseId) {
   const missing = [
     !token && "NOTION_TOKEN",
     !communicationsDatabaseId && "NOTION_COMMUNICATIONS_DATABASE_ID",
     !eventsDatabaseId && "NOTION_EVENTS_DATABASE_ID",
   ].filter(Boolean);
+
+  // In pubblicazione la configurazione assente non e uno scenario di ripiego:
+  // e la differenza fra "questa settimana non ci sono appuntamenti" e "il
+  // sito non sa piu dove guardare", e da fuori i due risultati sono identici.
+  if (requireSource) {
+    console.error(`Configurazione Notion assente: mancano ${missing.join(", ")}.`);
+    console.error("Con --require-source non si pubblica un archivio vuoto per errore.");
+    process.exit(1);
+  }
 
   await writeFile(target, render({ communications: [], events: [] }, "nessuna (variabili assenti)"));
   console.log(`Notion non interrogato: mancano ${missing.join(", ")}.`);
@@ -92,7 +88,9 @@ const [communications, events, issues] = await Promise.all([
 
 const bundle = { communications: [...communications], events: [...events] };
 await writeFile(target, render(bundle, "Notion"));
-summarize(bundle, issues);
+for (const line of summarizeRead({ bundle, issues, origin: "Notion" })) {
+  console.log(line);
+}
 
 if (strict && issues.length > 0) {
   console.error("Interrotto: --strict non ammette contenuti scartati.");

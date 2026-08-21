@@ -65,7 +65,11 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_COMMUNICATIONS_DATABASE_ID: ${{ vars.NOTION_COMMUNICATIONS_DATABASE_ID }}
           NOTION_EVENTS_DATABASE_ID: ${{ vars.NOTION_EVENTS_DATABASE_ID }}
-        run: npm run content:notion
+        # --require-source: senza configurazione il comando fallisce invece
+        # di scrivere un archivio vuoto. Una variabile cancellata o rinominata
+        # produrrebbe altrimenti un sito valido e senza appuntamenti, che da
+        # fuori e indistinguibile da una settimana senza incontri.
+        run: npm run content:notion -- --require-source
 
       - name: Esportazione statica
         run: npm run build:static
