@@ -114,6 +114,37 @@
   .v3-event__day { font-size: 2.3rem; }
 }
 
+/* ── aggiornamenti ────────────────────────────────────────────────── */
+
+/* Stesse righe con filetto degli appuntamenti, non card: la home ha gia due
+   griglie e una terza forma la farebbe sembrare un portale. La data sta a
+   destra e non a sinistra come nell'agenda, perche qui non si scorre per
+   data: si scorre per titolo, e la data serve solo a capire quanto e
+   recente. */
+.v3-updates { border-bottom: 1px solid var(--color-line); margin-top: 34px; }
+.v3-update { display: flex; align-items: baseline; gap: 24px; padding: 20px 0; border-top: 1px solid var(--color-line); }
+.v3-update__main { min-width: 0; }
+.v3-update__title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin: 0; }
+.v3-update__summary { margin: 6px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--color-muted); max-width: 62ch; }
+.v3-update__when { margin-left: auto; font-size: 0.8125rem; letter-spacing: 0.06em; color: var(--color-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Urgente: parola, mai il solo colore (WCAG 1.4.1). */
+.v3-update__flag { display: block; margin-bottom: 3px; font-family: var(--font-body); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-coral-text); }
+
+.v3-update__meta { margin: 22px 0 0; font-size: 0.9375rem; color: var(--color-muted); }
+.v3-update__body { margin-top: 34px; }
+.v3-update__body ul, .v3-update__body ol { margin: 0 0 14px; padding-left: 22px; }
+.v3-update__body li { margin-bottom: 6px; }
+.v3-update__body blockquote { margin: 0 0 14px; padding-left: 18px; border-left: 3px solid var(--color-line-strong); color: var(--color-muted); }
+.v3-update__body blockquote cite { display: block; margin-top: 6px; font-size: 0.875rem; font-style: normal; }
+.v3-update__body a { text-decoration: underline; text-underline-offset: 3px; }
+.v3-update__image { display: block; max-width: 100%; height: auto; margin: 0 0 14px; }
+
+@media (max-width: 620px) {
+  .v3-update { flex-direction: column; gap: 8px; }
+  .v3-update__when { margin-left: 0; }
+}
+
 /* ── porte ────────────────────────────────────────────────────────── */
 
 /* auto-fit e non due colonne fisse: con una porta sola occupa da se tutta la

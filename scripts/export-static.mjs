@@ -37,10 +37,22 @@ const pages = [
   { path: "/appuntamenti/", file: "appuntamenti/index.html" },
   { path: "/documenti/", file: "documenti/index.html" },
   { path: "/unisciti/", file: "unisciti/index.html" },
+  { path: "/aggiornamenti/", file: "aggiornamenti/index.html" },
   { path: "/regole-community/", file: "regole-community/index.html" },
   { path: "/privacy/", file: "privacy/index.html" },
   { path: "/404-esportazione", file: "404.html", expectStatus: 404 },
 ];
+
+// Le pagine di dettaglio non si possono scrivere a mano: dipendono da cosa
+// c'e nell'archivio. Sono l'unica parte dell'elenco che si costruisce da se,
+// dalla stessa fonte che le pagine leggono.
+const { updateRoutes } = await import("../content/site-content.ts");
+for (const routeId of await updateRoutes()) {
+  pages.push({
+    path: `/aggiornamenti/${routeId}/`,
+    file: `aggiornamenti/${routeId}/index.html`,
+  });
+}
 
 const CACHE_IMMUTABLE = `# Solo qui l'URL contiene un hash del contenuto: cambiando il file
 # cambia il nome, quindi la cache può essere definitiva.
