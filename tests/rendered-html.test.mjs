@@ -17,6 +17,7 @@ let server;
 let html;
 let privacyHtml;
 let notFoundHtml;
+let committeeHtml;
 
 before(async () => {
   // vinext produce un worker SSR, non HTML statico: la pagina va chiesta al server.
@@ -35,6 +36,9 @@ before(async () => {
         const privacy = await fetch(`http://localhost:${PORT}/privacy/`);
         assert.ok(privacy.ok, "La pagina privacy non risponde.");
         privacyHtml = await privacy.text();
+        const committee = await fetch(`http://localhost:${PORT}/comitato/`);
+        assert.ok(committee.ok, "La pagina del Comitato non risponde.");
+        committeeHtml = await committee.text();
         const notFound = await fetch(`http://localhost:${PORT}/rotta-inesistente`);
         assert.equal(notFound.status, 404, "Una rotta inesistente non risponde 404.");
         notFoundHtml = await notFound.text();
@@ -114,7 +118,7 @@ test("l'anteprima social è completa e usa URL assoluti", () => {
   );
 });
 
-test("i due regolamenti approvati sono PDF scaricabili, il protocollo resta in lavorazione", async () => {
+test("i due regolamenti approvati sono PDF che si scaricano davvero", async () => {
   const html = renderedHtml();
 
   const pdfLinks = [...html.matchAll(/href="([^"]+\.pdf)"/gi)].map((m) => m[1]);
@@ -122,9 +126,8 @@ test("i due regolamenti approvati sono PDF scaricabili, il protocollo resta in l
     "/documenti/regolamento-comitato-genitori-rescaldina.pdf",
     "/documenti/regolamento-comitato-genitori-istituto.pdf",
   ]);
-  assert.equal((html.match(/>Approvato</g) ?? []).length, 2);
-  assert.match(html, /Protocollo d.intesa con il Comune/);
-  assert.equal((html.match(/>In lavorazione</g) ?? []).length, 1);
+  // Niente voci "in lavorazione": un documento che non esiste non si annuncia.
+  assert.doesNotMatch(html, /In lavorazione|Prossimamente|prossimamente/);
 
   for (const href of pdfLinks) {
     const response = await fetch(`http://localhost:${PORT}${href}`);
@@ -144,19 +147,30 @@ test("dominio, recapito e informativa privacy sono pubblicati", () => {
   assert.match(privacyHtml, /non utilizza cookie di profilazione/);
 });
 
-test("la Community WhatsApp non viene presentata come già disponibile", () => {
+test("finché la Community non è attiva non se ne annuncia la porta", async () => {
+  const { siteConfig } = await import("../config/site.ts");
   const html = renderedHtml();
-  assert.match(html, /Community WhatsApp — prossimamente/);
+
+  if (siteConfig.whatsapp.enabled) {
+    assert.match(html, /Entra nella Community/);
+    return;
+  }
+
+  // La griglia delle porte usa auto-fit: con la sola posta occupa tutta la
+  // larghezza, senza riquadri in attesa e senza "prossimamente".
   assert.doesNotMatch(html, /href="https:\/\/(chat\.)?whatsapp\.com/i);
+  assert.doesNotMatch(html, /Entra nella Community/);
+  assert.match(html, /Scrivi al Comitato/);
 });
 
-test("non vengono annunciate comunicazioni o date non confermate", () => {
+test("senza appuntamenti la pagina spiega la convocazione, non finge una cadenza", () => {
   const html = renderedHtml();
-  assert.match(
-    html,
-    /Nessuna comunicazione pubblicata al momento/,
-    "Lo stato vuoto delle comunicazioni è stato rimosso senza che ci siano comunicazioni reali.",
-  );
+
+  assert.match(html, /Le convoca il Presidente quando serve/);
+  // L'art. 7 non prevede periodicita: una cadenza inventata sarebbe falsa.
+  assert.doesNotMatch(html, /una volta al mese|ogni mese|mensilmente/i);
+  // E mai un riquadro che dichiara il vuoto.
+  assert.doesNotMatch(html, /Nessun appuntamento|Nessuna data/i);
 });
 
 test("header e footer restano fuori da main", () => {
@@ -183,37 +197,36 @@ test("header e footer restano fuori da main", () => {
 });
 
 test("la partecipazione libera è attribuita ai Comitati di Istituto", () => {
-  const html = renderedHtml();
-  assert.match(html, /Alle riunioni dei Comitati di Istituto può partecipare qualsiasi genitore/);
-  assert.match(html, /Alle riunioni del Comitato Genitori Rescaldina partecipano i suoi dodici componenti/);
+  const html = committeeHtml;
+  assert.match(
+    html,
+    /Alle riunioni del Comitato del tuo istituto può partecipare\s+qualsiasi genitore/,
+  );
+  assert.match(html, /dodici\s+persone, che discutono e votano/);
   assert.doesNotMatch(
     html,
-    /Alle riunioni può partecipare qualsiasi genitore/,
-    "La partecipazione libera è tornata a essere attribuita indistintamente anche al coordinamento.",
+    /riunioni sono aperte a tutti i genitori dei due istituti/,
+    "La partecipazione libera è tornata a essere attribuita anche al coordinamento.",
   );
 });
 
 test("non introduce una regola non approvata sui casi individuali", () => {
-  const html = renderedHtml();
-  assert.doesNotMatch(html, /non interviene nella gestione dei singoli casi/i);
-  assert.match(html, /può raccogliere difficoltà, esigenze e problematiche emerse nel contesto scolastico/i);
+  const html = committeeHtml;
+  // Il percorso docente -> rappresentante -> Dirigente non sta in nessun
+  // regolamento ed era gia stato rimosso una volta.
+  assert.doesNotMatch(html, /rappresentante di classe/i);
+  assert.doesNotMatch(html, /non trattiamo i casi individuali/i);
+  // Al suo posto vale la formula dei regolamenti.
+  assert.match(html, /Non prendono il posto delle decisioni della scuola/i);
 });
 
-test("le priorità non fingono di essere proposte inviabili", () => {
-  const html = renderedHtml();
-  const topics = html.match(/<div class="topics-list">([\s\S]*?)<\/section>/)?.[1];
-
-  assert.ok(topics, "La sezione delle priorità non è stata trovata.");
-  assert.doesNotMatch(html, /aria-label="Proponi un tema su:/);
-  assert.doesNotMatch(topics, /<a\s/);
-});
 
 test("la pagina 404 è quella del Comitato e non chiede di essere indicizzata", () => {
   assert.match(notFoundHtml, /Pagina non trovata \| Comitato Genitori Rescaldina/);
   assert.match(notFoundHtml, /Questa pagina/);
   assert.match(notFoundHtml, /name="robots" content="[^"]*noindex/);
   // Deve offrire una via d'uscita, non solo dire che la pagina non c'è.
-  assert.match(notFoundHtml, /href="\/#documenti"/);
+  assert.match(notFoundHtml, /href="\/documenti\/"/);
 });
 
 test("i residui dello starter non vengono più pubblicati", async () => {

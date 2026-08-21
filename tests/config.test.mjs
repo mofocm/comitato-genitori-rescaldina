@@ -18,11 +18,10 @@ test("desktop e mobile derivano dalla stessa navigazione", async () => {
     navigation.map(({ label, href }) => [label, href]),
     [
       ["Home", "/"],
-      ["Comunicazioni", "/comunicazioni/"],
-      ["Agenda", "/appuntamenti/"],
       ["Il Comitato", "/comitato/"],
-      ["Risorse", "/risorse/"],
-      ["Partecipa", "/#partecipa"],
+      ["Appuntamenti", "/appuntamenti/"],
+      ["Documenti", "/documenti/"],
+      ["Unisciti", "/unisciti/"],
     ],
   );
   assert.deepEqual(primaryNavigation, navigation.filter((link) => !link.emphasis));
