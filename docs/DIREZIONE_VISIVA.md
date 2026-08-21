@@ -75,10 +75,15 @@ L'unica differenza ammessa e il pulsante — pieno per la Community, con il solo
 contorno per la mail. Se anche quella distinzione dovesse sembrare una gerarchia,
 si toglie.
 
-**L'implementazione non aspetta l'attivazione della Community.** La griglia usa
-`repeat(auto-fit, minmax(280px, 1fr))`: con una sola porta occupa da se tutta la
-larghezza, e quando arrivera l'indirizzo di invito passa a due colonne senza
-toccare il CSS. Nessun "prossimamente", nessuna porta vuota in attesa.
+**Il pulsante dice "Chiedi l'accesso", non "Entra".** L'accesso alla Community e
+controllato: il collegamento di invito non si pubblica, e il percorso ordinario
+passa dal proprio rappresentante o dagli amministratori. Un pulsante che
+promettesse l'ingresso immediato contraddirebbe le linee guida gia decise.
+
+Ne segue che **la porta WhatsApp non aspetta niente per esistere**: non le serve
+un indirizzo di invito, perche non ne pubblichera mai uno. La griglia resta
+`repeat(auto-fit, minmax(280px, 1fr))`, cosi con una sola porta occupa da se
+tutta la larghezza. Nessun "prossimamente", nessuna porta vuota in attesa.
 
 ## 4. Tipografia
 
@@ -159,8 +164,11 @@ Attenzione a `findParticipationLink`, che pretende un collegamento con
 `emphasis: true` e solleva un errore all'import se non lo trova: la voce
 "Unisciti" prende quel ruolo.
 
-**`config/site.ts`.** `whatsapp.enabled` passa a `true` con il vero indirizzo di
-invito quando la community e attiva. L'indirizzo di posta c'e gia.
+**`config/site.ts`.** `whatsapp.enabled` passa a `true` quando la Community e
+attiva. **Il campo `href` non contiene un collegamento di invito**: le linee
+guida stabiliscono che «il collegamento di invito non viene pubblicato
+liberamente sul sito o su canali aperti». La porta rimanda alla richiesta di
+accesso, non all'ingresso diretto. L'indirizzo di posta c'e gia.
 
 I contratti editoriali — `content/types.ts`, `content/schemas.ts`,
 `content/repository.ts` — **restano congelati e non cambiano.**
