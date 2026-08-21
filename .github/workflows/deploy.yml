@@ -199,6 +199,64 @@ jobs:
           curl --fail --silent --show-error --ftp-create-dirs \
             --netrc-file "$RUNNER_TEMP/sftp.netrc" "${args[@]}"
 
+      # Solo dopo che il caricamento e riuscito: se il sito nuovo non fosse
+      # arrivato, cancellare il vecchio lascerebbe un buco al suo posto.
+      #
+      # Che cosa togliere lo decide scripts/prune-plan.mjs, che ha i suoi
+      # test: una cancellazione scritta qui dentro sarebbe una cancellazione
+      # che nessuno puo provare. Questo passo elenca, esegue e riferisce.
+      - name: Togli quello che non esiste piu
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          elenca() {
+            curl --fail --silent --show-error --list-only \
+              --netrc-file "$RUNNER_TEMP/sftp.netrc" \
+              "sftp://$SFTP_HOST:$SFTP_PORT/$REMOTE_ROOT/$1/" 2>/dev/null || true
+          }
+          # "|| true" e voluto: se l'elenco non arriva, il piano risulta vuoto
+          # e non si cancella niente. Saltare una pulizia costa un file di
+          # troppo per qualche giorno; cancellare al buio costa il sito.
+
+          aggiornamenti=$(elenca "aggiornamenti")
+          media=$(elenca "media/generated")
+
+          # while read e non mapfile: mapfile e bash 4, e cosi questo pezzo si
+          # puo eseguire tale e quale su un portatile prima di affidargli una
+          # cancellazione.
+          rimuovi=()
+          while IFS= read -r file; do
+            [ -n "$file" ] && rimuovi+=("$file")
+          done < <(node scripts/prune-plan.mjs dist/static "$aggiornamenti" "$media")
+
+          if [ ${#rimuovi[@]} -eq 0 ]; then
+            echo "Niente da togliere."
+            exit 0
+          fi
+
+          quote=()
+          for file in "${rimuovi[@]}"; do
+            echo "tolgo $file"
+            quote+=(--quote "-rm $REMOTE_ROOT/$file")
+          done
+
+          # Le cartelle rimaste vuote: senza, l'indirizzo continuerebbe a
+          # rispondere con un elenco di cartella invece che con un 404.
+          for dir in $(node -e '
+            import("./scripts/prune-plan.mjs").then(({ emptyDirectories }) => {
+              for (const d of emptyDirectories(process.argv.slice(1))) console.log(d);
+            });
+          ' "${rimuovi[@]}"); do
+            quote+=(--quote "-rmdir $REMOTE_ROOT/$dir")
+          done
+
+          curl --fail --silent --show-error \
+            --netrc-file "$RUNNER_TEMP/sftp.netrc" "${quote[@]}" \
+            "sftp://$SFTP_HOST:$SFTP_PORT/" --output /dev/null
+
+          printf 'Tolti %s file.\n' "${#rimuovi[@]}"
+
       - name: Controlla il sito pubblicato
         shell: bash
         run: |
