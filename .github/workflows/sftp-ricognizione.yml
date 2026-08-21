@@ -8,6 +8,11 @@ name: Ricognizione SFTP
 # indovina, si guarda.
 on:
   workflow_dispatch:
+    inputs:
+      percorso:
+        description: "Cartella da elencare (vuoto = radice dell'account)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -42,33 +47,42 @@ jobs:
             printf 'password %s\n' "$SFTP_PASSWORD"
           } > "$RUNNER_TEMP/sftp.netrc"
 
-      - name: Cosa c'e nella radice dell'account
+      - name: Cosa c'e nella cartella chiesta
         shell: bash
+        env:
+          PERCORSO: ${{ inputs.percorso }}
         run: |
           set -euo pipefail
-          echo "--- radice ---"
+          base="${PERCORSO#/}"
+          echo "--- /${base} ---"
           curl --fail --silent --show-error --list-only \
             --netrc-file "$RUNNER_TEMP/sftp.netrc" \
-            "sftp://$SFTP_HOST:$SFTP_PORT/" | sed 's/^/  /'
+            "sftp://$SFTP_HOST:$SFTP_PORT/${base%/}/" | sed 's/^/  /'
 
       - name: Un livello sotto, dove esiste
         shell: bash
+        env:
+          PERCORSO: ${{ inputs.percorso }}
         run: |
           set -euo pipefail
           # Solo nomi, mai contenuti: un elenco di cartelle non e un segreto,
           # il file che ci sta dentro potrebbe esserlo.
+          base="${PERCORSO#/}"
+          base="${base%/}"
           mapfile -t entries < <(
             curl --fail --silent --show-error --list-only \
               --netrc-file "$RUNNER_TEMP/sftp.netrc" \
-              "sftp://$SFTP_HOST:$SFTP_PORT/"
+              "sftp://$SFTP_HOST:$SFTP_PORT/${base}/"
           )
 
           for entry in "${entries[@]}"; do
             [ -n "$entry" ] || continue
-            echo "--- /$entry/ ---"
+            [ "$entry" = "." ] && continue
+            [ "$entry" = ".." ] && continue
+            echo "--- /$base/$entry/ ---"
             if curl --fail --silent --show-error --list-only \
                  --netrc-file "$RUNNER_TEMP/sftp.netrc" \
-                 "sftp://$SFTP_HOST:$SFTP_PORT/$entry/" 2>/dev/null | head -40 | sed 's/^/  /'; then
+                 "sftp://$SFTP_HOST:$SFTP_PORT/$base/$entry/" 2>/dev/null | head -60 | sed 's/^/  /'; then
               :
             else
               echo "  (non e una cartella, o non e leggibile)"
