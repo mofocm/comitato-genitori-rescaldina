@@ -52,14 +52,14 @@ test("ogni voce di menu è fra le rotte esportate", async () => {
   const { navigation } = await import("../config/navigation.ts");
   // Si legge l'elenco vero dello script: l'esportazione non scopre le rotte da
   // sola, e una voce di menu senza rotta produce un collegamento a un 404.
-  const script = await readFile(join(root, "scripts/export-static.mjs"), "utf8");
-  const exported = [...script.matchAll(/\{\s*path:\s*"([^"]+)"/g)].map((m) => m[1]);
+  const { staticPages } = await import("../scripts/pages.mjs");
+  const exported = staticPages.map(({ path }) => path);
 
   for (const link of navigation) {
     if (!link.href.startsWith("/")) continue;
     assert.ok(
       exported.includes(link.href),
-      `La voce "${link.label}" punta a ${link.href}, che non è nell'array pages di scripts/export-static.mjs.`,
+      `La voce "${link.label}" punta a ${link.href}, che non è in staticPages di scripts/pages.mjs.`,
     );
   }
 });

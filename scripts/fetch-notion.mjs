@@ -80,8 +80,11 @@ const repository = new NotionContentRepository({
 
 // listCommunications e listEvents condividono una sola lettura: il repository
 // tiene in memoria il risultato.
+// includeArchived: il file generato e l'archivio di rifermento, non la home.
+// Cosa si vede e dove lo decidono le pagine; qui si conserva tutto quello che
+// e stato pubblicato almeno una volta.
 const [communications, events, issues] = await Promise.all([
-  repository.listCommunications(),
+  repository.listCommunications({ includeArchived: true }),
   repository.listEvents(),
   repository.issues(),
 ]);

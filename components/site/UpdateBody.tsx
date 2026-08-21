@@ -1,0 +1,99 @@
+import type { Attachment, ContentBlock } from "../../content/types.ts";
+
+/**
+ * Il corpo di una comunicazione.
+ *
+ * I blocchi arrivano gia normalizzati dall'adattatore: qui non si interpreta
+ * niente, si sceglie soltanto l'elemento HTML. Il tipo di ContentBlock e
+ * chiuso, quindi aggiungere un blocco in transforms.ts senza gestirlo qui
+ * diventa un errore di compilazione invece di un buco silenzioso nella pagina.
+ */
+function Block({ block }: { block: ContentBlock }) {
+  switch (block.type) {
+    case "paragraph":
+      return <p>{block.text}</p>;
+
+    case "heading":
+      // Nella pagina il titolo della comunicazione e gia un h1: i titoli
+      // interni partono da h2 e non saltano livelli.
+      return block.level === 2 ? (
+        <h2 className="v3-h3">{block.text}</h2>
+      ) : (
+        <h3 className="v3-h3">{block.text}</h3>
+      );
+
+    case "list":
+      return block.ordered ? (
+        <ol>
+          {block.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ol>
+      ) : (
+        <ul>
+          {block.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      );
+
+    case "quote":
+      return (
+        <blockquote>
+          {block.text}
+          {block.attribution ? <cite>{block.attribution}</cite> : null}
+        </blockquote>
+      );
+
+    case "link":
+      return (
+        <p>
+          <a href={block.href} rel="noreferrer">
+            {block.label}
+          </a>
+        </p>
+      );
+
+    case "image":
+      // Immagini da Notion, senza il servizio di ottimizzazione: il sito e
+      // statico e non c'e un server che possa ridimensionarle.
+      return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          className="v3-update__image"
+          src={block.image.src}
+          alt={block.image.alt}
+          width={block.image.width}
+          height={block.image.height}
+        />
+      );
+  }
+}
+
+export function UpdateBody({ blocks }: { blocks: readonly ContentBlock[] }) {
+  return (
+    <>
+      {blocks.map((block, index) => (
+        <Block block={block} key={`${block.type}-${index}`} />
+      ))}
+    </>
+  );
+}
+
+export function UpdateAttachments({ attachments }: { attachments: readonly Attachment[] }) {
+  if (attachments.length === 0) return null;
+
+  return (
+    <section className="v3-full">
+      <h2 className="v3-h3">Allegati</h2>
+      <div className="v3-rows">
+        {attachments.map((attachment) => (
+          <a className="v3-row" href={attachment.href} key={attachment.id} rel="noreferrer">
+            <span className="v3-row__title">{attachment.label}</span>
+            <span className="v3-row__kind">{attachment.mediaType === "application/pdf" ? "PDF" : "File"}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}

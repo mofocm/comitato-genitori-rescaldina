@@ -81,6 +81,7 @@ jobs:
           test -f dist/static/index.html
           test -f dist/static/.htaccess
           test -f dist/static/404.html
+          test -f dist/static/sitemap.xml
           grep -q 'Comitato Genitori Rescaldina' dist/static/index.html
           # Un pacchetto quasi vuoto e il modo piu facile per cancellare un
           # sito senza accorgersene.
@@ -201,6 +202,18 @@ jobs:
             head -c 5 "$RUNNER_TEMP/pdf" | grep -q '%PDF-'
             printf '%s.pdf -> %s\n' "$pdf" "$code"
           done
+
+          # La sitemap deve dichiarare le pagine che esistono davvero: quella
+          # scritta a mano ne dichiarava due su otto.
+          code=$(curl --silent --show-error --output "$RUNNER_TEMP/sitemap.xml" \
+            --write-out '%{http_code}' "$PUBLIC_SITE/sitemap.xml")
+          test "$code" = 200
+          for path in / /comitato/ /appuntamenti/ /documenti/ /unisciti/ \
+                      /regole-community/ /privacy/ /aggiornamenti/; do
+            grep -qF "<loc>$PUBLIC_SITE$path</loc>" "$RUNNER_TEMP/sitemap.xml"
+          done
+          ! grep -qF '404' "$RUNNER_TEMP/sitemap.xml"
+          printf 'sitemap: %s voci\n' "$(grep -c '<loc>' "$RUNNER_TEMP/sitemap.xml")"
 
           # Una rotta inesistente deve dare 404 con la pagina del Comitato,
           # non la pagina di errore dell'hosting.

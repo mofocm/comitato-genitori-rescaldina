@@ -1,14 +1,18 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- l'export statico deve usare
+   navigazioni complete: sul web hosting non esiste un server RSC. */
+
 import { BrandArt } from "../components/site/BrandArt.tsx";
 import { Doors } from "../components/site/Doors.tsx";
 import { EventList } from "../components/site/EventList.tsx";
 import { SiteFrame } from "../components/layout/SiteFrame.tsx";
 
-import { listUpcomingEvents } from "../content/site-content.ts";
+import { UpdateList } from "../components/site/UpdateList.tsx";
+import { listHomeUpdates, listUpcomingEvents } from "../content/site-content.ts";
 
 // La home mostra solo i prossimi. L'archivio sta in /appuntamenti/: qui
 // servirebbe a niente e allontanerebbe le due porte.
 export default async function Home() {
-  const upcoming = await listUpcomingEvents();
+  const [upcoming, updates] = await Promise.all([listUpcomingEvents(), listHomeUpdates()]);
 
   return (
     <SiteFrame current="home">
@@ -32,6 +36,22 @@ export default async function Home() {
           <EventList events={upcoming} />
         </div>
       </section>
+
+      {/* Nessun riquadro in attesa: senza comunicazioni pubblicate la sezione
+          non c'e. Una home che dichiara di non avere niente da dire fa piu
+          danno di una home che non lo dice. */}
+      {updates.length > 0 ? (
+        <section className="v3-band" id="aggiornamenti">
+          <div className="v3-pad v3-wide">
+            <p className="v3-eyebrow">Aggiornamenti</p>
+            <h2 className="v3-h2">Le ultime dal Comitato</h2>
+            <UpdateList communications={updates} />
+            <p className="v3-rhythm" style={{ marginTop: 26 }}>
+              <a href="/aggiornamenti/">Tutti gli aggiornamenti →</a>
+            </p>
+          </div>
+        </section>
+      ) : null}
 
       <section className="v3-band v3-band--brand" id="unisciti">
         <div className="v3-pad v3-wide">

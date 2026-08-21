@@ -6,6 +6,18 @@ type LocalRepositoryOptions = {
   allowFixtures?: boolean;
 };
 
+/**
+ * Archiviato non vuol dire cancellato.
+ *
+ * Una comunicazione archiviata sparisce dalla home ma resta nell'archivio:
+ * chi cerca cosa fu deciso l'anno scorso deve poterlo ritrovare. Chi chiede
+ * l'elenco senza opzioni riceve solo il pubblicato, che e il caso normale e
+ * quello in cui sbagliare costa di piu.
+ */
+export type CommunicationView = {
+  includeArchived?: boolean;
+};
+
 function containsFixtures(bundle: ContentBundle) {
   return [...bundle.communications, ...bundle.events].some(({ id }) => id.startsWith("fixture-"));
 }
@@ -20,9 +32,11 @@ export class LocalContentRepository implements ContentRepository {
     }
   }
 
-  async listCommunications(): Promise<readonly Communication[]> {
+  async listCommunications({ includeArchived = false }: CommunicationView = {}): Promise<
+    readonly Communication[]
+  > {
     return this.#content.communications
-      .filter(({ status }) => status === "published")
+      .filter(({ status }) => status === "published" || (includeArchived && status === "archived"))
       .toSorted((left, right) =>
         Number(right.featured) - Number(left.featured) ||
         Date.parse(right.publishedAt) - Date.parse(left.publishedAt),

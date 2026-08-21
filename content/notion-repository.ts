@@ -11,6 +11,7 @@
 // senza rete, senza token e senza toccare Notion.
 
 import { LocalContentRepository } from "./local-repository.ts";
+import type { CommunicationView } from "./local-repository.ts";
 import type { ContentRepository } from "./repository.ts";
 import { isWorkInProgress, transformContentBundle } from "./transforms.ts";
 import type { ContentIssue, NotionBlock, NotionPage } from "./transforms.ts";
@@ -141,8 +142,8 @@ export class NotionContentRepository implements ContentRepository {
     return { repository, issues };
   }
 
-  async listCommunications(): Promise<readonly Communication[]> {
-    return (await this.#load()).repository.listCommunications();
+  async listCommunications(view: CommunicationView = {}): Promise<readonly Communication[]> {
+    return (await this.#load()).repository.listCommunications(view);
   }
 
   async listEvents(): Promise<readonly Event[]> {

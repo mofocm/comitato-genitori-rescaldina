@@ -20,6 +20,7 @@ let notFoundHtml;
 let committeeHtml;
 let communityHtml;
 let agendaHtml;
+let updatesHtml;
 
 before(async () => {
   // vinext produce un worker SSR, non HTML statico: la pagina va chiesta al server.
@@ -47,6 +48,9 @@ before(async () => {
         const agenda = await fetch(`http://localhost:${PORT}/appuntamenti/`);
         assert.ok(agenda.ok, "La pagina degli appuntamenti non risponde.");
         agendaHtml = await agenda.text();
+        const updates = await fetch(`http://localhost:${PORT}/aggiornamenti/`);
+        assert.ok(updates.ok, "La pagina degli aggiornamenti non risponde.");
+        updatesHtml = await updates.text();
         const notFound = await fetch(`http://localhost:${PORT}/rotta-inesistente`);
         assert.equal(notFound.status, 404, "Una rotta inesistente non risponde 404.");
         notFoundHtml = await notFound.text();
@@ -213,11 +217,37 @@ test("il testo integrale non pubblica i separatori del markdown", () => {
   assert.doesNotMatch(communityHtml, /<p[^>]*>\s*&gt;\s*<\/p>/);
 });
 
+test("senza comunicazioni la home non mostra una sezione vuota", () => {
+  const html = renderedHtml();
+
+  // La sezione esiste solo se c'e qualcosa da dire. Un riquadro vuoto, o una
+  // frase che dichiara l'assenza, fa sembrare il Comitato inattivo: e il
+  // danno preciso che questa sezione doveva evitare.
+  assert.doesNotMatch(html, /Le ultime dal Comitato/);
+  assert.doesNotMatch(html, /id="aggiornamenti"/);
+  assert.doesNotMatch(html, /Nessun aggiornamento|Nessuna comunicazione/i);
+});
+
+test("l'archivio vuoto dice dove sono le comunicazioni, non che non ce ne sono", () => {
+  assert.match(updatesHtml, /gruppo Annunci/);
+  assert.doesNotMatch(updatesHtml, /Nessun aggiornamento|Nessuna comunicazione/i);
+});
+
+test("gli aggiornamenti non entrano nella navigazione principale", async () => {
+  const { navigation } = await import("../config/navigation.ts");
+  const html = renderedHtml();
+
+  // Decisione di prodotto: cinque voci, non sei. Si arriva agli aggiornamenti
+  // dalla home e dal piede, non da una voce in piu nella testata.
+  assert.ok(!navigation.some(({ href }) => href === "/aggiornamenti/"));
+  assert.doesNotMatch(html, /<nav[^>]*>[\s\S]*?href="\/aggiornamenti\/"[\s\S]*?<\/nav>/);
+});
+
 test("nessun contenuto di prova arriva alle pagine", () => {
   // Nell'archivio Notion ci sono due record [PROVA] in stato Bozza. Devono
   // essere letti dall'API e fermati prima della trasformazione: qui si guarda
   // l'unica cosa che conta davvero, cioe l'HTML che finisce nel pacchetto.
-  for (const page of [renderedHtml(), agendaHtml, committeeHtml, communityHtml]) {
+  for (const page of [renderedHtml(), agendaHtml, committeeHtml, communityHtml, updatesHtml]) {
     assert.doesNotMatch(page, /\[PROVA\]/);
     assert.doesNotMatch(page, /\[FIXTURE\]/);
   }
