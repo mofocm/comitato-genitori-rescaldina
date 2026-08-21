@@ -75,15 +75,22 @@ L'unica differenza ammessa e il pulsante — pieno per la Community, con il solo
 contorno per la mail. Se anche quella distinzione dovesse sembrare una gerarchia,
 si toglie.
 
-**Il pulsante dice "Chiedi l'accesso", non "Entra".** L'accesso alla Community e
-controllato: il collegamento di invito non si pubblica, e il percorso ordinario
-passa dal proprio rappresentante o dagli amministratori. Un pulsante che
-promettesse l'ingresso immediato contraddirebbe le linee guida gia decise.
+**Dal sito si entra.** Il pulsante porta alla Community, non a una richiesta da
+inoltrare a qualcuno: chiedere a un rappresentante e aspettare che risponda e un
+attrito che fa perdere per strada proprio i genitori meno inseriti, cioe quelli
+che la Community dovrebbe raggiungere. Il filtro resta a valle: l'ingresso in
+Annunci e nei gruppi Famiglie e comunque moderato.
 
-Ne segue che **la porta WhatsApp non aspetta niente per esistere**: non le serve
-un indirizzo di invito, perche non ne pubblichera mai uno. La griglia resta
-`repeat(auto-fit, minmax(280px, 1fr))`, cosi con una sola porta occupa da se
-tutta la larghezza. Nessun "prossimamente", nessuna porta vuota in attesa.
+**Conseguenza da sistemare, non da ignorare.** Il paragrafo 3 di
+`docs/linee-guida-community-whatsapp.md` dice oggi che «il collegamento di invito
+non viene pubblicato liberamente sul sito o su canali aperti» e descrive un
+percorso in cinque passi che parte dal rappresentante. Finche quel paragrafo resta
+com'e, **il sito contraddice una regola pubblicata sul sito stesso**. Va aggiornato
+prima della messa in linea: e un documento di competenza del Comitato, non una
+scelta di implementazione.
+
+La griglia resta `repeat(auto-fit, minmax(280px, 1fr))`: con una sola porta occupa
+da se tutta la larghezza. Nessun "prossimamente", nessuna porta vuota in attesa.
 
 ## 4. Tipografia
 
@@ -164,11 +171,8 @@ Attenzione a `findParticipationLink`, che pretende un collegamento con
 `emphasis: true` e solleva un errore all'import se non lo trova: la voce
 "Unisciti" prende quel ruolo.
 
-**`config/site.ts`.** `whatsapp.enabled` passa a `true` quando la Community e
-attiva. **Il campo `href` non contiene un collegamento di invito**: le linee
-guida stabiliscono che «il collegamento di invito non viene pubblicato
-liberamente sul sito o su canali aperti». La porta rimanda alla richiesta di
-accesso, non all'ingresso diretto. L'indirizzo di posta c'e gia.
+**`config/site.ts`.** `whatsapp.enabled` passa a `true` con il collegamento di
+ingresso alla Community quando questa e attiva. L'indirizzo di posta c'e gia.
 
 I contratti editoriali — `content/types.ts`, `content/schemas.ts`,
 `content/repository.ts` — **restano congelati e non cambiano.**
@@ -257,3 +261,63 @@ finisca in produzione per distrazione.
 
 Il punto non e il singolo errore: e che un mockup viene letto come testo pronto.
 Se una riga non e vera, deve essere **impossibile scambiarla per vera.**
+
+## 13. Come si scrive
+
+Il paragrafo 12 dice da dove vengono i fatti. Questo dice come si scrivono, ed e
+altrettanto vincolante: **attingere a una fonte non vuol dire ricopiarla.**
+
+Il rischio e concreto e va nominato. Un sito che riversa i regolamenti cosi come
+sono diventa illeggibile, e un genitore che apre la pagina delle regole e trova
+sette paragrafi numerati in italiano amministrativo la chiude. **Il risultato non
+e un genitore informato: e un genitore in meno.** Le regole vanno capite, quindi
+vanno tradotte.
+
+### Le tre regole
+
+**Il sito traduce, i documenti conservano.** Il testo integrale resta
+raggiungibile e non si tocca: e la fonte, e serve quando qualcuno chiede "chi
+l'ha deciso". Ma non e quello che si legge per primo.
+
+**Seconda persona, frasi corte, verbi concreti.** Si scrive a una persona, non a
+un'amministrazione.
+
+**Bandite le formule.** "Ai sensi di", "il presente regolamento", "di cui al
+punto", "e fatto divieto", "in termini generali", i rimandi agli articoli dentro
+il corpo del testo. Se una frase potrebbe stare in una circolare, va riscritta.
+
+### Come si presenta una pagina di regole
+
+In cima, cinque o sei righe che dicono come funziona davvero. Sotto, separato da
+un filetto, il testo integrale per chi lo vuole. **Non in un accordion:** nascondere
+il testo dietro un clic e un altro modo di dire che non conta.
+
+### Due esempi, presi dal testo vero
+
+> **Fonte.** «Le difficolta emerse nel contesto scolastico possono essere
+> rappresentate in termini generali, affinche siano raccolte e indirizzate
+> correttamente ai soggetti competenti, senza esporre situazioni personali.»
+>
+> **Sito.** Se qualcosa non va, scrivilo — ma senza fare nomi. «Le uscite sono
+> disorganizzate» e una segnalazione che possiamo portare avanti. «La maestra X
+> ha detto Y» no, e ci mette tutti in difficolta.
+
+> **Fonte.** «La moderazione segue, di norma, un criterio progressivo: 1.
+> richiamo alla regola applicabile; 2. eliminazione del contenuto, quando
+> necessaria; 3. avvertimento privato; 4. rimozione dal gruppo o dalla Community
+> in caso di recidiva o violazione grave.»
+>
+> **Sito.** Se un messaggio non rispetta le regole te lo diciamo, e se serve lo
+> togliamo. Se succede di nuovo ne parliamo in privato. Si arriva a togliere
+> qualcuno dal gruppo solo per cose gravi o che si ripetono.
+
+Stesso contenuto, stessa fedelta, nessuna informazione persa. Cambia soltanto chi
+riesce a leggerlo.
+
+### Dove serve piu che altrove
+
+La pagina **Regole della community** e quella che rischia di piu, perche la fonte
+e gia scritta e la tentazione di incollarla e massima. Subito dopo viene **Il
+Comitato**: distinguere i due Comitati di Istituto dal coordinamento e necessario
+ma non deve diventare una lezione di diritto scolastico. Se una frase serve solo
+a essere formalmente ineccepibile, non serve.
