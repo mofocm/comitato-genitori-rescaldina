@@ -162,7 +162,10 @@ test("i paragrafi vuoti spariscono invece di far fallire la validazione", async 
   parseContentBundle({ communications: [communication], events: [] });
 });
 
-test("un'immagine nel corpo sparisce ma lascia traccia", () => {
+test("un'immagine non specchiata sparisce ma lascia traccia", () => {
+  // Il messaggio non parla piu dell'API Notion: larghezza, altezza e testo
+  // alternativo adesso ci sono, li fornisce la copia locale dei file. Se
+  // mancano, e la copia a non essere avvenuta.
   const issues = [];
   const body = transformBlocks(
     "fixture-comunicazione-1",
@@ -171,7 +174,38 @@ test("un'immagine nel corpo sparisce ma lascia traccia", () => {
   );
 
   assert.deepEqual(body, [{ type: "paragraph", text: "Testo." }]);
-  assert.match(issues[0].message, /larghezza e altezza/);
+  assert.match(issues[0].message, /copia locale/);
+});
+
+test("un'immagine specchiata arriva nel corpo", () => {
+  const issues = [];
+  const body = transformBlocks(
+    "fixture-comunicazione-1",
+    [
+      {
+        id: "b",
+        type: "image",
+        image: { external: { url: "/media/generated/ab12cd34ef567890.webp" } },
+        width: 1200,
+        height: 800,
+        alt: "La targa del Pedibus davanti alla scuola",
+      },
+    ],
+    (issue) => issues.push(issue),
+  );
+
+  assert.deepEqual(issues, []);
+  assert.deepEqual(body, [
+    {
+      type: "image",
+      image: {
+        src: "/media/generated/ab12cd34ef567890.webp",
+        alt: "La targa del Pedibus davanti alla scuola",
+        width: 1200,
+        height: 800,
+      },
+    },
+  ]);
 });
 
 test("un collegamento dentro una frase non si perde", () => {

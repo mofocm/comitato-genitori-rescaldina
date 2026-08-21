@@ -431,6 +431,7 @@ const LIST_TYPES: Readonly<Record<string, boolean>> = {
 // interessa nessuno; uno sotto una voce di elenco e contenuto che sparisce.
 const RENDERED_TYPES: Readonly<Record<string, true>> = {
   paragraph: true,
+  image: true,
   heading_1: true,
   heading_2: true,
   heading_3: true,
@@ -539,16 +540,32 @@ export function transformBlocks(
         break;
       }
       case "image": {
-        // Lo schema pretende larghezza e altezza, che l'API Notion non espone.
-        // Indovinarle produrrebbe salti di impaginazione a caricamento avvenuto.
-        // L'immagine resta fuori, ma non in silenzio.
-        report({
-          pageId,
-          message:
-            "un'immagine nel corpo non e stata pubblicata: l'API Notion non fornisce " +
-            "larghezza e altezza, obbligatorie per lo schema. Va inserita fra gli asset " +
-            "del sito.",
-        });
+        // L'API Notion non fornisce ne le misure ne un testo alternativo, e
+        // l'indirizzo del file caricato scade entro l'ora. Tutti e tre i dati
+        // arrivano dalla copia locale (content/media-mirror.ts), che scarica
+        // il file, lo misura e prende l'alt dalla didascalia. Un'immagine che
+        // arriva qui senza uno dei tre non e stata specchiata: pubblicarla
+        // significherebbe un indirizzo che si rompe o un salto di
+        // impaginazione a caricamento avvenuto.
+        const payload = block.image as
+          | { external?: { url?: string }; file?: { url?: string } }
+          | undefined;
+        const src = payload?.external?.url;
+        const width = typeof block.width === "number" ? block.width : undefined;
+        const height = typeof block.height === "number" ? block.height : undefined;
+        const alt = typeof block.alt === "string" ? block.alt.trim() : "";
+
+        if (!src || width === undefined || height === undefined || !alt) {
+          report({
+            pageId,
+            message:
+              "un'immagine nel corpo non e stata pubblicata: manca la copia locale, " +
+              "le misure o la didascalia che fa da testo alternativo.",
+          });
+          break;
+        }
+
+        output.push({ type: "image", image: { src, alt, width, height } });
         break;
       }
       default:
