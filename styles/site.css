@@ -198,6 +198,11 @@
 .v3-door p { margin: 0 0 20px; font-size: 0.9375rem; line-height: 1.5; color: color-mix(in srgb, var(--color-white) 84%, transparent); max-width: 36ch; }
 .v3-door small { display: block; margin-top: 14px; font-size: 0.8125rem; color: color-mix(in srgb, var(--color-white) 66%, transparent); }
 
+/* L'indirizzo si spezza invece di sfondare la colonna: e lungo, e su un
+   telefono stretto non ci sta in una riga. */
+.v3-door__mail, .v3-foot__mail { overflow-wrap: anywhere; }
+.v3-door__mail { color: var(--color-white); font-weight: 500; }
+
 .v3-cta { display: inline-block; min-height: 44px; padding: 12px 20px; background: var(--color-ochre); color: var(--color-on-ochre); font-weight: 700; font-size: 0.9375rem; }
 .v3-cta--outline { background: transparent; color: var(--color-white); border: 1px solid color-mix(in srgb, var(--color-white) 55%, transparent); }
 

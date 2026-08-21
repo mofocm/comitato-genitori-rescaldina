@@ -35,7 +35,16 @@ export function Doors() {
         <a className="v3-cta v3-cta--outline" href={`mailto:${siteConfig.email}`}>
           Scrivi al Comitato
         </a>
-        <small>Le legge il Comitato, non un risponditore automatico.</small>
+        {/* L'indirizzo scritto per esteso, non solo dentro il collegamento.
+            Un mailto: apre il programma di posta del computer: chi usa la
+            webmail, o chi non ne ha uno configurato, cliccando non vede
+            succedere niente - nemmeno un errore. L'indirizzo in chiaro si
+            copia e funziona sempre, ed e anche l'unico modo di conoscerlo
+            per chi sta guardando il sito dal telefono di qualcun altro. */}
+        <small>
+          Oppure copia l&apos;indirizzo:{" "}
+          <span className="v3-door__mail">{siteConfig.email}</span>
+        </small>
       </div>
     </div>
   );
