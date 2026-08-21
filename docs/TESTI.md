@@ -30,10 +30,13 @@ fonte e indicata a margine. **Cio che non ha una fonte e marcato
 
 **Riga quando non ci sono date**
 
-> Le riunioni si convocano quando serve. Appena una data e fissata, la trovi qui
+> Il Comitato si riunisce almeno due volte l'anno scolastico, e ogni volta che
+> serve. Appena una data e fissata, la trovi qui
 > e nel gruppo Annunci.
 
-*Fonte: Rescaldina art. 7. Non esiste una cadenza fissa e non va inventata.*
+*Fonti: Rescaldina art. 6 (almeno due riunioni per anno scolastico) e art. 7
+(convocazione). Non esiste una cadenza mensile e non va inventata; esiste pero
+un minimo annuale, e tacerlo e l'errore opposto.*
 
 **Unisciti — titolo**
 
@@ -145,11 +148,12 @@ fonte e indicata a margine. **Cio che non ha una fonte e marcato
 
 **Riga quando non ci sono date**
 
-> Le convoca il Presidente quando serve, oppure su richiesta di un Coordinatore o
+> Il Comitato si riunisce almeno due volte per anno scolastico, e ogni volta che
+> serve. Le convoca il Presidente quando serve, oppure su richiesta di un Coordinatore o
 > di un terzo dei componenti. Appena una data e fissata, la trovi qui e nel
 > gruppo Annunci.
 
-*Fonte: Rescaldina art. 7.*
+*Fonti: Rescaldina art. 6 e art. 7.*
 
 **Appuntamento annullato**
 

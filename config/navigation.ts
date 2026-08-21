@@ -5,13 +5,14 @@ export type NavigationLink = {
   readonly emphasis?: boolean;
 };
 
+// Cinque voci. "Unisciti" e non "Contatti": l'azione che si vuole e quella,
+// e il nome della voce deve dire cosa succede quando ci clicchi.
 export const navigation = [
   { id: "home", label: "Home", href: "/", emphasis: false },
-  { id: "communications", label: "Comunicazioni", href: "/comunicazioni/", emphasis: false },
-  { id: "agenda", label: "Agenda", href: "/appuntamenti/", emphasis: false },
   { id: "committee", label: "Il Comitato", href: "/comitato/", emphasis: false },
-  { id: "resources", label: "Risorse", href: "/risorse/", emphasis: false },
-  { id: "participate", label: "Partecipa", href: "/#partecipa", emphasis: true },
+  { id: "agenda", label: "Appuntamenti", href: "/appuntamenti/", emphasis: false },
+  { id: "documents", label: "Documenti", href: "/documenti/", emphasis: false },
+  { id: "join", label: "Unisciti", href: "/unisciti/", emphasis: true },
 ] as const satisfies readonly NavigationLink[];
 
 export const primaryNavigation = navigation.filter((link) => !link.emphasis);
@@ -19,7 +20,7 @@ export const primaryNavigation = navigation.filter((link) => !link.emphasis);
 export function findParticipationLink(links: readonly NavigationLink[]) {
   const link = links.find(({ emphasis }) => emphasis);
   if (!link) {
-    throw new Error('La navigazione deve contenere il collegamento "Partecipa" in enfasi');
+    throw new Error('La navigazione deve contenere il collegamento "Unisciti" in enfasi');
   }
   return link;
 }

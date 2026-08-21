@@ -13,6 +13,14 @@
   --color-coral: #dc6b52;
   --color-coral-text: #b4442b;
   --color-line: rgba(18, 53, 91, 0.18);
+  --color-line-strong: rgba(18, 53, 91, 0.42);
+
+  /* La fascia corallo e una superficie di marca: non cambia col tema, quindi
+     il testo che ci sta sopra e un valore fisso e non una variabile di tema.
+     Con --color-navy-deep, che in scuro si schiarisce, scenderebbe a 4,28:1. */
+  --color-on-coral: #0b2340;
+  /* Stessa ragione per il pulsante ocra. */
+  --color-on-ochre: #221a05;
 
   --radius-control: 5px;
   --radius-card: 8px;
@@ -20,6 +28,11 @@
   --duration-fast: 160ms;
   --duration-base: 220ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Bricolage per i titoli, DM Sans per il testo: e il display a dare
+     personalita alla pagina. Entrambi auto-ospitati, nessuna richiesta a terzi. */
+  --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
 
   /* Alias temporanei: preservano la V1 mentre la V2 adotta i nomi semantici. */
   --navy: var(--color-navy);
@@ -34,4 +47,39 @@
   --coral: var(--color-coral);
   --coral-text: var(--color-coral-text);
   --line: var(--color-line);
+}
+
+/* Il tema scuro e progettato, non ottenuto invertendo: navy diventa una
+   superficie e non piu un colore di testo, e il corallo resta identico perche
+   e una fascia di marca. Contrasti verificati con la formula WCAG 2.1, minimo
+   4,72:1 su entrambi i temi.
+
+   La regola sta sotto @media e insieme a :root[data-theme], cosi vale sia per
+   chi non ha espresso una scelta sia per chi ha impostato il tema a mano. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-navy: #1b3a5e;
+    --color-navy-deep: #132b47;
+    --color-paper: #0d1620;
+    --color-paper-dark: #131f2c;
+    --color-white: #f2f6fb;
+    --color-ink: #e6edf5;
+    --color-muted: #94a3b3;
+    --color-coral-text: #ff9d85;
+    --color-line: rgba(168, 198, 232, 0.2);
+    --color-line-strong: rgba(168, 198, 232, 0.42);
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-navy: #1b3a5e;
+  --color-navy-deep: #132b47;
+  --color-paper: #0d1620;
+  --color-paper-dark: #131f2c;
+  --color-white: #f2f6fb;
+  --color-ink: #e6edf5;
+  --color-muted: #94a3b3;
+  --color-coral-text: #ff9d85;
+  --color-line: rgba(168, 198, 232, 0.2);
+  --color-line-strong: rgba(168, 198, 232, 0.42);
 }

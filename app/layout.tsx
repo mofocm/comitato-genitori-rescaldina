@@ -55,10 +55,20 @@ export default function RootLayout({
   return (
     <html lang="it">
       <head>
-        <meta name="theme-color" content="#12355b" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f4ee" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1620" />
+        {/* Entrambi i caratteri sono nel percorso critico: il display disegna
+            i titoli, che sono la prima cosa che si vede. */}
         <link
           rel="preload"
           href="/fonts/dm-sans-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/bricolage-latin.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

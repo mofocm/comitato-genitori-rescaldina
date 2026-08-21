@@ -1,0 +1,170 @@
+/* Impianto del sito.
+ *
+ * Righe con filetto, non card: le card sprecano larghezza proprio dove ce n'e
+ * meno e invitano decorazione. Il colore occupa fasce intere invece di stare
+ * sui bordini: e la differenza piu visibile rispetto a un portale comunale.
+ *
+ * Riferimento eseguibile: docs/mockup/direzione-visiva.html
+ */
+
+/* ── impianto ─────────────────────────────────────────────────────── */
+
+.v3-shell { display: flex; flex-direction: column; min-height: 100vh; }
+.v3-main { flex: 1; }
+
+.v3-pad { padding-left: clamp(20px, 4vw, 56px); padding-right: clamp(20px, 4vw, 56px); }
+.v3-wide { max-width: 1180px; margin: 0 auto; }
+
+/* ── testata ──────────────────────────────────────────────────────── */
+
+/* Non appiccicata in alto: su un telefono una barra fissa si mangia spazio
+   verticale per tutta la lettura.
+   Il contenuto sta in un div interno e non sull'elemento header: un figlio
+   flex con margin auto si restringe al contenuto invece di allargarsi, e la
+   testata finiva centrata e stretta invece che allineata al titolo. */
+.v3-head { display: flex; align-items: center; gap: 14px; padding-top: 20px; padding-bottom: 20px; }
+.v3-head__brand { display: flex; align-items: center; gap: 12px; }
+.v3-head__mark { width: 34px; height: 34px; flex: none; }
+.v3-head__name { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.015em; line-height: 1.1; }
+.v3-head__name span { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.8125rem; color: var(--color-muted); }
+
+.v3-nav { margin-left: auto; display: flex; gap: clamp(14px, 2vw, 26px); font-size: 0.9375rem; }
+.v3-nav a { color: var(--color-muted); }
+.v3-nav a:hover { color: var(--color-ink); }
+.v3-nav a[aria-current="page"] { color: var(--color-ink); font-weight: 500; }
+
+@media (max-width: 780px) { .v3-nav { display: none; } }
+@media (min-width: 781px) { .v3-shell .mobile-menu { display: none; } }
+
+/* ── testo ────────────────────────────────────────────────────────── */
+
+.v3-eyebrow { margin: 0 0 20px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); }
+
+.v3-h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 6.6vw, 5rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.045em; margin: 0 0 22px; text-wrap: balance; }
+.v3-h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.2vw, 2.6rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 26px; text-wrap: balance; }
+.v3-h3 { font-family: var(--font-display); font-size: 1.4375rem; font-weight: 700; letter-spacing: -0.02em; margin: 34px 0 10px; }
+
+.v3-lede { margin: 0; max-width: 46ch; font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); line-height: 1.45; color: var(--color-muted); }
+.v3-lede strong { color: var(--color-ink); font-weight: 500; }
+
+.v3-prose { max-width: 62ch; }
+.v3-prose p { margin: 0 0 14px; }
+.v3-prose h3:first-child { margin-top: 0; }
+
+/* ── apertura ─────────────────────────────────────────────────────── */
+
+.v3-open { display: grid; gap: 40px; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); align-items: center; padding-top: 24px; padding-bottom: 68px; }
+.v3-open__art { width: 100%; height: auto; display: block; }
+
+@media (max-width: 860px) {
+  .v3-open { grid-template-columns: 1fr; gap: 26px; padding-bottom: 48px; }
+  .v3-open__art { max-width: 190px; order: -1; }
+}
+
+/* ── fasce ────────────────────────────────────────────────────────── */
+
+.v3-band { padding-top: 56px; padding-bottom: 60px; }
+.v3-band--quiet { background: var(--color-paper-dark); }
+.v3-band--brand { background: var(--color-navy); color: var(--color-white); }
+.v3-band--brand .v3-eyebrow { color: color-mix(in srgb, var(--color-white) 72%, transparent); }
+.v3-band--coral { background: var(--color-coral); color: var(--color-on-coral); }
+.v3-band--coral .v3-eyebrow { color: var(--color-on-coral); }
+
+/* ── righe ────────────────────────────────────────────────────────── */
+
+.v3-rows { border-bottom: 1px solid var(--color-line); }
+.v3-row { display: flex; align-items: baseline; gap: 16px; padding: 18px 0; border-top: 1px solid var(--color-line); }
+.v3-row__title { font-family: var(--font-display); font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; }
+.v3-row__kind { margin-left: auto; font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); white-space: nowrap; }
+
+/* ── appuntamenti ─────────────────────────────────────────────────── */
+
+.v3-event { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 24px; align-items: start; padding: 22px 0; border-top: 1px solid var(--color-line); }
+.v3-event:last-child { border-bottom: 1px solid var(--color-line); }
+
+.v3-event__when { font-variant-numeric: tabular-nums; line-height: 1; }
+.v3-event__dow, .v3-event__mon { display: block; font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); }
+.v3-event__dow { margin-bottom: 6px; }
+.v3-event__mon { margin-top: 6px; }
+.v3-event__day { display: block; font-family: var(--font-display); font-size: 2.9rem; font-weight: 800; letter-spacing: -0.05em; line-height: 0.85; }
+
+.v3-event__title { font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.v3-event__where { display: block; margin-top: 6px; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 400; color: var(--color-muted); }
+.v3-event__go { align-self: center; font-size: 0.9375rem; color: var(--color-navy); white-space: nowrap; }
+
+/* Annullato: barrato piu la parola. Il colore da solo non porta mai
+   un'informazione (WCAG 1.4.1). */
+.v3-event--off .v3-event__day, .v3-event--off .v3-event__mon { color: var(--color-muted); text-decoration: line-through; }
+.v3-event--off .v3-event__title { color: var(--color-muted); }
+.v3-event__off { display: block; margin-bottom: 2px; font-family: var(--font-body); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-coral-text); }
+
+/* Provenienza e istituto: etichetta di testo, non pastiglia colorata. Tre
+   badge a colori vorrebbero dire tre colori in piu e significato affidato
+   alla sola tinta. */
+.v3-tag { display: inline-block; margin-top: 10px; margin-right: 6px; padding: 1px 7px; border: 1px solid var(--color-line-strong); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-muted); }
+
+/* Quando non ci sono date, questa riga prende il posto dell'elenco. Mai
+   "nessun appuntamento": dice come funziona la convocazione, che e vero
+   sempre. */
+.v3-rhythm { margin: 0; padding-top: 22px; border-top: 1px solid var(--color-line); font-size: 0.9375rem; color: var(--color-muted); max-width: 54ch; }
+
+@media (max-width: 620px) {
+  .v3-event { grid-template-columns: 76px minmax(0, 1fr); gap: 18px; }
+  .v3-event__go { grid-column: 2; align-self: start; }
+  .v3-event__day { font-size: 2.3rem; }
+}
+
+/* ── porte ────────────────────────────────────────────────────────── */
+
+/* auto-fit e non due colonne fisse: con una porta sola occupa da se tutta la
+   larghezza, senza riquadri in attesa e senza cambiare il CSS. */
+.v3-doors { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); background: color-mix(in srgb, var(--color-white) 28%, transparent); margin-top: 34px; }
+.v3-door { background: var(--color-navy); padding: 30px 28px 32px; }
+.v3-door h3 { margin: 0 0 10px; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; }
+.v3-door p { margin: 0 0 20px; font-size: 0.9375rem; line-height: 1.5; color: color-mix(in srgb, var(--color-white) 84%, transparent); max-width: 36ch; }
+.v3-door small { display: block; margin-top: 14px; font-size: 0.8125rem; color: color-mix(in srgb, var(--color-white) 66%, transparent); }
+
+.v3-cta { display: inline-block; min-height: 44px; padding: 12px 20px; background: var(--color-ochre); color: var(--color-on-ochre); font-weight: 700; font-size: 0.9375rem; }
+.v3-cta--outline { background: transparent; color: var(--color-white); border: 1px solid color-mix(in srgb, var(--color-white) 55%, transparent); }
+
+/* ── fascia corallo ───────────────────────────────────────────────── */
+
+.v3-band--coral p { margin: 0 0 26px; max-width: 52ch; font-size: 1.125rem; line-height: 1.5; }
+.v3-band--coral .v3-link { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
+
+/* ── pagine interne ───────────────────────────────────────────────── */
+
+.v3-page { padding-top: 28px; padding-bottom: 72px; }
+.v3-cols { display: grid; gap: 44px; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); align-items: start; margin-top: 44px; }
+.v3-aside { border-top: 3px solid var(--color-navy); padding-top: 18px; }
+.v3-aside h4 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; }
+.v3-aside p { margin: 0 0 18px; font-size: 0.9375rem; color: var(--color-muted); }
+
+@media (max-width: 860px) { .v3-cols { grid-template-columns: 1fr; gap: 32px; } }
+
+.v3-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.v3-steps li { position: relative; padding-left: 44px; margin-bottom: 14px; counter-increment: step; }
+.v3-steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--color-coral-text); font-variant-numeric: tabular-nums; }
+
+/* Il testo integrale non sta dietro un clic: nascondere le regole e un altro
+   modo di dire che non contano. */
+.v3-full { margin-top: 48px; border-top: 3px solid var(--color-line-strong); padding-top: 26px; }
+.v3-full h3 { font-size: 1.1875rem; }
+.v3-full .v3-prose { font-size: 0.9375rem; }
+
+/* ── piede ────────────────────────────────────────────────────────── */
+
+.v3-foot { background: var(--color-navy-deep); color: var(--color-white); padding-top: 40px; padding-bottom: 44px; font-size: 0.9375rem; }
+.v3-foot__rows { display: flex; flex-wrap: wrap; gap: 22px 48px; }
+.v3-foot p { margin: 0; color: color-mix(in srgb, var(--color-white) 74%, transparent); max-width: 40ch; }
+.v3-foot a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── 404 ──────────────────────────────────────────────────────────── */
+
+.v3-404 { padding-top: 60px; padding-bottom: 96px; }
+.v3-404__links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; font-size: 1.0625rem; }
+.v3-404__links a { border-bottom: 2px solid var(--color-line-strong); padding-bottom: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

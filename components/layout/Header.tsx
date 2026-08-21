@@ -1,0 +1,44 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- l'export statico deve usare
+   navigazioni complete: sul web hosting non esiste un server RSC. */
+
+import MobileMenu from "../../app/MobileMenu.tsx";
+import { navigation } from "../../config/navigation.ts";
+import { siteConfig } from "../../config/site.ts";
+
+// Compatta e non appiccicata in alto: su un telefono una barra fissa si mangia
+// spazio verticale per tutta la lettura.
+//
+// Il contenuto sta in un div interno e non sull'elemento header: header e un
+// figlio flex di .v3-shell, e un figlio flex con margin auto si restringe al
+// contenuto invece di allargarsi — la testata finiva centrata e stretta invece
+// che allineata al titolo.
+export function Header({ current }: { current?: string }) {
+  return (
+    <header>
+      <div className="v3-head v3-pad v3-wide">
+        <a className="v3-head__brand" href="/">
+          {/* eslint-disable-next-line @next/next/no-img-element -- marchio SVG vettoriale. */}
+          <img className="v3-head__mark" src="/marchio.svg" alt="" width={34} height={34} />
+          <span className="v3-head__name">
+            {siteConfig.shortName}
+            <span>Rescaldina</span>
+          </span>
+        </a>
+
+        <nav className="v3-nav" aria-label="Navigazione principale">
+          {navigation.map((link) => (
+            <a
+              key={link.id}
+              href={link.href}
+              aria-current={link.id === current ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <MobileMenu links={navigation.map((link) => [link.label, link.href])} />
+      </div>
+    </header>
+  );
+}

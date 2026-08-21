@@ -33,6 +33,11 @@ async function fetchPage(pathname, { expectStatus = 200 } = {}) {
 // aggiunta qui: l'esportazione non scopre le rotte da sola.
 const pages = [
   { path: "/", file: "index.html" },
+  { path: "/comitato/", file: "comitato/index.html" },
+  { path: "/appuntamenti/", file: "appuntamenti/index.html" },
+  { path: "/documenti/", file: "documenti/index.html" },
+  { path: "/unisciti/", file: "unisciti/index.html" },
+  { path: "/regole-community/", file: "regole-community/index.html" },
   { path: "/privacy/", file: "privacy/index.html" },
   { path: "/404-esportazione", file: "404.html", expectStatus: 404 },
 ];
