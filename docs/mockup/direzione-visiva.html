@@ -94,6 +94,12 @@
   }
   .avviso span { font-weight:400; text-transform:none; letter-spacing:0; }
 
+  /* Ogni testo inventato porta questo segno. Serve a impedire che una riga di
+     mockup finisca in produzione per distrazione: qui dentro non c'e un solo
+     dato vero su eventi, documenti o recapiti. */
+  .finto { border-bottom:2px dashed var(--ochre); }
+  .finto::after { content:" [FINTO]"; font-size:.7em; font-weight:700; letter-spacing:.08em; vertical-align:.15em; color:var(--ochre); }
+
   .etichetta-schermo {
     max-width:1180px; margin:0 auto; padding:44px 24px 14px;
     font-family:var(--body);
@@ -319,9 +325,9 @@
     <div>
       <h1>Prima ci parliamo tra noi.</h1>
       <p class="lede">
-        Il Comitato riunisce le famiglie dell'<b>I.C. Dante Alighieri</b> e dell'<b>I.C. Manzoni</b>.
-        Portiamo alla scuola e al Comune i temi che riguardano tutti — non i casi singoli, per quelli
-        c'è un percorso diverso e te lo indichiamo volentieri.
+        Struttura comune di coordinamento tra il Comitato Genitori dell'<b>I.C. Dante Alighieri</b>
+        e quello dell'<b>I.C. Manzoni</b>. Raccogliamo quello che emerge nei due istituti e lo
+        portiamo dove si decide.
       </p>
     </div>
     <div class="figura">
@@ -340,24 +346,24 @@
     <div class="eventi">
       <a class="evento" href="#s">
         <span class="quando"><span class="gg">gio</span><span class="nn">17</span><span class="mm">set</span></span>
-        <span class="titolo">Assemblea di inizio anno
-          <span class="dove">Aula magna Dante Alighieri · 20:45</span>
+        <span class="titolo"><span class="finto">Titolo dell'appuntamento</span>
+          <span class="dove"><span class="finto">Luogo e orario</span></span>
           <span class="chi">Comitato</span>
         </span>
         <span class="vai">Dettagli ↗</span>
       </a>
       <a class="evento" href="#s">
         <span class="quando"><span class="gg">sab</span><span class="nn">03</span><span class="mm">ott</span></span>
-        <span class="titolo">Mercatino del libro usato
-          <span class="dove">Cortile della primaria · dalle 9:00</span>
-          <span class="chi">Comitato</span>
+        <span class="titolo"><span class="finto">Titolo dell'appuntamento</span>
+          <span class="dove"><span class="finto">Luogo e orario</span></span>
+          <span class="chi">Dante Alighieri</span>
         </span>
         <span class="vai">Dettagli ↗</span>
       </a>
       <a class="evento" href="#s">
         <span class="quando"><span class="gg">mer</span><span class="nn">14</span><span class="mm">ott</span></span>
-        <span class="titolo">Serata sull'uso degli smartphone
-          <span class="dove">Biblioteca comunale · 21:00 · iscrizione richiesta</span>
+        <span class="titolo"><span class="finto">Titolo dell'appuntamento</span>
+          <span class="dove"><span class="finto">Luogo e orario</span></span>
           <span class="chi">Comune</span>
         </span>
         <span class="vai">Iscriviti ↗</span>
@@ -365,30 +371,31 @@
     </div>
 
     <p class="ritmo">
-      Il Comitato si riunisce di norma una volta al mese. Le date si annunciano qui e sul gruppo,
-      appena vengono fissate.
+      Le riunioni sono convocate quando se ne ravvisa la necessità. Le date compaiono qui e nel
+      gruppo Annunci appena vengono fissate.
     </p>
   </section>
 
   <section class="porte">
     <p class="occhio">Unisciti</p>
-    <h2 class="h2">Due modi per starci dentro. Vanno bene entrambi.</h2>
+    <h2 class="h2">Due strade per starci dentro. Vanno bene entrambe.</h2>
 
     <div class="porte-griglia">
       <div class="porta">
-        <h3>Il gruppo WhatsApp</h3>
+        <h3>La Community WhatsApp</h3>
         <p>
-          È lì che si discute, si chiede e si organizza. Canale ufficiale del Comitato, aperto a
-          tutte le famiglie dei due istituti.
+          Si entra in <b>Annunci</b>, dove il Comitato pubblica comunicazioni e appuntamenti. Poi si
+          sceglie il gruppo <b>Famiglie</b> del proprio istituto: è lì che si interviene e si
+          propone.
         </p>
-        <a class="azione" href="#s">Entra nella community</a>
-        <small>Prima di entrare, le regole della community stanno qui sul sito.</small>
+        <a class="azione" href="#s">Entra nella Community</a>
+        <small>Le regole della Community stanno qui sul sito, e valgono da prima di entrare.</small>
       </div>
       <div class="porta">
         <h3>Una mail, quando serve</h3>
         <p>
           Per comunicazioni e segnalazioni importanti. Non serve entrare in nessun gruppo: se i
-          gruppi non fanno per te, questo canale vale esattamente quanto l'altro.
+          gruppi non fanno per te, questa strada vale esattamente quanto l'altra.
         </p>
         <a class="azione secondaria" href="#s">Scrivi al Comitato</a>
         <small>Ti risponde una persona, non un automatismo.</small>
@@ -400,8 +407,9 @@
     <p class="occhio">Il Comitato</p>
     <h2 class="h2">Chi siamo, come decidiamo, cosa possiamo fare davvero.</h2>
     <p>
-      Nessun organigramma. Una pagina che spiega come funziona il Comitato nei due istituti, cosa
-      rientra nel nostro raggio d'azione e cosa no — così sai cosa aspettarti quando ci scrivi.
+      Nessun organigramma. Una pagina che spiega come sta insieme il coordinamento fra i due
+      Comitati di Istituto, e perché le nostre proposte non prendono il posto delle decisioni della
+      scuola.
     </p>
     <a class="link" href="#s">Leggi la pagina →</a>
   </section>
@@ -412,7 +420,7 @@
     <a class="doc-riga" href="#s"><span class="t">Regolamento del Comitato Genitori</span><span class="k">PDF</span></a>
     <a class="doc-riga" href="#s"><span class="t">Regolamento di istituto</span><span class="k">PDF</span></a>
     <a class="doc-riga" href="#s"><span class="t">Regole della community WhatsApp</span><span class="k">Pagina</span></a>
-    <a class="doc-riga" href="#s"><span class="t">Verbale dell'ultima assemblea</span><span class="k">PDF</span></a>
+    <a class="doc-riga" href="#s"><span class="t"><span class="finto">Verbale — titolo e data</span></span><span class="k">PDF</span></a>
   </section>
 
   <footer class="piede">
@@ -448,45 +456,51 @@
   </header>
 
   <section class="interna">
-    <h1 class="titolone">Un posto dove mettersi d'accordo.</h1>
+    <h1 class="titolone">Due istituti, un coordinamento.</h1>
     <p class="apertura-testo">
-      Il Comitato esiste perché una richiesta portata da trenta famiglie pesa diversamente da trenta
-      richieste separate.
+      Esistono il Comitato Genitori dell'I.C. Dante Alighieri e quello dell'I.C. Manzoni. Il Comitato
+      Genitori Rescaldina è la struttura comune che li tiene insieme.
     </p>
 
     <div class="colonne">
       <div class="testo">
-        <h3>Cosa facciamo</h3>
+        <h3>Come stanno insieme le due cose</h3>
         <p>
-          Raccogliamo i temi che tornano — l'organizzazione delle uscite, gli spazi, le iniziative
-          per le famiglie — e li portiamo dove si decidono: la dirigenza scolastica, il consiglio di
-          istituto, l'amministrazione comunale.
-        </p>
-        <p>
-          Organizziamo anche cose nostre: incontri per i genitori, il mercatino del libro usato, la
-          festa di fine anno.
+          I Comitati di Istituto sono le sedi del confronto sulle questioni interne a ciascuna
+          scuola. Trasmettono al coordinamento le esigenze, le osservazioni e le proposte emerse
+          nelle proprie riunioni; il coordinamento tiene conto delle risultanze dei due istituti e
+          assume le decisioni finali al proprio interno.
         </p>
 
-        <h3>Cosa non facciamo</h3>
+        <h3>Cosa promuoviamo</h3>
         <p>
-          Non trattiamo i casi individuali: un problema con un docente o con la classe di tuo figlio
-          ha un percorso proprio, che comincia dal docente e passa dal rappresentante di classe.
-          Scrivici lo stesso, se hai un dubbio su quale sia la strada.
+          Attività educative, culturali, sociali e sportive: incontri, presentazioni, momenti di
+          approfondimento e iniziative aperte alla comunità.
+        </p>
+        <p>
+          Le nostre proposte sono espressione del coordinamento dei genitori e
+          <strong>non prendono il posto delle competenze degli organi scolastici e delle istituzioni
+          competenti.</strong>
         </p>
 
-        <h3>Come si partecipa</h3>
+        <h3>Chi partecipa alle riunioni</h3>
         <p>
-          Le riunioni sono aperte a tutti i genitori dei due istituti. Non serve un incarico, non
-          serve essere rappresentanti: basta esserci.
+          <b>Ai Comitati di Istituto</b> possono partecipare tutti i genitori degli alunni
+          dell'istituto: si interviene e si formulano proposte, senza bisogno di alcun incarico.
+        </p>
+        <p>
+          <b>Al coordinamento Rescaldina</b> partecipano i suoi dodici componenti, che hanno diritto
+          di intervenire e votare. Dirigenti scolastici, docenti, rappresentanti del Comune e altre
+          persone utili agli argomenti in discussione possono essere invitati, senza diritto di voto.
         </p>
       </div>
 
       <aside class="lato">
-        <h4>I due istituti</h4>
+        <h4>Da dove passa una proposta</h4>
         <p>
-          Il Comitato è unico e coordina le famiglie dell'I.C. Dante Alighieri e dell'I.C. Manzoni.
-          Alcune iniziative sono comuni, altre riguardano un solo istituto: quando è così, lo
-          scriviamo sull'appuntamento.
+          Dal gruppo Famiglie del proprio istituto al Coordinatore, che la porta al gruppo Operativo
+          e, quando serve, al Comitato di Istituto. Le comunicazioni ufficiali escono poi nel gruppo
+          Annunci e, quando opportuno, qui sul sito.
         </p>
         <h4>I documenti</h4>
         <p>

@@ -14,9 +14,11 @@ un responsabile. Meglio non costruirle che costruirle e lasciarle marcire.
 
 Una vetrina istituzionale del Comitato, non una piazza.
 
-La discussione vive nel gruppo WhatsApp, che diventa canale ufficiale anche per
-quello. Il sito tiene cio che in chat si perde: chi siete, i documenti, il
-calendario. E indica le due strade per raggiungervi.
+Il confronto quotidiano vive nella Community WhatsApp, che diventa canale
+ufficiale anche per quello — nei gruppi *Famiglie* di ciascun istituto, mentre
+*Annunci* resta riservato alle comunicazioni del Comitato. Il sito tiene cio che
+in chat si perde: chi siete, i documenti, il calendario. E indica le due strade
+per raggiungervi.
 
 Detta cosi, la desertificazione smette di essere un rischio: un sito sembra
 deserto solo se aveva promesso movimento.
@@ -34,10 +36,15 @@ cosa e importante va sul gruppo; se deve restare, diventa una pagina.
 il". Le date compaiono solo dove significano qualcosa, cioe sul calendario.
 
 **L'agenda vuota si trasforma, non si svuota.** Mai "Nessun appuntamento in
-programma". Al suo posto resta la riga sul ritmo ordinario: *"Il Comitato si
-riunisce di norma una volta al mese. Le date si annunciano qui e sul gruppo,
-appena vengono fissate."* Stessa informazione, ma dice che l'organismo e vivo
-invece che la pagina e vuota.
+programma". Al suo posto resta una riga che dice come funziona la convocazione:
+*"Le riunioni sono convocate quando se ne ravvisa la necessita. Le date compaiono
+qui e nel gruppo Annunci appena vengono fissate."*
+
+Quella riga e presa dall'art. 7 del Regolamento Rescaldina, che non prevede
+alcuna periodicita. **Una cadenza inventata per riempire il vuoto e esattamente
+l'errore che questa direzione vuole evitare:** se un giorno il Comitato decidera
+di darsi un ritmo fisso, quella riga si potra riscrivere, ma sara una decisione
+verbalizzata, non un riempitivo di impaginazione.
 
 **Le guide compaiono quando esistono.** Nessuna sezione in attesa, nessun
 "prossimamente". La voce di menu nasce con la prima guida scritta, non prima.
@@ -48,13 +55,30 @@ WhatsApp e posta elettronica hanno **la stessa larghezza, lo stesso titolo, lo
 stesso peso tipografico**. La mail non e il ripiego in fondo alla pagina: e meta
 della sezione, e il testo lo dice esplicitamente.
 
+**La Community non e un gruppo unico**, ed e sbagliato presentarla come tale. La
+struttura decisa in `docs/linee-guida-community-whatsapp.md` prevede *Annunci* -
+comune a tutte le famiglie, dove pubblicano soltanto il Presidente e i due
+Coordinatori, senza discussione - i due gruppi *Famiglie* per il confronto,
+divisi per istituto, il gruppo *Operativo* riservato ai dodici componenti, e i
+gruppi temporanei di progetto. Il percorso di ingresso e in due passi: prima
+Annunci, poi il gruppo Famiglie del proprio istituto.
+
+La porta sul sito deve raccontare quei due passi. "Entra nel gruppo" e una
+semplificazione che confonde un canale di comunicazioni con un luogo di
+confronto.
+
 Non e una gentilezza. Molti genitori non vogliono entrare in un gruppo, e non e
 una colpa: se l'unico canale reale fosse WhatsApp, quelle famiglie resterebbero
 fuori dal Comitato.
 
-L'unica differenza ammessa e il pulsante — pieno per il gruppo, con il solo
+L'unica differenza ammessa e il pulsante — pieno per la Community, con il solo
 contorno per la mail. Se anche quella distinzione dovesse sembrare una gerarchia,
 si toglie.
+
+**L'implementazione non aspetta l'attivazione della Community.** La griglia usa
+`repeat(auto-fit, minmax(280px, 1fr))`: con una sola porta occupa da se tutta la
+larghezza, e quando arrivera l'indirizzo di invito passa a due colonne senza
+toccare il CSS. Nessun "prossimamente", nessuna porta vuota in attesa.
 
 ## 4. Tipografia
 
@@ -157,8 +181,20 @@ non pesa, e se le comunicazioni torneranno sara gia pronta.
 Sui selettori: `upcomingEvents` e `pastEvents` servono; `leadCommunications` no,
 finche non torna una sezione comunicazioni.
 
-Ogni evento porta un collegamento proprio. Passato l'evento, la riga si cancella:
-e questa tutta la manutenzione ordinaria prevista.
+Ogni evento porta un collegamento proprio.
+
+**Gli appuntamenti passati non si cancellano.** La home mostra soltanto i
+prossimi; `/appuntamenti/` conserva anche l'archivio. Cancellare la riga
+distruggerebbe informazione utile — a partire dagli appuntamenti **annullati**,
+che per decisione di prodotto restano visibili come tali: chi contava di esserci
+deve poterlo scoprire, e deve poterlo ritrovare anche dopo.
+
+I due elenchi esistono gia nell'adattatore, provati: `upcomingEvents` e
+`pastEvents`. Un appuntamento e considerato concluso alla sua fine dichiarata,
+oppure — se la fine non e indicata — a fine giornata, cosi una riunione delle
+18:00 non sparisce dalla pagina alle 18:00 in punto.
+
+La manutenzione ordinaria si riduce quindi ad aggiungere le date nuove.
 
 ## 10. Da implementare
 
@@ -185,3 +221,31 @@ pipeline riproducibile del favicon, GitHub Actions e l'accesso SFTP gia
 verificato.
 
 Il sito pubblico resta online per tutto il percorso. Niente va offline in attesa.
+
+## 12. Le fonti dei testi
+
+Questa e la regola che ha fatto rifare mezzo mockup, e vale per chiunque scriva
+in queste pagine.
+
+**Ogni affermazione sul Comitato deve venire dai regolamenti**, non dalla memoria
+e non da cio che suona plausibile. Le fonti sono
+`docs/regolamento-rescaldina-snapshot.md`,
+`docs/regolamento-istituto-bozza-consolidata.md` e, per i canali,
+`docs/linee-guida-community-whatsapp.md`.
+
+Nel mockup ogni testo inventato porta la classe `.finto`, che lo sottolinea e gli
+stampa accanto la parola **[FINTO]**. Serve a impedire che una riga di prova
+finisca in produzione per distrazione.
+
+### Affermazioni corrette in revisione, da non reintrodurre
+
+| affermazione | perche e sbagliata |
+| --- | --- |
+| "Il Comitato e unico" | Esistono due Comitati di Istituto piu il coordinamento Rescaldina. La frase appiattisce proprio la distinzione che i regolamenti proteggono. |
+| "Non trattiamo i casi individuali", con percorso docente → rappresentante → Dirigente | Nessun regolamento prevede quel percorso. Era gia stato rimosso una volta. Al suo posto vale la formula dei regolamenti: le proposte del Comitato non sostituiscono le competenze degli organi scolastici. |
+| "Le riunioni sono aperte a tutti i genitori dei due istituti" | Vale per i **Comitati di Istituto**. Al coordinamento partecipano i dodici componenti; altri possono essere invitati, senza diritto di voto. |
+| "Il Comitato si riunisce di norma una volta al mese" | L'art. 7 non prevede periodicita: le riunioni sono convocate quando se ne ravvisa la necessita. |
+| Feste, mercatini e serate indicati come attivita svolte | Sono inventati. I regolamenti autorizzano *categorie* di attivita, non questi eventi. Nel mockup sono ora segnaposto marcati. |
+
+Il punto non e il singolo errore: e che un mockup viene letto come testo pronto.
+Se una riga non e vera, deve essere **impossibile scambiarla per vera.**
