@@ -116,11 +116,17 @@ test("i percorsi delle pagine di dettaglio coprono anche le archiviate", async (
 });
 
 test("l'esportazione costruisce le pagine di dettaglio dalla stessa fonte", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const script = await readFile(new URL("../scripts/export-static.mjs", import.meta.url), "utf8");
+  const { allPages, staticPages } = await import("../scripts/pages.mjs");
 
-  // Scritte a mano non potrebbero esistere: dipendono da cosa c'e in archivio.
-  assert.match(script, /updateRoutes/);
-  assert.match(script, /aggiornamenti\/\$\{routeId\}\//);
-  assert.match(script, /\{ path: "\/aggiornamenti\/", file: "aggiornamenti\/index\.html" \}/);
+  // L'archivio si dichiara a mano; il dettaglio no, dipende dal contenuto.
+  assert.ok(staticPages.some(({ path }) => path === "/aggiornamenti/"));
+  assert.ok(!staticPages.some(({ path }) => path.startsWith("/aggiornamenti/x")));
+
+  // allPages aggiunge le rotte del contenuto alle rotte fisse: con l'archivio
+  // vuoto le due liste coincidono, ed e questo che deve restare vero.
+  const all = await allPages();
+  assert.deepEqual(
+    all.slice(0, staticPages.length).map(({ path }) => path),
+    staticPages.map(({ path }) => path),
+  );
 });

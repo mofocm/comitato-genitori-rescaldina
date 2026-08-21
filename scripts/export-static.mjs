@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { allPages, buildSitemap } from "./pages.mjs";
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -29,30 +30,7 @@ async function fetchPage(pathname, { expectStatus = 200 } = {}) {
   }
 }
 
-// Ogni voce diventa un file nel pacchetto pubblicato. Una pagina nuova va
-// aggiunta qui: l'esportazione non scopre le rotte da sola.
-const pages = [
-  { path: "/", file: "index.html" },
-  { path: "/comitato/", file: "comitato/index.html" },
-  { path: "/appuntamenti/", file: "appuntamenti/index.html" },
-  { path: "/documenti/", file: "documenti/index.html" },
-  { path: "/unisciti/", file: "unisciti/index.html" },
-  { path: "/aggiornamenti/", file: "aggiornamenti/index.html" },
-  { path: "/regole-community/", file: "regole-community/index.html" },
-  { path: "/privacy/", file: "privacy/index.html" },
-  { path: "/404-esportazione", file: "404.html", expectStatus: 404 },
-];
-
-// Le pagine di dettaglio non si possono scrivere a mano: dipendono da cosa
-// c'e nell'archivio. Sono l'unica parte dell'elenco che si costruisce da se,
-// dalla stessa fonte che le pagine leggono.
-const { updateRoutes } = await import("../content/site-content.ts");
-for (const routeId of await updateRoutes()) {
-  pages.push({
-    path: `/aggiornamenti/${routeId}/`,
-    file: `aggiornamenti/${routeId}/index.html`,
-  });
-}
+const pages = await allPages();
 
 const CACHE_IMMUTABLE = `# Solo qui l'URL contiene un hash del contenuto: cambiando il file
 # cambia il nome, quindi la cache può essere definitiva.
@@ -129,6 +107,10 @@ try {
   for (const junk of ["_headers", "vinext-client-entry-manifest.json", ".vite", ".assetsignore"]) {
     await rm(new URL(junk, output), { recursive: true, force: true });
   }
+
+  // La sitemap si scrive qui e non sta in public/: un file a mano sarebbe una
+  // seconda fonte di URL, cioe la ragione per cui ne dichiarava due su otto.
+  await writeFile(new URL("sitemap.xml", output), buildSitemap(pages));
 
   await writeFile(new URL(".htaccess", output), HTACCESS);
   await writeFile(new URL("_next/static/.htaccess", output), CACHE_IMMUTABLE);
