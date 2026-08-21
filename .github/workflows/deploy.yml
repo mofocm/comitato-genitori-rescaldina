@@ -30,6 +30,12 @@ jobs:
       SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
       SFTP_KNOWN_HOSTS: ${{ secrets.IONOS_SFTP_KNOWN_HOSTS }}
       PUBLIC_SITE: https://comitatogenitorirescaldina.it
+      # La radice dell'account SFTP non e la radice del sito: contiene una
+      # sola cartella, "static", ed e li che vive il sito. Verificato con la
+      # ricognizione, non dedotto: il primo tentativo di pubblicazione ha
+      # caricato il file di prova nella radice dell'account e dal web
+      # rispondeva 404.
+      REMOTE_ROOT: ${{ vars.SFTP_REMOTE_ROOT || 'static' }}
 
     steps:
       - name: Conferma esplicita
@@ -122,12 +128,14 @@ jobs:
             printf 'password %s\n' "$SFTP_PASSWORD"
           } > "$RUNNER_TEMP/sftp.netrc"
 
-      # La radice SFTP dell'account e la radice web coincidono? Nella sonda
-      # della Fase 0.5 il file di prova stava in una cartella nascosta e non
-      # era raggiungibile, il che non distingue fra "cartella diversa" e
-      # "Apache non serve i file nascosti". Qui la domanda ha una risposta:
-      # un file non nascosto, cercato dal web, poi rimosso.
-      - name: Accerta che la radice SFTP sia la radice web
+      # Il percorso remoto e quello giusto? Un file non nascosto, caricato
+      # dove verra caricato il sito, cercato dal web e poi rimosso.
+      #
+      # Non e un controllo di cortesia: e quello che ha impedito al primo
+      # tentativo di riversare trentatre file in una cartella che nessuno
+      # serve, lasciando online il sito vecchio e nessuna traccia evidente
+      # del perche.
+      - name: Accerta che il percorso remoto sia la radice web
         shell: bash
         run: |
           set -euo pipefail
@@ -138,7 +146,7 @@ jobs:
           curl --fail --silent --show-error --ftp-create-dirs \
             --netrc-file "$RUNNER_TEMP/sftp.netrc" \
             --upload-file "$RUNNER_TEMP/$name" \
-            "sftp://$SFTP_HOST:$SFTP_PORT/$name"
+            "sftp://$SFTP_HOST:$SFTP_PORT/$REMOTE_ROOT/$name"
 
           ok=no
           for _ in 1 2 3 4 5 6; do
@@ -152,7 +160,7 @@ jobs:
 
           curl --silent --show-error \
             --netrc-file "$RUNNER_TEMP/sftp.netrc" \
-            --quote "-rm $name" \
+            --quote "-rm $REMOTE_ROOT/$name" \
             "sftp://$SFTP_HOST:$SFTP_PORT/" --output /dev/null
 
           test "$ok" = yes
@@ -173,10 +181,10 @@ jobs:
           args=()
           while IFS= read -r -d '' file; do
             rel="${file#./}"
-            args+=(--upload-file "$rel" "sftp://$SFTP_HOST:$SFTP_PORT/$rel")
+            args+=(--upload-file "$rel" "sftp://$SFTP_HOST:$SFTP_PORT/$REMOTE_ROOT/$rel")
           done < <(find . -type f -print0)
 
-          echo "Caricamento di $(( ${#args[@]} / 3 )) file"
+          echo "Caricamento di $(( ${#args[@]} / 3 )) file in /$REMOTE_ROOT/"
           curl --fail --silent --show-error --ftp-create-dirs \
             --netrc-file "$RUNNER_TEMP/sftp.netrc" "${args[@]}"
 
