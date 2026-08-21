@@ -10,6 +10,7 @@ import {
   audienceLabel,
   categoryLabel,
   formatUpdateDate,
+  isUpdatedLater,
   isUrgentNow,
 } from "../../../components/site/UpdateList.tsx";
 import { findUpdate, updateRoutes } from "../../../content/site-content.ts";
@@ -46,7 +47,7 @@ export default async function Update({ params }: Params) {
   if (!update) notFound();
 
   const urgent = isUrgentNow(update);
-  const updated = update.updatedAt !== update.publishedAt;
+  const updated = isUpdatedLater(update);
 
   return (
     <SiteFrame>

@@ -1,12 +1,25 @@
 /* Il marchio usato in grande come elemento grafico, non come francobollo in
-   alto a sinistra. I tre cerchi restano un segnaposto finche non arriva il
-   disegno definitivo. */
+   alto a sinistra.
+   
+   Erano tre cerchi segnaposto, in attesa del disegno definitivo: il marchio
+   vero e fatto delle stesse tre forme, ed e arrivato.
+
+   Immagine e non SVG in linea: la testata carica gia /marchio.svg, quindi qui
+   il browser lo ha in cache e la home non paga i suoi 9,4 KB una seconda
+   volta. Le misure sono dichiarate perche il posto sia gia suo prima che
+   arrivi.
+
+   alt vuoto: il marchio non aggiunge informazione a chi non lo vede - il
+   nome del Comitato e gia scritto nel titolo accanto e nella testata. */
 export function BrandArt() {
   return (
-    <svg className="v3-open__art" viewBox="0 0 300 300" role="img" aria-label="" focusable="false">
-      <circle cx="108" cy="104" r="86" fill="var(--color-navy)" />
-      <circle cx="222" cy="118" r="60" fill="var(--color-ochre)" />
-      <circle cx="160" cy="222" r="72" fill="var(--color-coral)" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element -- SVG vettoriale, niente da ottimizzare.
+    <img
+      className="v3-open__art v3-mark"
+      src="/marchio.svg"
+      alt=""
+      width={300}
+      height={300}
+    />
   );
 }

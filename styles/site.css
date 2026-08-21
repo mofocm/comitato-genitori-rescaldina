@@ -28,6 +28,31 @@
 .v3-head__name { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.015em; line-height: 1.1; }
 .v3-head__name span { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.8125rem; color: var(--color-muted); }
 
+/* Il selettore del tema. Sta accanto alla navigazione e non dentro: non e
+   una destinazione, e un comando.
+   Quarantaquattro pixel di lato: e la misura sotto la quale un pulsante
+   diventa difficile da centrare con il pollice. */
+.v3-theme {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.v3-theme:hover { color: var(--color-ink); border-color: var(--color-line-strong); }
+.v3-theme__mark[data-theme-state="auto"] { font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.02em; }
+
+/* Con la navigazione visibile il margine automatico ce l'ha gia lei: due
+   margini automatici di fila spingerebbero il selettore a meta strada. */
+@media (min-width: 781px) { .v3-theme { margin-left: 18px; } }
+
 .v3-nav { margin-left: auto; display: flex; gap: clamp(14px, 2vw, 26px); font-size: 0.9375rem; }
 .v3-nav a { color: var(--color-muted); }
 .v3-nav a:hover { color: var(--color-ink); }
@@ -59,6 +84,24 @@
 @media (max-width: 860px) {
   .v3-open { grid-template-columns: 1fr; gap: 26px; padding-bottom: 48px; }
   .v3-open__art { max-width: 190px; order: -1; }
+}
+
+/* Il marchio ha tre colori fissi, come deve avere un marchio. Sul fondo
+   scuro pero la forma blu (#12355b su #0d1620) sta a 1,46:1: un terzo del
+   segno sparisce. Invece di inventare una versione scura del marchio - che e
+   una decisione del Comitato, non mia - il segno viene appoggiato su una
+   targa chiara, e i colori restano quelli depositati. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .v3-mark {
+    background: var(--color-white);
+    border-radius: 8px;
+    padding: 6px;
+  }
+}
+:root[data-theme="dark"] .v3-mark {
+  background: var(--color-white);
+  border-radius: 8px;
+  padding: 6px;
 }
 
 /* ── fasce ────────────────────────────────────────────────────────── */
@@ -155,6 +198,11 @@
 .v3-door p { margin: 0 0 20px; font-size: 0.9375rem; line-height: 1.5; color: color-mix(in srgb, var(--color-white) 84%, transparent); max-width: 36ch; }
 .v3-door small { display: block; margin-top: 14px; font-size: 0.8125rem; color: color-mix(in srgb, var(--color-white) 66%, transparent); }
 
+/* L'indirizzo si spezza invece di sfondare la colonna: e lungo, e su un
+   telefono stretto non ci sta in una riga. */
+.v3-door__mail, .v3-foot__mail { overflow-wrap: anywhere; }
+.v3-door__mail { color: var(--color-white); font-weight: 500; }
+
 .v3-cta { display: inline-block; min-height: 44px; padding: 12px 20px; background: var(--color-ochre); color: var(--color-on-ochre); font-weight: 700; font-size: 0.9375rem; }
 .v3-cta--outline { background: transparent; color: var(--color-white); border: 1px solid color-mix(in srgb, var(--color-white) 55%, transparent); }
 
@@ -182,6 +230,24 @@
 .v3-full { margin-top: 48px; border-top: 3px solid var(--color-line-strong); padding-top: 26px; }
 .v3-full h3 { font-size: 1.1875rem; }
 .v3-full .v3-prose { font-size: 0.9375rem; }
+
+/* Un allegato che e un'immagine si vede, non si scarica al buio. L'anteprima
+   sta dentro la riga: niente griglia nuova, niente forma nuova nella pagina.
+   Le misure arrivano dal nome del file, quindi lo spazio e riservato prima
+   che l'immagine arrivi e la riga non salta. */
+.v3-row--file { align-items: center; gap: 14px; }
+.v3-row__thumb {
+  flex: none;
+  width: 72px;
+  height: auto;
+  max-height: 72px;
+  object-fit: cover;
+  border: 1px solid var(--color-line);
+}
+
+@media (max-width: 620px) {
+  .v3-row__thumb { width: 56px; max-height: 56px; }
+}
 
 /* ── piede ────────────────────────────────────────────────────────── */
 

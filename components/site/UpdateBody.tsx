@@ -1,3 +1,4 @@
+import { readMediaSize } from "../../content/media-names.ts";
 import type { Attachment, ContentBlock } from "../../content/types.ts";
 
 /**
@@ -80,6 +81,11 @@ export function UpdateBody({ blocks }: { blocks: readonly ContentBlock[] }) {
   );
 }
 
+function attachmentKind(attachment: Attachment) {
+  if (attachment.mediaType === "application/pdf" || attachment.href.endsWith(".pdf")) return "PDF";
+  return readMediaSize(attachment.href) ? "Immagine" : "File";
+}
+
 export function UpdateAttachments({ attachments }: { attachments: readonly Attachment[] }) {
   if (attachments.length === 0) return null;
 
@@ -87,12 +93,30 @@ export function UpdateAttachments({ attachments }: { attachments: readonly Attac
     <section className="v3-full">
       <h2 className="v3-h3">Allegati</h2>
       <div className="v3-rows">
-        {attachments.map((attachment) => (
-          <a className="v3-row" href={attachment.href} key={attachment.id} rel="noreferrer">
-            <span className="v3-row__title">{attachment.label}</span>
-            <span className="v3-row__kind">{attachment.mediaType === "application/pdf" ? "PDF" : "File"}</span>
-          </a>
-        ))}
+        {attachments.map((attachment) => {
+          const image = readMediaSize(attachment.href);
+
+          return (
+            <a className="v3-row v3-row--file" href={attachment.href} key={attachment.id} rel="noreferrer">
+              {image ? (
+                /* Decorativa: l'etichetta accanto e gia il nome del
+                   collegamento, e ripeterla nell'alt la farebbe leggere due
+                   volte a chi usa uno screen reader. */
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  className="v3-row__thumb"
+                  src={attachment.href}
+                  alt=""
+                  width={image.width}
+                  height={image.height}
+                  loading="lazy"
+                />
+              ) : null}
+              <span className="v3-row__title">{attachment.label}</span>
+              <span className="v3-row__kind">{attachmentKind(attachment)}</span>
+            </a>
+          );
+        })}
       </div>
     </section>
   );

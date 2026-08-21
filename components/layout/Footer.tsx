@@ -9,7 +9,9 @@ export function Footer() {
           dell&apos;I.C. Dante Alighieri e dell&apos;I.C. Manzoni.
         </p>
         <div>
-          <a href={`mailto:${siteConfig.email}`}>Scrivi al Comitato</a>
+          {/* L'indirizzo e l'informazione: "Scrivi al Comitato" nascondeva
+              l'unica cosa utile a chi il mailto non lo puo usare. */}
+          <a className="v3-foot__mail" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
           {" · "}
           <a href="/unisciti/">Unisciti</a>
           <br />

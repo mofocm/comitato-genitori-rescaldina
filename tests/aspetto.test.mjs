@@ -63,3 +63,36 @@ test("ogni voce di menu è fra le rotte esportate", async () => {
     );
   }
 });
+
+test("il marchio in home e quello vero, non i cerchi segnaposto", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const brand = await readFile(new URL("../components/site/BrandArt.tsx", import.meta.url), "utf8");
+
+  // Il marchio ha tre forme, e sono le stesse che i cerchi imitavano.
+  assert.match(brand, /marchio\.svg/);
+  assert.doesNotMatch(brand, /<circle/);
+});
+
+test("il marchio resta leggibile anche sul fondo scuro", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles/site.css", import.meta.url), "utf8");
+
+  // La forma blu del marchio su carta scura sta a 1,46:1: senza una targa
+  // chiara sparisce un terzo del segno. I colori del marchio non si toccano.
+  assert.match(css, /\.v3-mark/);
+  assert.match(css, /data-theme="dark"\]\s*\.v3-mark/);
+});
+
+test("il tema si puo scegliere, non solo subire", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  const toggle = await readFile(new URL("../app/ThemeToggle.tsx", import.meta.url), "utf8");
+
+  // Lo script sta nella testata e non in un effetto: applicare il tema dopo
+  // il primo disegno vuol dire un lampo bianco in faccia, di sera.
+  assert.match(layout, /localStorage\.getItem\('tema'\)/);
+  assert.match(layout, /setAttribute\('data-theme'/);
+
+  // Tre stati: automatico e il valore di partenza, e deve restare possibile.
+  assert.match(toggle, /"auto", "light", "dark"/);
+});

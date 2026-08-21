@@ -253,6 +253,17 @@ test("nessun contenuto di prova arriva alle pagine", () => {
   }
 });
 
+test("l'indirizzo di posta si legge, non solo si clicca", () => {
+  const html = renderedHtml();
+
+  // Un mailto: apre il programma di posta del computer. Chi usa la webmail,
+  // o chi non ne ha uno configurato, cliccando non vede succedere niente:
+  // nemmeno un errore. L'indirizzo scritto per esteso si copia e funziona
+  // sempre, e deve stare fuori dagli attributi, nel testo che si legge.
+  const visible = html.replace(/<[^>]+>/g, " ");
+  assert.match(visible, /info@comitatogenitorirescaldina\.it/);
+});
+
 test("header e footer restano fuori da main", () => {
   const html = renderedHtml();
   const header = html.indexOf("</header>");

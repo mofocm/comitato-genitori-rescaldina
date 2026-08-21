@@ -8,14 +8,22 @@
 // ripubblicare senza cambiare nulla non cambia un solo nome, e cambiare
 // un'immagine ne cambia l'indirizzo, quindi nessuna cache serve la versione
 // vecchia. E il motivo per cui questi file possono avere cache lunga.
+//
+// Per le immagini il nome porta anche le misure: ab12cd34-1600x900.webp.
+// Sembra un vezzo e non lo e. Il contratto Attachment e congelato e ha solo
+// id, etichetta, indirizzo e tipo: non c'e dove mettere larghezza e altezza.
+// Senza quelle, un'anteprima riserva zero spazio e fa saltare la pagina
+// quando l'immagine arriva. Il nome del file e l'unico posto che regge le
+// misure senza toccare un contratto congelato, e viaggia insieme
+// all'indirizzo ovunque esso vada.
 
 import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 
 import { MediaRejected } from "../content/media-mirror.ts";
+import { formatMediaName, MEDIA_PREFIX } from "../content/media-names.ts";
 
 const OUTPUT_DIR = new URL("../public/media/generated/", import.meta.url);
-const PUBLIC_PREFIX = "/media/generated";
 
 // Dieci megabyte. Un verbale in PDF ne pesa meno di uno; oltre questa soglia
 // non e un allegato, e un file che qualcuno ha caricato per sbaglio.
@@ -113,7 +121,13 @@ export function createMediaStore({ fetchImpl = fetch, outputDir = OUTPUT_DIR } =
       let width;
       let height;
 
-      if (kind === "image") {
+      // Anche un allegato, se e un'immagine, viene convertito e misurato: la
+      // pagina ne mostra l'anteprima, e un allegato da un megabyte e mezzo
+      // scaricato per essere guardato su un telefono e un costo che nessuno
+      // ha scelto di pagare.
+      const isImage = kind === "image" || signature.mediaType.startsWith("image/");
+
+      if (isImage) {
         const sharp = (await import("sharp")).default;
         const metadata = await sharp(bytes).metadata();
         width = metadata.width;
@@ -134,8 +148,8 @@ export function createMediaStore({ fetchImpl = fetch, outputDir = OUTPUT_DIR } =
         }
       }
 
-      const name = `${digest(output)}.${ext}`;
-      const asset = { url: `${PUBLIC_PREFIX}/${name}`, mediaType, width, height };
+      const name = formatMediaName(digest(output), ext, width && height ? { width, height } : undefined);
+      const asset = { url: `${MEDIA_PREFIX}/${name}`, mediaType, width, height };
 
       if (!written.has(name)) {
         await mkdir(outputDir, { recursive: true });

@@ -226,7 +226,9 @@ test("un PNG diventa WebP, misurato, con nome dall'impronta", async () => {
   const { store, dir } = await tempStore(await pngBytes(400, 300));
   const asset = await store.store({ sourceUrl: SIGNED, kind: "image", label: "Foto" });
 
-  assert.match(asset.url, /^\/media\/generated\/[0-9a-f]{16}\.webp$/);
+  // Le misure stanno nel nome: e il solo posto che le porta fin dentro la
+  // pagina senza aggiungere campi al contratto congelato Attachment.
+  assert.match(asset.url, /^\/media\/generated\/[0-9a-f]{16}-400x300\.webp$/);
   assert.equal(asset.mediaType, "image/webp");
   assert.equal(asset.width, 400);
   assert.equal(asset.height, 300);
@@ -302,4 +304,39 @@ test("il file scritto e davvero quello che l'indirizzo promette", async () => {
   // RIFF….WEBP: la conversione e avvenuta davvero, non solo nel nome.
   assert.equal(bytes.subarray(0, 4).toString("latin1"), "RIFF");
   assert.equal(bytes.subarray(8, 12).toString("latin1"), "WEBP");
+});
+
+/* ── anteprime degli allegati ─────────────────────────────────────── */
+
+test("un allegato che e un'immagine viene convertito e misurato", async () => {
+  // Prima passava intatto: un PNG da un megabyte e mezzo scaricato per essere
+  // guardato su un telefono, e nessuna anteprima nella pagina.
+  const { store } = await tempStore(await pngBytes(1600, 900));
+  const asset = await store.store({ sourceUrl: SIGNED, kind: "attachment", label: "Foto" });
+
+  assert.match(asset.url, /-1600x900\.webp$/);
+  assert.equal(asset.width, 1600);
+  assert.equal(asset.height, 900);
+});
+
+test("un PDF allegato non prende misure nel nome", async () => {
+  const pdf = Buffer.concat([Buffer.from("%PDF-1.7\n"), Buffer.alloc(512, 0x20)]);
+  const { store } = await tempStore(pdf);
+  const asset = await store.store({ sourceUrl: SIGNED, kind: "attachment", label: "Verbale" });
+
+  assert.match(asset.url, /^\/media\/generated\/[0-9a-f]{16}\.pdf$/);
+});
+
+test("la pagina legge le misure dal nome del file", async () => {
+  const { readMediaSize, formatMediaName } = await import("../content/media-names.ts");
+
+  // Scrittura e lettura sono due meta della stessa convenzione: il test le
+  // fa incontrare, cosi cambiarne una sola rompe qui e non in produzione.
+  const name = formatMediaName("ab12cd34ef567890", "webp", { width: 1600, height: 900 });
+  assert.deepEqual(readMediaSize(`/media/generated/${name}`), { width: 1600, height: 900 });
+
+  // Un PDF non e un'immagine e resta una riga come le altre.
+  assert.equal(readMediaSize("/media/generated/ab12cd34ef567890.pdf"), undefined);
+  // Un indirizzo altrui non e roba nostra: niente anteprima.
+  assert.equal(readMediaSize("https://comune.example/foto-1600x900.jpg"), undefined);
 });

@@ -2,6 +2,7 @@
    navigazioni complete: sul web hosting non esiste un server RSC. */
 
 import MobileMenu from "../../app/MobileMenu.tsx";
+import ThemeToggle from "../../app/ThemeToggle.tsx";
 import { navigation } from "../../config/navigation.ts";
 import { siteConfig } from "../../config/site.ts";
 
@@ -18,7 +19,7 @@ export function Header({ current }: { current?: string }) {
       <div className="v3-head v3-pad v3-wide">
         <a className="v3-head__brand" href="/">
           {/* eslint-disable-next-line @next/next/no-img-element -- marchio SVG vettoriale. */}
-          <img className="v3-head__mark" src="/marchio.svg" alt="" width={34} height={34} />
+          <img className="v3-head__mark v3-mark" src="/marchio.svg" alt="" width={34} height={34} />
           <span className="v3-head__name">
             {siteConfig.shortName}
             <span>Rescaldina</span>
@@ -36,6 +37,8 @@ export function Header({ current }: { current?: string }) {
             </a>
           ))}
         </nav>
+
+        <ThemeToggle />
 
         <MobileMenu links={navigation.map((link) => [link.label, link.href])} />
       </div>
