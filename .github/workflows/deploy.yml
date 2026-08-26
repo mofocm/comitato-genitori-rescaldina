@@ -38,11 +38,19 @@ jobs:
       REMOTE_ROOT: ${{ vars.SFTP_REMOTE_ROOT || 'static' }}
 
     steps:
+      # L'input passa da una variabile d'ambiente e non viene interpolato nello
+      # script. Interpolato, `${{ inputs.conferma }}` verrebbe sostituito prima
+      # che bash legga la riga: chi lancia il workflow potrebbe chiudere le
+      # virgolette e far eseguire un comando proprio. Questo passo eredita le
+      # credenziali SFTP dal blocco `env:` del job, quindi quel comando le
+      # avrebbe a disposizione. Come in sftp-ricognizione.yml.
       - name: Conferma esplicita
         shell: bash
+        env:
+          CONFERMA: ${{ inputs.conferma }}
         run: |
           set -euo pipefail
-          test "${{ inputs.conferma }}" = "pubblica"
+          test "$CONFERMA" = "pubblica"
 
       - name: Checkout
         uses: actions/checkout@v4
