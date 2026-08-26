@@ -14,12 +14,21 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/" },
   icons: {
-    // Solo l'ICO. Dichiarare anche l'SVG lo renderebbe candidato a ogni misura:
-    // l'ordine dei <link> non vincola la scelta, che considera formato e sizes.
-    // Un browser che preferisse l'SVG a 16 px scarterebbe la micro-variante
-    // bianco su blu, che è l'unico disegno leggibile a quella misura.
-    // L'ICO le contiene tutte: 16 px monocromatico, 32 e 48 px a colori.
+    // SVG come prima scelta, ICO come ripiego.
+    //
+    // L'SVG non ha più la targa chiara di fondo e adatta il tracciato blu al
+    // tema di sistema: sulle barre scure il marchio non si porta più dietro il
+    // riquadro bianco che lo faceva sembrare incollato.
+    //
+    // Revoca la scelta precedente di dichiarare solo l'ICO. Quella si reggeva
+    // sull'ipotesi che a 16 px fosse leggibile solo la micro-variante bianco su
+    // blu dell'ICO; il rendering a 16 px del marchio a colori la smentisce,
+    // perché il colore separa i tre soggetti meglio del monocromatico.
+    //
+    // L'ICO resta per i browser senza favicon SVG e conserva le tre misure.
+    // Safari usa l'SVG ma ne ignora la media query: lì il tracciato resta blu.
     icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48" },
     ],
   },

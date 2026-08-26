@@ -86,22 +86,30 @@
   .v3-open__art { max-width: 190px; order: -1; }
 }
 
-/* Il marchio ha tre colori fissi, come deve avere un marchio. Sul fondo
-   scuro pero la forma blu (#12355b su #0d1620) sta a 1,46:1: un terzo del
-   segno sparisce. Invece di inventare una versione scura del marchio - che e
-   una decisione del Comitato, non mia - il segno viene appoggiato su una
-   targa chiara, e i colori restano quelli depositati. */
+/* Il marchio ha tre colori fissi, come deve avere un marchio. Sul fondo scuro
+   pero la forma blu (#12355b su #0d1620) sta a 1,46:1: un terzo del segno
+   sparisce.
+
+   La soluzione precedente appoggiava il segno su una targa chiara, per non
+   decidere al posto del Comitato quale fosse la versione scura del marchio.
+   La targa pero si legge come un francobollo bianco incollato sulla pagina, ed
+   e stata scartata su indicazione del committente.
+
+   Al suo posto si scambia il file: marchio-scuro.svg e identico a marchio.svg
+   salvo la forma blu, che diventa color carta. Salvia e ocra reggono su
+   entrambi i fondi e restano quelli depositati. Resta una scelta di marchio, e
+   va sottoposta al Comitato: se la respinge, si torna qui.
+
+   Scambio via `content` e non SVG in linea: il marchio pesa 9,4 KB e comparirebbe
+   due volte in ogni pagina (testata e BrandArt), sfondando il budget di 15 KB
+   gzip. Cosi il file scuro viene scaricato solo da chi usa il tema scuro. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .v3-mark {
-    background: var(--color-white);
-    border-radius: 8px;
-    padding: 6px;
+    content: url("/marchio-scuro.svg");
   }
 }
 :root[data-theme="dark"] .v3-mark {
-  background: var(--color-white);
-  border-radius: 8px;
-  padding: 6px;
+  content: url("/marchio-scuro.svg");
 }
 
 /* ── fasce ────────────────────────────────────────────────────────── */
