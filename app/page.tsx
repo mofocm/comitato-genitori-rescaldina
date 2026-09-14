@@ -56,7 +56,7 @@ export default async function Home() {
       <section className="v3-band v3-band--brand" id="unisciti">
         <div className="v3-pad v3-wide">
           <p className="v3-eyebrow">Unisciti</p>
-          <h2 className="v3-h2">Due strade per starci dentro. Vanno bene entrambe.</h2>
+          <h2 className="v3-h2">Due modi per partecipare. Scegli quello più comodo per te.</h2>
           <Doors />
         </div>
       </section>

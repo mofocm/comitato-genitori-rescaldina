@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="v3-foot">
       <div className="v3-pad v3-wide v3-foot__rows">
         <p>
-          Comitato Genitori Rescaldina — il coordinamento fra i Comitati Genitori
+          Comitato Genitori Rescaldina, il coordinamento fra i Comitati Genitori
           dell&apos;I.C. Dante Alighieri e dell&apos;I.C. Manzoni.
         </p>
         <div>
