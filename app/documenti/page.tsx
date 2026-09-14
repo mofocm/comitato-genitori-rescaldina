@@ -29,7 +29,6 @@ export default function Documents() {
   return (
     <SiteFrame current="documents">
       <div className="v3-page v3-pad v3-wide">
-        <p className="v3-eyebrow">Documenti</p>
         <h1 className="v3-h1">Documenti</h1>
         <p className="v3-lede">
           I regolamenti, i verbali delle riunioni e le regole della Community. Le

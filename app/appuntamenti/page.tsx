@@ -18,7 +18,6 @@ export default async function Agenda() {
   return (
     <SiteFrame current="agenda">
       <div className="v3-page v3-pad v3-wide">
-        <p className="v3-eyebrow">Appuntamenti</p>
         <h1 className="v3-h1">Appuntamenti</h1>
         <p className="v3-lede">
           Le riunioni del Comitato, gli incontri per le famiglie e le iniziative
