@@ -13,15 +13,15 @@ export function Doors() {
         <div className="v3-door">
           <h3>La Community WhatsApp</h3>
           <p>
-            Si entra in <strong>Annunci</strong>, dove il Comitato pubblica
-            comunicazioni, appuntamenti e iniziative. Poi si sceglie il gruppo{" "}
-            <strong>Famiglie</strong> della propria scuola: è lì che si
-            interviene, si chiede e si propone.
+            Entri prima in <strong>Annunci</strong> per comunicazioni,
+            appuntamenti e avvisi. Poi scegli il gruppo{" "}
+            <strong>Famiglie</strong> della tua scuola per fare domande,
+            proposte e confrontarti.
           </p>
           <a className="v3-cta" href={siteConfig.whatsapp.href} rel="noreferrer">
             Entra nella Community
           </a>
-          <small>Le regole valgono da prima di entrare, e stanno qui sul sito.</small>
+          <small>Le regole valgono da prima di entrare: le trovi qui sul sito.</small>
         </div>
       ) : null}
 

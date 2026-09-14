@@ -37,7 +37,7 @@ export default function Committee() {
             </p>
             <p>
               Del Comitato di Istituto fanno parte i rappresentanti eletti nei
-              consigli di classe, di interclasse e nel Consiglio di Istituto — ma
+              consigli di classe, di interclasse e nel Consiglio di Istituto, ma
               la porta è aperta a tutti.
             </p>
 
@@ -49,9 +49,9 @@ export default function Committee() {
               persone, che discutono e votano.
             </p>
             <p>
-              Alle riunioni possono essere invitati i dirigenti, i docenti, il
-              Comune o chiunque serva all&apos;argomento del giorno. Gli invitati
-              parlano, ma non votano.
+              Alle riunioni possono partecipare su invito i dirigenti, i docenti,
+              il Comune o chiunque serva all&apos;argomento del giorno. Gli
+              invitati intervengono nella discussione, ma non votano.
             </p>
 
             {/* Rescaldina, art. 2 lettere b, e, l; art. 9 */}
