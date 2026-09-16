@@ -28,23 +28,23 @@ export default function CommunityRules() {
     <SiteFrame>
       <div className="v3-page v3-pad v3-wide">
         <p className="v3-eyebrow">Community WhatsApp</p>
-        <h1 className="v3-h1">Qui dentro come funziona</h1>
+        <h1 className="v3-h1">Le regole in breve</h1>
 
         <div className="v3-prose" style={{ fontSize: "1.0625rem" }}>
           <p>
-            {"Il gruppo "}<strong>{"Annunci"}</strong>{" \u00e8 per le comunicazioni del Comitato: lo leggono tutti, ci scrivono il Presidente e i due Coordinatori. Per parlare c\u2019\u00e8 il gruppo "}<strong>{"Famiglie"}</strong>{" della tua scuola."}
+            {"Il gruppo "}<strong>{"Annunci"}</strong>{" \u00e8 per le comunicazioni del Comitato. Lo leggono tutti, ci scrivono solo il Presidente e i due Coordinatori. Per parlare c\u2019\u00e8 il gruppo "}<strong>{"Famiglie"}</strong>{" della tua scuola."}
           </p>
           <p>
             {"Scrivi pure quando qualcosa non va, "}<strong>{"ma senza fare nomi."}</strong>{" \u00abLe uscite sono disorganizzate\u00bb \u00e8 una segnalazione che possiamo portare avanti. \u00abLa maestra X ha detto Y\u00bb no, e mette tutti in difficolt\u00e0, te compreso."}
           </p>
           <p>
-            {"Niente foto o informazioni che rendano riconoscibili bambini, famiglie o personale della scuola. Niente propaganda politica, sindacale o religiosa, niente pubblicit\u00e0 e niente catene: parlare di una decisione del Comune o di un\u2019iniziativa della parrocchia si pu\u00f2, farne campagna no."}
+            {"Niente foto o informazioni che rendano riconoscibili bambini, famiglie o personale della scuola. Niente propaganda politica, sindacale o religiosa, niente pubblicit\u00e0 e niente catene. Parlare di una decisione del Comune o di un\u2019iniziativa della parrocchia si pu\u00f2, farne campagna no."}
           </p>
           <p>
             {"Niente messaggi offensivi o discriminatori, e niente che non c\u2019entri con la scuola e con il Comitato."}
           </p>
           <p>
-            {"I casi personali non si trattano nei gruppi. Se un problema riguarda solo te, puoi comunque raccontarlo in termini generali, senza nomi: serve a farlo arrivare a chi se ne deve occupare."}
+            {"I casi personali non si trattano nei gruppi. Se un problema riguarda solo te, puoi comunque raccontarlo in termini generali, senza nomi. Cos\u00ec arriva a chi se ne deve occupare."}
           </p>
           <p>
             {"Se un messaggio non rispetta le regole te lo diciamo, se serve lo togliamo e poi te ne scriviamo in privato. Si arriva a togliere qualcuno dal gruppo solo per cose gravi o che si ripetono. Davanti a un messaggio gravemente offensivo gli amministratori intervengono subito."}
@@ -53,7 +53,7 @@ export default function CommunityRules() {
             {"Se hai qualcosa da ridire sulla moderazione, scrivilo agli amministratori in privato invece che nel gruppo."}
           </p>
           <p className="v3-rhythm" style={{ marginTop: 26 }}>
-            {"Queste sono le regole principali, in breve. Qui sotto c\u2019\u00e8 il testo completo: contiene anche gli altri contenuti che non sono ammessi, ed \u00e8 quello che vale se hai un dubbio."}
+            {"Qui sotto c\u2019\u00e8 il testo completo. Elenca anche gli altri contenuti che non sono ammessi, ed \u00e8 quello che vale se hai un dubbio."}
           </p>
         </div>
 

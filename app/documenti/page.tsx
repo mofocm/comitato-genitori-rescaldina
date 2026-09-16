@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { SiteFrame } from "../../components/layout/SiteFrame.tsx";
+import { VisuallyHidden } from "../../components/ui/VisuallyHidden.tsx";
 
 export const metadata: Metadata = {
   title: "Documenti | Comitato Genitori Rescaldina",
@@ -31,17 +32,29 @@ export default function Documents() {
       <div className="v3-page v3-pad v3-wide">
         <h1 className="v3-h1">Documenti</h1>
         <p className="v3-lede">
-          I regolamenti e le regole della Community: le cose che in una chat si
-          perdono, e che qui restano.
+          I regolamenti e le regole della Community. In una chat si perdono, qui
+          restano.
         </p>
 
         <div className="v3-rows" style={{ marginTop: 40 }}>
-          {documents.map((doc) => (
-            <a className="v3-row" href={doc.href} key={doc.href}>
-              <span className="v3-row__title">{doc.label}</span>
-              <span className="v3-row__kind">{doc.kind}</span>
-            </a>
-          ))}
+          {/* I PDF si aprono in una nuova scheda: il visore del browser li fa
+              gia scorrere e scaricare, e chiudendo la scheda si torna qui. */}
+          {documents.map((doc) =>
+            doc.kind === "PDF" ? (
+              <a className="v3-row" href={doc.href} key={doc.href} target="_blank" rel="noreferrer">
+                <span className="v3-row__title">{doc.label}</span>
+                <span className="v3-row__kind">
+                  PDF <span aria-hidden="true">↗</span>
+                </span>
+                <VisuallyHidden>(si apre in una nuova scheda)</VisuallyHidden>
+              </a>
+            ) : (
+              <a className="v3-row" href={doc.href} key={doc.href}>
+                <span className="v3-row__title">{doc.label}</span>
+                <span className="v3-row__kind">{doc.kind}</span>
+              </a>
+            ),
+          )}
         </div>
 
         <p className="v3-rhythm" style={{ marginTop: 28, border: 0, padding: 0 }}>

@@ -18,8 +18,8 @@ export default async function Updates() {
       <div className="v3-page v3-pad v3-wide">
         <h1 className="v3-h1">Aggiornamenti</h1>
         <p className="v3-lede">
-          Quello che il Comitato ha comunicato alle famiglie. L&apos;archivio
-          resta: anche le comunicazioni vecchie si ritrovano da qui.
+          Quello che il Comitato ha comunicato alle famiglie. Anche le
+          comunicazioni vecchie restano qui.
         </p>
 
         {updates.length > 0 ? (
@@ -31,9 +31,9 @@ export default async function Updates() {
              qui non c'e ancora. Il canale ordinario e il gruppo Annunci, e
              questo resta vero anche quando l'archivio si riempira. */
           <p className="v3-rhythm" style={{ marginTop: 40 }}>
-            Le comunicazioni del Comitato passano dal gruppo Annunci della
-            Community. Quelle che vale la pena ritrovare anche fra un anno
-            finiscono anche qui.
+            Le comunicazioni del Comitato arrivano nel gruppo Annunci della
+            Community. Quelle che servirà ritrovare fra un anno le pubblichiamo
+            anche qui.
           </p>
         )}
       </div>

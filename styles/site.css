@@ -88,6 +88,7 @@
 
 .v3-lede { margin: 0; max-width: 51ch; font-size: 16px; line-height: 1.65; color: var(--color-muted); }
 .v3-lede strong { color: var(--color-ink); font-weight: 600; }
+.v3-lede + .v3-lede { margin-top: 12px; }
 
 .v3-prose { max-width: 62ch; }
 .v3-prose p { margin: 0 0 14px; }
@@ -433,3 +434,6 @@ html[data-motion="off"] .v3-main--stack > .v3-band { box-shadow: none; }
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Link dentro il testo: sottolineato, altrimenti non si distingue. */
+.v3-door small a, .v3-prose a { text-decoration: underline; text-underline-offset: 3px; }

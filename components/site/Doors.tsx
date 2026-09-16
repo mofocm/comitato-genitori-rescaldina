@@ -21,7 +21,9 @@ export function Doors() {
           <a className="v3-cta" href={siteConfig.whatsapp.href} rel="noreferrer">
             Entra nella Community
           </a>
-          <small>Le regole valgono da prima di entrare: le trovi qui sul sito.</small>
+          <small>
+            Prima di entrare leggi le <a href="/regole-community/">regole della Community</a>.
+          </small>
         </div>
       ) : null}
 
@@ -29,8 +31,8 @@ export function Doors() {
         <h3>Una mail, quando serve</h3>
         <p>
           Per segnalazioni e comunicazioni importanti.{" "}
-          <strong>Non serve entrare in nessun gruppo:</strong> se WhatsApp non fa
-          per te, questa strada vale esattamente quanto l&apos;altra.
+          <strong>Non serve entrare in nessun gruppo.</strong> Se WhatsApp non fa
+          per te, una mail conta quanto un messaggio nella Community.
         </p>
         <a className="v3-cta v3-cta--outline" href={`mailto:${siteConfig.email}`}>
           Scrivi al Comitato

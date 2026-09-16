@@ -66,7 +66,7 @@ export default function Movimento() {
           ? Math.max(0, Math.min(1.5, relative / 420))
           : Math.max(-1, Math.min(1, (relative + innerHeight * 0.5) / 500));
         const amplitude = hero ? 2.4 : 1.65;
-        const amount = Number(layer.dataset.depth) * progress * amplitude * (touch.matches ? 0.55 : 1);
+        const amount = Number(layer.dataset.depth) * progress * amplitude * (touch.matches ? 0.8 : 1);
         layer.style.setProperty("--layer-y", `${amount.toFixed(2)}px`);
         // data-sway="0" blocca la rotazione: un edificio che si inclina
         // sembra storto. Senza l'attributo il livello si inclina appena, in

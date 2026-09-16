@@ -5,6 +5,7 @@ import { Doors } from "../components/site/Doors.tsx";
 import { EventList } from "../components/site/EventList.tsx";
 import { HeroArt } from "../components/site/HeroArt.tsx";
 import { SiteFrame } from "../components/layout/SiteFrame.tsx";
+import { VisuallyHidden } from "../components/ui/VisuallyHidden.tsx";
 
 import { UpdateList } from "../components/site/UpdateList.tsx";
 import { listHomeUpdates, listUpcomingEvents } from "../content/site-content.ts";
@@ -25,9 +26,11 @@ export default async function Home() {
           </h1>
           <p className="v3-lede">
             A Rescaldina ci sono due istituti comprensivi, il Dante Alighieri e il
-            Manzoni, e ognuno ha il suo Comitato Genitori. Il{" "}
-            <strong>Comitato Genitori Rescaldina</strong> li coordina e porta le
-            esigenze delle famiglie a chi può prendere le decisioni.
+            Manzoni, e ognuno ha il suo Comitato Genitori.
+          </p>
+          <p className="v3-lede">
+            Il <strong>Comitato Genitori Rescaldina</strong> li coordina e porta le
+            esigenze delle famiglie a chi decide.
           </p>
         </div>
         <HeroArt />
@@ -68,7 +71,7 @@ export default async function Home() {
       <section className="v3-band v3-band--brand" id="unisciti">
         <div className="v3-pad v3-wide">
           <p className="v3-eyebrow">Unisciti</p>
-          <h2 className="v3-h2">Due strade per starci dentro. Vanno bene entrambe.</h2>
+          <h2 className="v3-h2">Due modi per partecipare. Scegli quello più comodo per te.</h2>
           <Doors />
         </div>
       </section>
@@ -78,10 +81,9 @@ export default async function Home() {
           <p className="v3-eyebrow">Il Comitato</p>
           <h2 className="v3-h2">Chi siamo, e cosa possiamo fare</h2>
           <p>
-            Ogni genitore può partecipare alle riunioni del Comitato della propria
-            scuola. Il coordinamento tra i due istituti è affidato a un tavolo
-            comune di dodici persone. Nella pagina del Comitato trovi come
-            funziona.
+            Ogni genitore può venire alle riunioni del Comitato del proprio
+            istituto. Poi c&apos;è un tavolo comune di dodici persone che tiene
+            insieme i due istituti. Nella pagina del Comitato trovi come funziona.
           </p>
           <a className="v3-link" href="/comitato/">
             Leggi la pagina →
@@ -102,13 +104,19 @@ export default async function Home() {
             </figure>
           </div>
           <div className="v3-rows">
-            <a className="v3-row" href="/documenti/regolamento-comitato-genitori-rescaldina.pdf">
+            <a className="v3-row" href="/documenti/regolamento-comitato-genitori-rescaldina.pdf" target="_blank" rel="noreferrer">
               <span className="v3-row__title">Regolamento del Comitato Genitori Rescaldina</span>
-              <span className="v3-row__kind">PDF</span>
+              <span className="v3-row__kind">
+                PDF <span aria-hidden="true">↗</span>
+              </span>
+              <VisuallyHidden>(si apre in una nuova scheda)</VisuallyHidden>
             </a>
-            <a className="v3-row" href="/documenti/regolamento-comitato-genitori-istituto.pdf">
+            <a className="v3-row" href="/documenti/regolamento-comitato-genitori-istituto.pdf" target="_blank" rel="noreferrer">
               <span className="v3-row__title">Regolamento del Comitato Genitori di Istituto</span>
-              <span className="v3-row__kind">PDF</span>
+              <span className="v3-row__kind">
+                PDF <span aria-hidden="true">↗</span>
+              </span>
+              <VisuallyHidden>(si apre in una nuova scheda)</VisuallyHidden>
             </a>
             <a className="v3-row" href="/regole-community/">
               <span className="v3-row__title">Regole della Community WhatsApp</span>
