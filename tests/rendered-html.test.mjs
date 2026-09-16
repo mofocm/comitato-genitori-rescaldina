@@ -291,9 +291,9 @@ test("la partecipazione libera è attribuita ai Comitati di Istituto", () => {
   const html = committeeHtml;
   assert.match(
     html,
-    /Alle riunioni del Comitato del tuo istituto può partecipare\s+qualsiasi genitore/,
+    /Alle riunioni del tuo istituto può venire ogni genitore/,
   );
-  assert.match(html, /dodici\s+persone, che discutono e votano/);
+  assert.match(html, /Sono dodici persone, e votano\s+tutte/);
   assert.doesNotMatch(
     html,
     /riunioni sono aperte a tutti i genitori dei due istituti/,

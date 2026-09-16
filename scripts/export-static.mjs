@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { allPages, buildSitemap } from "./pages.mjs";
+import { siteConfig } from "../config/site.ts";
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -40,17 +41,36 @@ const CACHE_IMMUTABLE = `# Solo qui l'URL contiene un hash del contenuto: cambia
 </IfModule>
 `;
 
+// Sito in costruzione: ogni pagina risponde 503 e mostra costruzione.html.
+// 503 e non 200 perche per i motori di ricerca e una chiusura temporanea: le
+// pagine gia indicizzate restano, invece di essere sostituite dalla pagina di
+// attesa. Retry-After dice di ripassare fra un giorno.
+// Passano i PDF dei regolamenti (circolano gia nei gruppi), gli asset che
+// servono alla pagina stessa e i file di sistema. Non passano le pagine,
+// comprese /documenti/ e la home.
+// Passa anche il file di prova del workflow di pubblicazione: senza, il
+// controllo "il percorso remoto e la radice web" riceverebbe la pagina di
+// attesa e fermerebbe ogni pubblicazione successiva.
+const COSTRUZIONE = `
+  RewriteCond %{REQUEST_URI} !^/costruzione\\.html$
+  RewriteCond %{REQUEST_URI} !^/documenti/[^/]+\\.pdf$
+  RewriteCond %{REQUEST_URI} !^/(_next|fonts|illustrazioni)/
+  RewriteCond %{REQUEST_URI} !^/(logo|logo-scuro|favicon|favicon-16|anteprima-social)\\.(svg|png|ico)$
+  RewriteCond %{REQUEST_URI} !^/robots\\.txt$
+  RewriteCond %{REQUEST_URI} !^/deploy-probe-[0-9-]+\\.txt$
+  RewriteRule ^ - [R=503,L]`;
+
 const HTACCESS = `DirectoryIndex index.html
 AddType application/pdf .pdf
 ErrorDocument 404 /404.html
-
+${siteConfig.inCostruzione ? "ErrorDocument 503 /costruzione.html\n" : ""}
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} !^comitatogenitorirescaldina\\.it$ [NC]
   RewriteRule ^ https://comitatogenitorirescaldina.it%{REQUEST_URI} [R=301,L]
-</IfModule>
-
+${siteConfig.inCostruzione ? COSTRUZIONE + "\n" : ""}</IfModule>
+${siteConfig.inCostruzione ? '\n<IfModule mod_headers.c>\n  Header always set Retry-After "86400"\n</IfModule>\n' : ""}
 # L'hosting comprime l'HTML da sé ma non gli asset statici: senza questo blocco
 # JavaScript, CSS e SVG partivano grezzi, circa 389 KB per visita.
 <IfModule mod_deflate.c>

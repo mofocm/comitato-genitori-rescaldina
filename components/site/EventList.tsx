@@ -24,7 +24,7 @@ export function EventList({
   if (events.length === 0) return <p className="v3-rhythm">{emptyNote}</p>;
 
   return (
-    <div>
+    <div className="v3-events">
       {events.map((event) => (
         <EventRow event={event} key={event.id} />
       ))}

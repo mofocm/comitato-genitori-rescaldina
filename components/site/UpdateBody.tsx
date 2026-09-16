@@ -1,3 +1,4 @@
+import { VisuallyHidden } from "../ui/VisuallyHidden.tsx";
 import { readMediaSize } from "../../content/media-names.ts";
 import type { Attachment, ContentBlock } from "../../content/types.ts";
 
@@ -95,9 +96,16 @@ export function UpdateAttachments({ attachments }: { attachments: readonly Attac
       <div className="v3-rows">
         {attachments.map((attachment) => {
           const image = readMediaSize(attachment.href);
+          const pdf = attachmentKind(attachment) === "PDF";
 
           return (
-            <a className="v3-row v3-row--file" href={attachment.href} key={attachment.id} rel="noreferrer">
+            <a
+              className="v3-row v3-row--file"
+              href={attachment.href}
+              key={attachment.id}
+              rel="noopener noreferrer"
+              target={pdf ? "_blank" : undefined}
+            >
               {image ? (
                 /* Decorativa: l'etichetta accanto e gia il nome del
                    collegamento, e ripeterla nell'alt la farebbe leggere due
@@ -113,7 +121,11 @@ export function UpdateAttachments({ attachments }: { attachments: readonly Attac
                 />
               ) : null}
               <span className="v3-row__title">{attachment.label}</span>
-              <span className="v3-row__kind">{attachmentKind(attachment)}</span>
+              <span className="v3-row__kind">
+                {attachmentKind(attachment)}
+                {pdf ? <span aria-hidden="true"> ↗</span> : null}
+              </span>
+              {pdf ? <VisuallyHidden>(si apre in una nuova scheda)</VisuallyHidden> : null}
             </a>
           );
         })}

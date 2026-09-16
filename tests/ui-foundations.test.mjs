@@ -8,10 +8,12 @@ test("i token V2 conservano la palette approvata e definiscono il movimento acce
   const tokens = await read("../styles/tokens.css");
   const base = await read("../styles/base.css");
 
-  assert.match(tokens, /--color-navy:\s*#12355b/);
-  assert.match(tokens, /--color-paper:\s*#f7f4ee/);
-  assert.match(tokens, /--radius-control:\s*5px/);
-  assert.match(tokens, /non usare.*coral.*testo/i);
+  // Direzione A, decisa il 16 settembre 2026.
+  assert.match(tokens, /--color-ink:\s*#243e35/);
+  assert.match(tokens, /--color-paper:\s*#fff8e9/);
+  assert.match(tokens, /--color-accent:\s*#ff925c/);
+  assert.match(tokens, /--radius-control:\s*6px/);
+  assert.match(tokens, /non usare.*accent.*testo/i);
   assert.match(base, /prefers-reduced-motion:\s*reduce/);
 });
 

@@ -269,6 +269,30 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
+          # Sito in costruzione (siteConfig.inCostruzione): le pagine devono
+          # rispondere 503 con la pagina di attesa, i PDF restare scaricabili.
+          # Gli altri controlli non valgono finche il sito e chiuso.
+          if grep -qF 'ErrorDocument 503 /costruzione.html' dist/static/.htaccess; then
+            for path in / /comitato/ /documenti/ /sitemap.xml /rotta-inesistente; do
+              code=$(curl --silent --show-error --output "$RUNNER_TEMP/body" \
+                --write-out '%{http_code}' "$PUBLIC_SITE$path")
+              test "$code" = 503
+              grep -q 'Sito in costruzione' "$RUNNER_TEMP/body"
+              printf '%s -> %s (in costruzione)\n' "$path" "$code"
+            done
+            curl --silent --show-error --head "$PUBLIC_SITE/" | grep -qi '^retry-after:'
+            for pdf in regolamento-comitato-genitori-rescaldina \
+                       regolamento-comitato-genitori-istituto; do
+              code=$(curl --silent --show-error --output "$RUNNER_TEMP/pdf" \
+                --write-out '%{http_code}' "$PUBLIC_SITE/documenti/$pdf.pdf")
+              test "$code" = 200
+              head -c 5 "$RUNNER_TEMP/pdf" | grep -q '%PDF-'
+              printf '%s.pdf -> %s\n' "$pdf" "$code"
+            done
+            exit 0
+          fi
+
           for path in / /comitato/ /appuntamenti/ /documenti/ /unisciti/ \
                       /regole-community/ /privacy/; do
             code=$(curl --silent --show-error --output "$RUNNER_TEMP/body" \

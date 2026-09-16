@@ -18,46 +18,44 @@ export default function Committee() {
     <SiteFrame current="committee">
       <div className="v3-page v3-pad v3-wide">
         <p className="v3-eyebrow">Il Comitato</p>
-        <h1 className="v3-h1">Due scuole, un tavolo comune.</h1>
+        <h1 className="v3-h1">Due istituti, un tavolo comune.</h1>
         <p className="v3-lede">
-          Nell&apos;I.C. Dante Alighieri e nell&apos;I.C. Manzoni c&apos;è un
-          Comitato Genitori per ciascuno. Il Comitato Genitori Rescaldina è il
-          tavolo dove i due si parlano, e dove si arriva a una posizione
-          comune.
+          L&apos;I.C. Dante Alighieri e l&apos;I.C. Manzoni hanno ciascuno il
+          proprio Comitato Genitori. Il Comitato Genitori Rescaldina è il tavolo
+          dove i due si parlano e arrivano a una posizione comune.
         </p>
 
         <div className="v3-cols">
           <div className="v3-prose">
             {/* Istituto, art. 3 */}
-            <h3 className="v3-h3">Alle riunioni della tua scuola puoi venire e basta</h3>
+            <h2 className="v3-h3">Alle riunioni del tuo istituto può venire ogni genitore</h2>
             <p>
-              Alle riunioni del Comitato del tuo istituto può partecipare
-              qualsiasi genitore: si interviene, si fanno proposte. Non serve
-              essere stati eletti, non serve un incarico.
+              Puoi intervenire e fare proposte. Non serve un&apos;elezione e non
+              serve un incarico.
             </p>
             <p>
               Del Comitato di Istituto fanno parte i rappresentanti eletti nei
-              consigli di classe, di interclasse e nel Consiglio di Istituto, ma
-              la porta è aperta a tutti.
+              consigli di classe, di interclasse e nel Consiglio di Istituto. Per venire
+              alle riunioni però non serve essere tra loro.
             </p>
 
             {/* Rescaldina, art. 3 */}
-            <h3 className="v3-h3">Al tavolo comune siedono in dodici</h3>
+            <h2 className="v3-h3">Al tavolo comune siedono in dodici</h2>
             <p>
-              Il Comitato Genitori Rescaldina è composto dai due Coordinatori di
-              istituto e da cinque collaboratori per ciascuna scuola: dodici
-              persone, che discutono e votano.
+              Ne fanno parte i due Coordinatori di istituto e cinque
+              collaboratori per ciascun istituto. Sono dodici persone, e votano
+              tutte.
             </p>
             <p>
-              Alle riunioni possono partecipare su invito i dirigenti, i docenti,
-              il Comune o chiunque serva all&apos;argomento del giorno. Gli
-              invitati intervengono nella discussione, ma non votano.
+              Il Comitato può invitare i dirigenti, i docenti, il Comune o chi
+              serve per l&apos;argomento in discussione. Gli invitati parlano, ma
+              non votano.
             </p>
 
             {/* Rescaldina, art. 2 lettere b, e, l; art. 9 */}
-            <h3 className="v3-h3">Cosa facciamo</h3>
+            <h2 className="v3-h3">Cosa facciamo</h2>
             <p>
-              Raccogliamo quello che emerge nelle due scuole e lo portiamo dove si
+              Raccogliamo quello che emerge nei due istituti e lo portiamo dove si
               decide: ai dirigenti scolastici, agli organi della scuola, al
               Comune, a chi si occupa della questione.
             </p>
@@ -67,20 +65,19 @@ export default function Committee() {
             </p>
 
             {/* Rescaldina, art. 1 e art. 9 ultimo capoverso */}
-            <h3 className="v3-h3">Cosa non possiamo fare</h3>
+            <h2 className="v3-h3">Cosa non possiamo fare</h2>
             <p>
               Le nostre proposte restano proposte.{" "}
               <strong>
                 Non prendono il posto delle decisioni della scuola, del Comune o
                 di chi ha la responsabilità di prenderle.
               </strong>{" "}
-              Quello che possiamo fare è farle arrivare come posizione comune
-              dei genitori delle due scuole, invece che come voce di una
-              famiglia sola.
+              Possiamo però farle arrivare come posizione comune dei genitori dei
+              due istituti, non come la voce di una famiglia sola.
             </p>
 
             {/* Linee guida Community, paragrafo 7 */}
-            <h3 className="v3-h3">Come arriva una proposta</h3>
+            <h2 className="v3-h3">Come arriva una proposta</h2>
             <ol className="v3-steps">
               <li>Ne parli nel gruppo Famiglie della tua scuola.</li>
               <li>I moderatori raccolgono i temi pertinenti e quello che ne esce.</li>
@@ -91,7 +88,7 @@ export default function Committee() {
               <li>Il Comitato di Istituto esamina quello che riguarda la sua scuola.</li>
               <li>
                 Il tavolo comune mette insieme le due posizioni e decide quello
-                che spetta a lui.
+                che gli spetta.
               </li>
               <li>
                 Le comunicazioni ufficiali tornano nel gruppo Annunci e, quando
@@ -99,19 +96,19 @@ export default function Committee() {
               </li>
             </ol>
             <p>
-              I sondaggi su WhatsApp aiutano a capire come la pensa la gente, ma
+              I sondaggi su WhatsApp aiutano a capire come la pensano le famiglie, ma
               le decisioni formali si prendono in riunione, con un voto, e
               finiscono a verbale.
             </p>
           </div>
 
           <aside className="v3-aside">
-            <h4>I documenti</h4>
+            <h3>I documenti</h3>
             <p>
-              Il regolamento del Comitato e quello di istituto sono la fonte: se
-              qualcosa in questa pagina sembra dire il contrario, valgono loro.
+              Se questa pagina sembra dire qualcosa di diverso dal regolamento
+              del Comitato o da quello di istituto, valgono i regolamenti.
             </p>
-            <h4>Le riunioni</h4>
+            <h3>Le riunioni</h3>
             <p>
               Le convoca il Presidente quando serve, oppure su richiesta di un
               Coordinatore o di un terzo dei componenti. Di ogni riunione resta un

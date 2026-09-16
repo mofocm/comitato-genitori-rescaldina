@@ -16,8 +16,8 @@ export default function Join() {
         <p className="v3-eyebrow">Unisciti</p>
         <h1 className="v3-h1">Due modi per partecipare. Scegli quello più comodo per te.</h1>
         <p className="v3-lede">
-          Puoi entrare nella community WhatsApp oppure scriverci via mail:
-          scegli liberamente il canale che preferisci.
+          Puoi entrare nella Community WhatsApp oppure scriverci una mail.
+          Nessuna delle due è la strada di riserva.
         </p>
       </div>
 

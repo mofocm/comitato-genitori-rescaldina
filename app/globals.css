@@ -38,21 +38,22 @@ body {
   color:var(--color-ink);
   font-family:var(--font-body);
   font-size:17px;
-  line-height:1.55;
+  line-height:1.65;
+  overflow-x:clip;
   -webkit-font-smoothing:antialiased;
 }
 a { color:inherit; text-decoration:none; }
-a:focus-visible, button:focus-visible { outline:3px solid var(--color-coral); outline-offset:4px; }
+a:focus-visible, button:focus-visible { outline:3px solid currentColor; outline-offset:5px; }
 h1,h2,h3,h4,p { margin-top:0; }
 img { max-width:100%; }
 
 /* Il menu mobile e l'unico JavaScript che arriva al browser. */
 .mobile-menu { position:relative; margin-left:auto; }
-.mobile-toggle { width:44px; height:44px; display:grid; place-content:center; gap:4px; cursor:pointer; border:1px solid var(--color-line-strong); border-radius:var(--radius-control); background:none; }
-.mobile-toggle span { width:18px; height:2px; display:block; background:var(--color-navy); }
-.mobile-menu nav { position:absolute; top:52px; right:0; z-index:2; width:250px; padding:10px; display:grid; border:1px solid var(--color-line-strong); background:var(--color-paper-dark); box-shadow:0 16px 35px rgba(11,35,64,.24); }
+.mobile-toggle { width:44px; height:44px; display:grid; place-content:center; gap:5px; cursor:pointer; border:1px solid var(--color-line); border-radius:8px; background:var(--color-white); }
+.mobile-toggle span { width:19px; height:2px; display:block; background:var(--color-ink); }
+.mobile-menu nav { position:absolute; top:52px; right:0; z-index:20; width:250px; padding:12px; display:grid; border:1px solid var(--color-line); border-radius:10px; background:var(--color-white); box-shadow:0 10px 30px #0000001a; }
 /* display:grid sopra vincerebbe su [hidden]: senza questa riga il pannello
    resterebbe visibile anche a menu chiuso. */
 .mobile-menu nav[hidden] { display:none; }
-.mobile-menu nav a { padding:13px 12px; border-bottom:1px solid var(--color-line); font-size:15px; }
+.mobile-menu nav a { padding:12px; border-bottom:1px solid var(--color-line); font-size:15px; }
 .mobile-menu nav a:last-child { border:0; }

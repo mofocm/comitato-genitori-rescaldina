@@ -1,10 +1,11 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- l'export statico deve usare
    navigazioni complete: sul web hosting non esiste un server RSC. */
 
-import { BrandArt } from "../components/site/BrandArt.tsx";
 import { Doors } from "../components/site/Doors.tsx";
 import { EventList } from "../components/site/EventList.tsx";
+import { HeroArt } from "../components/site/HeroArt.tsx";
 import { SiteFrame } from "../components/layout/SiteFrame.tsx";
+import { VisuallyHidden } from "../components/ui/VisuallyHidden.tsx";
 
 import { UpdateList } from "../components/site/UpdateList.tsx";
 import { listHomeUpdates, listUpcomingEvents } from "../content/site-content.ts";
@@ -15,24 +16,38 @@ export default async function Home() {
   const [upcoming, updates] = await Promise.all([listUpcomingEvents(), listHomeUpdates()]);
 
   return (
-    <SiteFrame current="home">
+    <SiteFrame current="home" stacked>
       <section className="v3-open v3-pad v3-wide">
         <div>
-          <h1 className="v3-h1">Siamo i genitori delle due scuole di Rescaldina.</h1>
+          {/* "Delle scuole" e non "delle due scuole": gli istituti sono due, i
+              plessi di piu. */}
+          <h1 className="v3-h1">
+            Siamo i genitori delle <span className="highlight">scuole</span> di Rescaldina.
+          </h1>
           <p className="v3-lede">
-            In ogni istituto c&apos;è un Comitato Genitori. Il{" "}
-            <strong>Comitato Genitori Rescaldina</strong> è il tavolo dove i due
-            si mettono d&apos;accordo: mette insieme le due voci e porta quello
-            che serve alle famiglie a chi può deciderlo.
+            A Rescaldina ci sono due istituti comprensivi, il Dante Alighieri e il
+            Manzoni, e ognuno ha il suo Comitato Genitori.
+          </p>
+          <p className="v3-lede">
+            Il <strong>Comitato Genitori Rescaldina</strong> li coordina e porta le
+            esigenze delle famiglie a chi decide.
           </p>
         </div>
-        <BrandArt />
+        <HeroArt />
       </section>
 
       <section className="v3-band v3-band--quiet" id="appuntamenti">
-        <div className="v3-pad v3-wide">
+        <div className="v3-pad v3-wide v3-agenda">
           <p className="v3-eyebrow">Appuntamenti</p>
-          <h2 className="v3-h2">Cosa succede nelle prossime settimane</h2>
+          <div className="agenda-title">
+            <h2 className="v3-h2">Cosa succede nelle prossime settimane</h2>
+            <figure className="agenda-art" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element -- SVG vettoriale. */}
+              <img data-depth="26" src="/illustrazioni/agenda.svg" alt="" width={340} height={235} />
+              {/* eslint-disable-next-line @next/next/no-img-element -- SVG vettoriale. */}
+              <img className="agenda-art__pencil" data-depth="-20" src="/illustrazioni/matita.svg" alt="" width={170} height={45} />
+            </figure>
+          </div>
           <EventList events={upcoming} />
         </div>
       </section>
@@ -61,15 +76,14 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="v3-band v3-band--coral">
+      <section className="v3-band v3-band--coral" id="comitato">
         <div className="v3-pad v3-wide">
           <p className="v3-eyebrow">Il Comitato</p>
           <h2 className="v3-h2">Chi siamo, e cosa possiamo fare</h2>
           <p>
-            In ogni scuola c&apos;è un Comitato, e alle sue riunioni può venire
-            qualsiasi genitore. Poi c&apos;è il tavolo comune, dodici persone,
-            dove le due scuole si parlano. Qui trovi come funziona, senza giri
-            di parole.
+            Ogni genitore può venire alle riunioni del Comitato del proprio
+            istituto. Poi c&apos;è un tavolo comune di dodici persone che tiene
+            insieme i due istituti. Nella pagina del Comitato trovi come funziona.
           </p>
           <a className="v3-link" href="/comitato/">
             Leggi la pagina →
@@ -77,18 +91,32 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="v3-band">
+      <section className="v3-band" id="documenti">
         <div className="v3-pad v3-wide">
           <p className="v3-eyebrow">Documenti</p>
-          <h2 className="v3-h2">Quello che è meglio non perdere in chat</h2>
+          <div className="documents-heading">
+            <h2 className="v3-h2">Quello che è meglio non perdere in chat</h2>
+            <figure className="documents-art" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element -- SVG vettoriale. */}
+              <img className="documents-art__sheet" data-depth="-28" src="/illustrazioni/fogli.svg" alt="" width={250} height={220} />
+              {/* eslint-disable-next-line @next/next/no-img-element -- SVG vettoriale. */}
+              <img className="documents-art__folder" data-depth="18" src="/illustrazioni/cartellina.svg" alt="" width={250} height={160} />
+            </figure>
+          </div>
           <div className="v3-rows">
-            <a className="v3-row" href="/documenti/regolamento-comitato-genitori-rescaldina.pdf">
+            <a className="v3-row" href="/documenti/regolamento-comitato-genitori-rescaldina.pdf" target="_blank" rel="noreferrer">
               <span className="v3-row__title">Regolamento del Comitato Genitori Rescaldina</span>
-              <span className="v3-row__kind">PDF</span>
+              <span className="v3-row__kind">
+                PDF <span aria-hidden="true">↗</span>
+              </span>
+              <VisuallyHidden>(si apre in una nuova scheda)</VisuallyHidden>
             </a>
-            <a className="v3-row" href="/documenti/regolamento-comitato-genitori-istituto.pdf">
+            <a className="v3-row" href="/documenti/regolamento-comitato-genitori-istituto.pdf" target="_blank" rel="noreferrer">
               <span className="v3-row__title">Regolamento del Comitato Genitori di Istituto</span>
-              <span className="v3-row__kind">PDF</span>
+              <span className="v3-row__kind">
+                PDF <span aria-hidden="true">↗</span>
+              </span>
+              <VisuallyHidden>(si apre in una nuova scheda)</VisuallyHidden>
             </a>
             <a className="v3-row" href="/regole-community/">
               <span className="v3-row__title">Regole della Community WhatsApp</span>
