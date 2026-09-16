@@ -24,6 +24,9 @@ export const staticPages = [
   // Non e una pagina raggiungibile: e il documento che l'hosting serve quando
   // una rotta non esiste. Fuori dalla sitemap, per questo porta indexable.
   { path: "/404-esportazione", file: "404.html", expectStatus: 404, indexable: false },
+  // Come la 404: la serve l'hosting, con stato 503, finche il sito e in
+  // costruzione (siteConfig.inCostruzione). Non va nella sitemap.
+  { path: "/in-costruzione/", file: "costruzione.html", indexable: false },
 ];
 
 /**

@@ -3,6 +3,9 @@
    app/Movimento.tsx); data-sway blocca la rotazione, perche un edificio che si
    inclina sembra storto.
 
+   Le scene hanno tre larghezze: il telefono scarica quella da 768 px invece
+   dell'originale da 1536 (Lighthouse mobile: LCP da 6,3 s).
+
    Il sole e SVG in linea e prende il colore dal tema. Le due scene sono WebP
    con misure dichiarate, cosi il riquadro e riservato prima che arrivino.
 
@@ -25,6 +28,8 @@ export function HeroArt() {
         data-depth="45"
         data-sway="0"
         src="/illustrazioni/scena-scuola.webp"
+        srcSet="/illustrazioni/scena-scuola-768.webp 768w, /illustrazioni/scena-scuola-1152.webp 1152w, /illustrazioni/scena-scuola.webp 1535w"
+        sizes="(max-width: 760px) 92vw, (max-width: 1500px) 52vw, 740px"
         alt=""
         width={1535}
         height={1024}
@@ -36,6 +41,8 @@ export function HeroArt() {
         data-depth="-12"
         data-sway="0"
         src="/illustrazioni/scena-genitori.webp"
+        srcSet="/illustrazioni/scena-genitori-768.webp 768w, /illustrazioni/scena-genitori-1152.webp 1152w, /illustrazioni/scena-genitori.webp 1536w"
+        sizes="(max-width: 760px) 92vw, (max-width: 1500px) 52vw, 740px"
         alt=""
         width={1536}
         height={1024}

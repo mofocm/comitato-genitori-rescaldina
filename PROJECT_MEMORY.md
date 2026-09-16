@@ -164,7 +164,10 @@ Decisione di Carlo Marangi, sul ramo `redesign/direzione-a`. **Prevale** sulle s
 - Testi ripristinati per decisione del prototipo (D3): «Due strade per starci dentro. Vanno bene entrambe.»
 - Notion non cambia: Agenda e Comunicazioni restano la fonte, la sezione Aggiornamenti in home resta condizionale.
 - Budget misurato: CSS 6,8 KB gzip, JavaScript 114 KB gzip (+2,6 KB per il movimento).
-- **Da fare**: `anteprima-social.png` mostra ancora il marchio vecchio; prova su telefono reale; pubblicazione.
+- **Sito in costruzione fino al 22 settembre 2026** (`siteConfig.inCostruzione: true`). L'export scrive nel `.htaccess` un 503 con `Retry-After` per ogni pagina e mostra `costruzione.html` (rotta `/in-costruzione/`, `noindex`). Passano solo PDF dei regolamenti, `_next/`, `fonts/`, `illustrazioni/`, logo, favicon, anteprima social e `robots.txt`. 503 e non 200 perché Google lo tratta come chiusura temporanea e non sostituisce le pagine indicizzate. Verificato con l'Apache di sistema. **Il 22**: `inCostruzione: false`, commit, pubblicazione.
+- **Illustrazioni a nome fisso**: `public/illustrazioni/cantiere.webp` e `pagina-404.webp`, 1536×1024 con fondo trasparente. Quelle attuali sono provvisorie (composte dai disegni esistenti): si sostituisce il file, non il codice.
+- **Lighthouse** (16/9, Apache locale con compressione): home mobile 85-86 (LCP 4,1 s), desktop 99; Il Comitato e Regole 96 mobile, 100 desktop; accessibilità, buone pratiche e SEO 100 ovunque. Le scene della home hanno versioni da 768 e 1152 px con `srcset`.
+- **Da fare**: `anteprima-social.png` mostra ancora il marchio vecchio; illustrazioni definitive di costruzione e 404; prova su telefono reale; pubblicazione.
 
 ### Identità visiva
 

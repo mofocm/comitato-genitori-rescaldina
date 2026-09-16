@@ -16,7 +16,7 @@ function locations(xml) {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 }
 
-test("la sitemap contiene esattamente le pagine esportate, meno la 404", async () => {
+test("la sitemap contiene esattamente le pagine esportate, meno 404 e costruzione", async () => {
   const pages = await allPages();
   const found = locations(buildSitemap(pages));
 
@@ -25,7 +25,7 @@ test("la sitemap contiene esattamente le pagine esportate, meno la 404", async (
     .map((page) => `${siteConfig.url}${page.path}`);
 
   assert.deepEqual(found, expected);
-  assert.equal(found.length, pages.length - 1, "Solo la 404 deve restare fuori");
+  assert.equal(found.length, pages.length - 2, "Solo la 404 e la pagina in costruzione devono restare fuori");
 });
 
 test("la 404 non viene dichiarata ai motori", async () => {

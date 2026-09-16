@@ -92,7 +92,7 @@
 
 .v3-prose { max-width: 62ch; }
 .v3-prose p { margin: 0 0 14px; }
-.v3-prose h3:first-child { margin-top: 0; }
+.v3-prose h2:first-child, .v3-prose h3:first-child { margin-top: 0; }
 
 @media (max-width: 950px) { .v3-h1 { font-size: clamp(43px, 5.7vw, 60px); } }
 @media (max-width: 760px) {
@@ -388,7 +388,7 @@ html[data-motion="off"] .v3-main--stack > .v3-band { box-shadow: none; }
 .v3-page:has(+ .v3-band) { padding-bottom: 36px; }
 .v3-cols { display: grid; gap: 44px; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); align-items: start; margin-top: 44px; }
 .v3-aside { border-top: 3px solid var(--color-ink); padding-top: 18px; }
-.v3-aside h4 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; }
+.v3-aside h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; }
 .v3-aside p { margin: 0 0 18px; font-size: 0.9375rem; color: var(--color-muted); }
 
 @media (max-width: 860px) { .v3-cols { grid-template-columns: 1fr; gap: 32px; } }
@@ -427,9 +427,36 @@ html[data-motion="off"] .v3-main--stack > .v3-band { box-shadow: none; }
 
 /* ── 404 ──────────────────────────────────────────────────────────── */
 
-.v3-404 { padding-top: 60px; padding-bottom: 96px; }
-.v3-404__links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; font-size: 1.0625rem; }
-.v3-404__links a { border-bottom: 2px solid var(--color-ink); padding-bottom: 2px; }
+.v3-404 { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; padding-top: 40px; padding-bottom: 80px; }
+.v3-404__links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 30px; font-size: 1rem; }
+.v3-404__links a:not(.v3-cta) { font-weight: 700; border-bottom: 2px solid var(--color-ink); padding-bottom: 2px; }
+.v3-404__art, .v3-cantiere__art { margin: 0; }
+.v3-404__art img, .v3-cantiere__art img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 760px) {
+  .v3-404 { display: flex; flex-direction: column-reverse; gap: 8px; padding-top: 10px; padding-bottom: 56px; }
+  .v3-404__art { max-width: 420px; align-self: center; }
+}
+
+/* ── in costruzione ───────────────────────────────────────────────── */
+
+/* Una schermata sola: logo, cosa succede, come scriverci. Niente navigazione,
+   perche non deve mostrare le pagine prima della presentazione. */
+.v3-cantiere { min-height: 100vh; display: flex; flex-direction: column; }
+.v3-cantiere__head { display: flex; align-items: center; gap: 10px; width: 100%; padding-top: 25px; padding-bottom: 25px; }
+.v3-cantiere__main { flex: 1; width: 100%; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; padding-top: 10px; padding-bottom: 50px; }
+.v3-cantiere__cta { margin: 28px 0 0; }
+.v3-cantiere__mail { margin: 14px 0 0; font-size: 14px; color: var(--color-muted); }
+.v3-cantiere__docs { margin: 34px 0 0; padding-top: 18px; border-top: 1px solid var(--color-line); font-size: 14px; color: var(--color-muted); max-width: 46ch; }
+.v3-cantiere__docs a { color: var(--color-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.v3-cantiere__foot { width: 100%; padding-top: 22px; padding-bottom: 28px; font-size: 13px; color: var(--color-muted); }
+.v3-cantiere__foot p { margin: 0; }
+
+@media (max-width: 760px) {
+  .v3-cantiere__head { padding-top: 17px; padding-bottom: 10px; }
+  .v3-cantiere__main { display: flex; flex-direction: column-reverse; gap: 4px; padding-bottom: 36px; }
+  .v3-cantiere__art { max-width: 420px; align-self: center; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

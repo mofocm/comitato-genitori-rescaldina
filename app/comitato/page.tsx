@@ -28,7 +28,7 @@ export default function Committee() {
         <div className="v3-cols">
           <div className="v3-prose">
             {/* Istituto, art. 3 */}
-            <h3 className="v3-h3">Alle riunioni del tuo istituto può venire ogni genitore</h3>
+            <h2 className="v3-h3">Alle riunioni del tuo istituto può venire ogni genitore</h2>
             <p>
               Puoi intervenire e fare proposte. Non serve un&apos;elezione e non
               serve un incarico.
@@ -40,7 +40,7 @@ export default function Committee() {
             </p>
 
             {/* Rescaldina, art. 3 */}
-            <h3 className="v3-h3">Al tavolo comune siedono in dodici</h3>
+            <h2 className="v3-h3">Al tavolo comune siedono in dodici</h2>
             <p>
               Ne fanno parte i due Coordinatori di istituto e cinque
               collaboratori per ciascun istituto. Sono dodici persone, e votano
@@ -53,7 +53,7 @@ export default function Committee() {
             </p>
 
             {/* Rescaldina, art. 2 lettere b, e, l; art. 9 */}
-            <h3 className="v3-h3">Cosa facciamo</h3>
+            <h2 className="v3-h3">Cosa facciamo</h2>
             <p>
               Raccogliamo quello che emerge nei due istituti e lo portiamo dove si
               decide: ai dirigenti scolastici, agli organi della scuola, al
@@ -65,7 +65,7 @@ export default function Committee() {
             </p>
 
             {/* Rescaldina, art. 1 e art. 9 ultimo capoverso */}
-            <h3 className="v3-h3">Cosa non possiamo fare</h3>
+            <h2 className="v3-h3">Cosa non possiamo fare</h2>
             <p>
               Le nostre proposte restano proposte.{" "}
               <strong>
@@ -77,7 +77,7 @@ export default function Committee() {
             </p>
 
             {/* Linee guida Community, paragrafo 7 */}
-            <h3 className="v3-h3">Come arriva una proposta</h3>
+            <h2 className="v3-h3">Come arriva una proposta</h2>
             <ol className="v3-steps">
               <li>Ne parli nel gruppo Famiglie della tua scuola.</li>
               <li>I moderatori raccolgono i temi pertinenti e quello che ne esce.</li>
@@ -103,12 +103,12 @@ export default function Committee() {
           </div>
 
           <aside className="v3-aside">
-            <h4>I documenti</h4>
+            <h3>I documenti</h3>
             <p>
               Se questa pagina sembra dire qualcosa di diverso dal regolamento
               del Comitato o da quello di istituto, valgono i regolamenti.
             </p>
-            <h4>Le riunioni</h4>
+            <h3>Le riunioni</h3>
             <p>
               Le convoca il Presidente quando serve, oppure su richiesta di un
               Coordinatore o di un terzo dei componenti. Di ogni riunione resta un
