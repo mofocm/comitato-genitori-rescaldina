@@ -1,19 +1,23 @@
-/* Impianto del sito.
+/* Impianto del sito, direzione A (16 settembre 2026).
  *
- * Righe con filetto, non card: le card sprecano larghezza proprio dove ce n'e
- * meno e invitano decorazione. Il colore occupa fasce intere invece di stare
- * sui bordini: e la differenza piu visibile rispetto a un portale comunale.
+ * Carta calda, tre illustrazioni disegnate e fasce di colore intere. In home
+ * le fasce si impilano scorrendo: ognuna resta ferma mentre la successiva ci
+ * sale sopra. Le pagine interne restano righe con filetto, senza movimento.
  *
- * Riferimento eseguibile: docs/mockup/direzione-visiva.html
+ * Riferimento eseguibile: il prototipo in ../prototipo-a-evoluto/, chiuso dopo
+ * tre giri di revisione (registro in REVISIONE.md, nella stessa cartella).
  */
 
 /* ── impianto ─────────────────────────────────────────────────────── */
 
 .v3-shell { display: flex; flex-direction: column; min-height: 100vh; }
-.v3-main { flex: 1; }
+.v3-main { flex: 1; position: relative; isolation: isolate; }
 
-.v3-pad { padding-left: clamp(20px, 4vw, 56px); padding-right: clamp(20px, 4vw, 56px); }
-.v3-wide { max-width: 1180px; margin: 0 auto; }
+.v3-pad { padding-left: clamp(24px, 5.2vw, 74px); padding-right: clamp(24px, 5.2vw, 74px); }
+.v3-wide { max-width: 1300px; margin: 0 auto; }
+
+.skip-link { position: absolute; left: 20px; top: -70px; z-index: 50; padding: 10px 16px; background: var(--color-ink); color: var(--color-paper); }
+.skip-link:focus { top: 10px; }
 
 /* ── testata ──────────────────────────────────────────────────────── */
 
@@ -22,117 +26,192 @@
    Il contenuto sta in un div interno e non sull'elemento header: un figlio
    flex con margin auto si restringe al contenuto invece di allargarsi, e la
    testata finiva centrata e stretta invece che allineata al titolo. */
-.v3-head { display: flex; align-items: center; gap: 14px; padding-top: 20px; padding-bottom: 20px; }
-.v3-head__brand { display: flex; align-items: center; gap: 12px; }
-.v3-head__mark { width: 34px; height: 34px; flex: none; }
-.v3-head__name { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.015em; line-height: 1.1; }
-.v3-head__name span { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.8125rem; color: var(--color-muted); }
+.v3-head { display: flex; align-items: center; gap: 18px; padding-top: 25px; padding-bottom: 25px; position: relative; z-index: 5; }
+.v3-head__brand { display: flex; align-items: center; gap: 10px; }
+.v3-head__mark { width: 48px; height: 48px; flex: none; }
+.v3-head__name { font: 750 17px/1.05 var(--font-display); letter-spacing: -0.035em; }
+.v3-head__name span { display: block; font: 500 12px/1.6 var(--font-body); letter-spacing: 0; }
 
-/* Il selettore del tema. Sta accanto alla navigazione e non dentro: non e
-   una destinazione, e un comando.
-   Quarantaquattro pixel di lato: e la misura sotto la quale un pulsante
-   diventa difficile da centrare con il pollice. */
-.v3-theme {
-  margin-left: auto;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: none;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
-  color: var(--color-muted);
-  font-size: 0.9375rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+/* Il logo a due tetti ha il contorno verde scuro: sul fondo scuro passa a
+   logo-scuro.svg, identico ma con il contorno color carta. Scambio via
+   `content`, cosi il file scuro lo scarica solo chi usa il tema scuro. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .v3-head__mark { content: url("/logo-scuro.svg"); }
 }
-.v3-theme:hover {
-  color: var(--color-ink);
-  border-color: var(--color-line-strong);
-  background: color-mix(in srgb, var(--color-paper-dark) 45%, transparent);
+:root[data-theme="dark"] .v3-head__mark { content: url("/logo-scuro.svg"); }
+
+.v3-nav { margin-left: auto; display: flex; align-items: center; gap: 25px; font-size: 14px; }
+.v3-nav a { position: relative; }
+.v3-nav a::after { content: ""; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--color-ink); transform: scaleX(0); transform-origin: left; transition: transform 0.18s; }
+.v3-nav a:hover::after, .v3-nav a[aria-current="page"]::after { transform: scaleX(1); }
+/* L'ultima voce e Unisciti: e l'unica azione, e si vede come un pulsante. */
+.v3-nav a:last-child { padding: 11px 21px; background: var(--color-ink); color: var(--color-paper); border-radius: 9px; box-shadow: 0 3px 0 #0002; }
+.v3-nav a:last-child::after { display: none; }
+.v3-nav a:last-child:focus-visible { outline-color: var(--color-ink); }
+
+/* Tema e movimento sono comandi, non destinazioni: stanno accanto alla
+   navigazione, senza cornice. L'area toccabile resta di 44 px. */
+.v3-theme, .v3-motion { width: 44px; height: 44px; flex: none; display: grid; place-content: center; background: none; border: 0; border-radius: 50%; color: var(--color-ink); font-size: 18px; line-height: 1; cursor: pointer; }
+.v3-theme { margin-left: 4px; }
+.v3-theme__mark[data-theme-state="auto"] { font-weight: 700; font-size: 14px; }
+.v3-motion { margin-left: -10px; font-size: 17px; }
+.v3-motion[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+@media (max-width: 950px) {
+  .v3-head { gap: 10px; }
+  .v3-nav { gap: 16px; font-size: 13px; }
+  .v3-nav a:last-child { padding: 9px 15px; }
 }
-.v3-theme__mark[data-theme-state="auto"] { font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.02em; }
 
-/* Con la navigazione visibile il margine automatico ce l'ha gia lei: due
-   margini automatici di fila spingerebbero il selettore a meta strada. */
-@media (min-width: 781px) { .v3-theme { margin-left: 18px; } }
-
-.v3-nav { margin-left: auto; display: flex; gap: clamp(14px, 2vw, 26px); font-size: 0.9375rem; }
-.v3-nav a { color: var(--color-muted); }
-.v3-nav a:hover { color: var(--color-ink); }
-.v3-nav a[aria-current="page"] { color: var(--color-ink); font-weight: 500; }
-
-@media (max-width: 780px) { .v3-nav { display: none; } }
-@media (min-width: 781px) { .v3-shell .mobile-menu { display: none; } }
+@media (max-width: 760px) {
+  .v3-nav { display: none; }
+  .v3-theme { margin-left: auto; }
+  .v3-motion { margin-left: -6px; }
+  .v3-head { padding-top: 17px; padding-bottom: 17px; }
+  .v3-head__mark { width: 37px; height: 37px; }
+}
+@media (min-width: 761px) { .v3-shell .mobile-menu { display: none; } }
 
 /* ── testo ────────────────────────────────────────────────────────── */
 
-.v3-eyebrow { margin: 0 0 18px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+.v3-eyebrow { margin: 0 0 22px; font-size: 13px; font-weight: 650; line-height: 1.4; }
 
-.v3-h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 6.6vw, 4.8rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 22px; text-wrap: balance; }
-.v3-h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.2vw, 2.6rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 26px; text-wrap: balance; }
+.v3-h1 { font-family: var(--font-display); font-size: clamp(42px, 4.5vw, 64px); font-weight: 800; line-height: 1.03; letter-spacing: -0.055em; margin: 0 0 22px; text-wrap: balance; }
+.v3-h2 { font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 45px); font-weight: 750; line-height: 1.12; letter-spacing: -0.04em; margin: 0 0 24px; max-width: 680px; text-wrap: balance; }
 .v3-h3 { font-family: var(--font-display); font-size: 1.4375rem; font-weight: 700; letter-spacing: -0.02em; margin: 34px 0 10px; }
 
-.v3-lede { margin: 0; max-width: 46ch; font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); line-height: 1.45; color: var(--color-muted); }
-.v3-lede strong { color: var(--color-ink); font-weight: 500; }
+/* Il segno arancio sotto una parola del titolo. inline-block e non inline:
+   una parola inline che va a capo spezza il riquadro, e il segno si
+   ridurrebbe a tre pixel sotto l'ultima riga. */
+.v3-h1 .highlight { display: inline-block; position: relative; z-index: 0; }
+.v3-h1 .highlight::after { content: ""; position: absolute; left: 0; right: -3px; bottom: 3px; height: 0.22em; background: var(--color-highlight); border-radius: 50%; z-index: -1; transform: rotate(-2deg); }
+
+.v3-lede { margin: 0; max-width: 51ch; font-size: 16px; line-height: 1.65; color: var(--color-muted); }
+.v3-lede strong { color: var(--color-ink); font-weight: 600; }
 
 .v3-prose { max-width: 62ch; }
 .v3-prose p { margin: 0 0 14px; }
 .v3-prose h3:first-child { margin-top: 0; }
 
+@media (max-width: 950px) { .v3-h1 { font-size: clamp(43px, 5.7vw, 60px); } }
+@media (max-width: 760px) {
+  .v3-eyebrow { margin-bottom: 15px; }
+  .v3-h2 { font-size: 32px; }
+}
+
 /* ── apertura ─────────────────────────────────────────────────────── */
 
-.v3-open { display: grid; gap: 40px; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); align-items: center; padding-top: 24px; padding-bottom: 68px; }
-.v3-open__art { width: 100%; height: auto; display: block; }
+/* A tutta larghezza: l'illustrazione arriva al bordo dello schermo invece di
+   fermarsi alla colonna. Il testo resta allineato a quello delle fasce. */
+.v3-open { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 18px; align-items: center; max-width: none; padding-top: 28px; padding-bottom: 56px; position: relative; isolation: isolate; background: var(--color-paper); }
+.v3-open > div { max-width: 470px; justify-self: end; }
 
-@media (max-width: 860px) {
-  .v3-open { grid-template-columns: 1fr; gap: 26px; padding-bottom: 48px; }
-  .v3-open__art { max-width: 190px; order: -1; }
+@media (min-width: 1500px) {
+  .v3-open { padding-left: max(74px, calc((100vw - 1300px) / 2)); padding-right: max(74px, calc((100vw - 1300px) / 2)); }
+}
+@media (max-width: 950px) and (min-width: 761px) {
+  .v3-open { padding-top: 25px; padding-bottom: 45px; grid-template-columns: 1fr 1.15fr; }
+  .v3-h1 { font-size: 43px; }
 }
 
-/* Il marchio ha tre colori fissi, come deve avere un marchio. Sul fondo scuro
-   pero la forma blu (#12355b su #0d1620) sta a 1,46:1: un terzo del segno
-   sparisce.
+/* Illustrazione a livelli: sole, scuola lontana, genitori in primo piano.
+   I livelli sono assoluti dentro un riquadro 4:3, cosi lo spazio e riservato
+   prima che le immagini arrivino e la pagina non salta. */
+.hero-art { position: relative; width: 100%; max-width: 740px; justify-self: start; margin: 0; aspect-ratio: 4 / 3; isolation: isolate; }
+.hero-art > img { position: absolute; left: 0; height: auto; }
+.hero-art__school { width: 100%; top: -12%; z-index: 0; }
+.hero-art__people { width: 94%; bottom: 0; z-index: 1; }
+.hero-art__sun { position: absolute; z-index: -1; top: 0; right: 10%; width: 75px; color: var(--color-accent); pointer-events: none; }
+.hero-art__sun svg { display: block; width: 100%; height: auto; }
 
-   La soluzione precedente appoggiava il segno su una targa chiara, per non
-   decidere al posto del Comitato quale fosse la versione scura del marchio.
-   La targa pero si legge come un francobollo bianco incollato sulla pagina, ed
-   e stata scartata su indicazione del committente.
+@media (max-width: 950px) and (min-width: 761px) { .hero-art__sun { width: 55px; } }
 
-   Al suo posto si scambia il file: marchio-scuro.svg e identico a marchio.svg
-   salvo la forma blu, che diventa color carta. Salvia e ocra reggono su
-   entrambi i fondi e restano quelli depositati. Resta una scelta di marchio, e
-   va sottoposta al Comitato: se la respinge, si torna qui.
-
-   Scambio via `content` e non SVG in linea: il marchio pesa 9,4 KB e comparirebbe
-   due volte in ogni pagina (testata e BrandArt), sfondando il budget di 15 KB
-   gzip. Cosi il file scuro viene scaricato solo da chi usa il tema scuro. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .v3-mark {
-    content: url("/marchio-scuro.svg");
-  }
+@media (max-width: 760px) {
+  .v3-open { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-top: 18px; padding-bottom: 30px; }
+  .v3-open > div { display: contents; }
+  .v3-h1 { order: 0; font-size: clamp(37px, 9.5vw, 53px); max-width: 560px; margin-bottom: 8px; }
+  .hero-art { order: 1; align-self: center; max-width: 460px; margin: 12px 0 6px; }
+  .hero-art__sun { width: 42px; }
+  .v3-lede { order: 2; margin-top: 6px; font-size: 15px; line-height: 1.6; max-width: 60ch; }
 }
-:root[data-theme="dark"] .v3-mark {
-  content: url("/marchio-scuro.svg");
+
+/* ── movimento ────────────────────────────────────────────────────── */
+
+/* Ogni livello illustrato scorre alla sua profondita. Lo spostamento lo
+   calcola app/Movimento.tsx e arriva qui come variabile: senza JavaScript i
+   livelli restano semplicemente fermi. */
+[data-depth] { transform: translate3d(0, var(--layer-y, 0px), 0) rotate(var(--layer-r, 0deg)); transform-origin: 50% 70%; }
+
+/* Fasce impilate, solo in home. Ogni fascia resta appuntata e la successiva
+   ci sale sopra. --pin-top la appunta per il fondo quando e piu alta dello
+   schermo, cosi nessuna parte resta irraggiungibile. */
+.v3-main--stack > section { position: sticky; top: var(--pin-top, 0px); }
+.v3-main--stack > .v3-open { position: static; z-index: 1; }
+.v3-main--stack > section:nth-child(2) { z-index: 2; }
+.v3-main--stack > section:nth-child(3) { z-index: 3; }
+.v3-main--stack > section:nth-child(4) { z-index: 4; }
+.v3-main--stack > section:nth-child(5) { z-index: 5; }
+.v3-main--stack > section:nth-child(6) { z-index: 6; }
+.v3-main--stack > .v3-band { min-height: 390px; box-shadow: 0 -14px 28px -28px #243e3580; }
+.v3-main--stack + .v3-foot { position: relative; z-index: 7; }
+
+@media (max-width: 760px) {
+  .v3-main--stack > .v3-band { min-height: 0; box-shadow: 0 -10px 24px -24px #243e3560; }
+}
+
+/* Movimento spento dal pulsante o dal sistema: le fasce tornano a scorrere
+   normalmente e i livelli stanno fermi. */
+html[data-motion="off"] { scroll-behavior: auto; }
+html[data-motion="off"] [data-depth] { transform: none !important; }
+html[data-motion="off"] .v3-main--stack > section { position: relative; top: auto; }
+html[data-motion="off"] .v3-main--stack > .v3-band { box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-depth] { transform: none !important; }
+  .v3-main--stack > section { position: relative !important; top: auto !important; }
 }
 
 /* ── fasce ────────────────────────────────────────────────────────── */
 
-.v3-band { padding-top: 56px; padding-bottom: 60px; }
-.v3-band--quiet { background: var(--color-paper-dark); }
-.v3-band--brand { background: var(--color-navy); color: var(--color-white); }
-.v3-band--brand .v3-eyebrow { color: color-mix(in srgb, var(--color-white) 72%, transparent); }
-.v3-band--coral { background: var(--color-coral); color: var(--color-on-coral); }
-.v3-band--coral .v3-eyebrow { color: var(--color-on-coral); }
+.v3-band { position: relative; isolation: isolate; padding: 75px 0; background: var(--color-paper); }
+.v3-band--quiet { background: var(--color-paper-dark); padding: 52px 0; }
+.v3-band--brand { padding: 60px 0; }
+.v3-band--coral { background: var(--color-second); padding: 76px 0; }
 
-/* ── righe ────────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .v3-band { padding: 48px 0; }
+  .v3-band--quiet, .v3-band--brand, .v3-band--coral { padding: 38px 0; }
+}
 
-.v3-rows { border-bottom: 1px solid var(--color-line); }
-.v3-row { display: flex; align-items: baseline; gap: 16px; padding: 18px 0; border-top: 1px solid var(--color-line); }
-.v3-row__title { font-family: var(--font-display); font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; }
-.v3-row__kind { margin-left: auto; font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); white-space: nowrap; }
+/* ── appuntamenti in home ─────────────────────────────────────────── */
+
+/* Due colonne: a sinistra titolo e agenda disegnata, a destra le date. */
+.v3-agenda { display: grid; grid-template-columns: 1fr 1fr; gap: 0 80px; align-items: center; }
+.v3-agenda > .v3-eyebrow, .v3-agenda > .agenda-title { grid-column: 1; }
+.v3-agenda > .v3-rhythm, .v3-agenda > .v3-events { grid-column: 2; grid-row: 1 / 3; }
+.agenda-title h2 { max-width: 410px; }
+.agenda-art { position: relative; width: 250px; max-width: 100%; margin: 20px 0 -5px 20px; }
+.agenda-art img { display: block; height: auto; }
+.agenda-art__pencil { position: absolute; width: 155px; right: -30px; bottom: 10px; }
+
+/* Senza date, la nota sulle convocazioni diventa un biglietto appuntato e
+   occupa la colonna destra. Quando le date arrivano da Notion, al suo posto
+   ci sono le righe degli appuntamenti. */
+@media (min-width: 761px) {
+  .v3-agenda > .v3-rhythm { position: relative; max-width: none; margin: 0; padding: 34px 38px 32px; border: 2px solid var(--color-ink); border-radius: 18px 26px 20px 24px; background: var(--color-paper); color: var(--color-ink); font-size: 17px; line-height: 1.8; transform: rotate(-0.6deg); box-shadow: 8px 8px 0 var(--color-accent); }
+  .v3-agenda > .v3-rhythm::before { content: ""; position: absolute; top: -13px; left: 42px; width: 74px; height: 24px; background: var(--color-highlight); opacity: 0.85; transform: rotate(-4deg); border-radius: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .v3-agenda > .v3-rhythm { transform: none; } }
+
+@media (max-width: 950px) { .v3-agenda { column-gap: 40px; } }
+@media (max-width: 760px) {
+  .v3-agenda { display: block; }
+  .agenda-title { display: flex; align-items: center; gap: 12px; }
+  .agenda-title h2 { flex: 1; font-size: 30px; }
+  .agenda-art { flex: 0 0 115px; margin: 10px 0; }
+  .agenda-art__pencil { width: 75px; right: -8px; bottom: -2px; }
+  .v3-agenda > .v3-rhythm, .v3-agenda > .v3-events { margin-top: 25px; }
+}
 
 /* ── appuntamenti ─────────────────────────────────────────────────── */
 
@@ -145,57 +224,52 @@
 .v3-event__mon { margin-top: 6px; }
 .v3-event__day { display: block; font-family: var(--font-display); font-size: 2.9rem; font-weight: 800; letter-spacing: -0.05em; line-height: 0.85; }
 
-.v3-event__title { font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.v3-event__title { font-family: var(--font-display); font-size: 1.375rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
 .v3-event__where { display: block; margin-top: 6px; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 400; color: var(--color-muted); }
-.v3-event__go { align-self: center; font-size: 0.9375rem; color: var(--color-navy); white-space: nowrap; }
+.v3-event__go { align-self: center; font-size: 0.9375rem; font-weight: 700; border-bottom: 2px solid currentColor; white-space: nowrap; }
 
 /* Annullato: barrato piu la parola. Il colore da solo non porta mai
    un'informazione (WCAG 1.4.1). */
 .v3-event--off .v3-event__day, .v3-event--off .v3-event__mon { color: var(--color-muted); text-decoration: line-through; }
 .v3-event--off .v3-event__title { color: var(--color-muted); }
-.v3-event__off { display: block; margin-bottom: 2px; font-family: var(--font-body); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-coral-text); }
+.v3-event__off { display: block; margin-bottom: 2px; font-family: var(--font-body); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }
 
-/* Provenienza e istituto: etichetta di testo, non pastiglia colorata. Tre
-   badge a colori vorrebbero dire tre colori in piu e significato affidato
-   alla sola tinta. */
-.v3-tag { display: inline-block; margin-top: 10px; margin-right: 6px; padding: 1px 7px; border: 1px solid var(--color-line-strong); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-muted); }
+/* Provenienza e istituto: etichetta di testo, non pastiglia colorata. */
+.v3-tag { display: inline-block; margin-top: 10px; margin-right: 6px; padding: 1px 7px; border: 1px solid var(--color-line-strong); border-radius: 4px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-muted); }
 
 /* Quando non ci sono date, questa riga prende il posto dell'elenco. Mai
    "nessun appuntamento": dice come funziona la convocazione, che e vero
    sempre. */
-.v3-rhythm { margin: 0; padding-top: 22px; border-top: 1px solid var(--color-line); font-size: 0.9375rem; color: var(--color-muted); max-width: 54ch; }
+.v3-rhythm { margin: 0; padding-top: 22px; border-top: 1px solid var(--color-line); font-size: 16px; color: var(--color-ink); max-width: 58ch; }
 
 @media (max-width: 620px) {
   .v3-event { grid-template-columns: 76px minmax(0, 1fr); gap: 18px; }
-  .v3-event__go { grid-column: 2; align-self: start; }
+  .v3-event__go { grid-column: 2; align-self: start; justify-self: start; }
   .v3-event__day { font-size: 2.3rem; }
 }
 
 /* ── aggiornamenti ────────────────────────────────────────────────── */
 
-/* Stesse righe con filetto degli appuntamenti, non card: la home ha gia due
-   griglie e una terza forma la farebbe sembrare un portale. La data sta a
-   destra e non a sinistra come nell'agenda, perche qui non si scorre per
-   data: si scorre per titolo, e la data serve solo a capire quanto e
-   recente. */
+/* Stesse righe con filetto degli appuntamenti. La data sta a destra: qui si
+   scorre per titolo, e la data serve solo a capire quanto e recente. */
 .v3-updates { border-bottom: 1px solid var(--color-line); margin-top: 34px; }
 .v3-update { display: flex; align-items: baseline; gap: 24px; padding: 20px 0; border-top: 1px solid var(--color-line); }
 .v3-update__main { min-width: 0; }
-.v3-update__title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin: 0; }
+.v3-update__title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.25; margin: 0; }
 .v3-update__summary { margin: 6px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--color-muted); max-width: 62ch; }
 .v3-update__when { margin-left: auto; font-size: 0.8125rem; letter-spacing: 0.06em; color: var(--color-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* Urgente: parola, mai il solo colore (WCAG 1.4.1). */
-.v3-update__flag { display: block; margin-bottom: 3px; font-family: var(--font-body); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-coral-text); }
+.v3-update__flag { display: block; margin-bottom: 3px; font-family: var(--font-body); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }
 
 .v3-update__meta { margin: 22px 0 0; font-size: 0.9375rem; color: var(--color-muted); }
 .v3-update__body { margin-top: 34px; }
 .v3-update__body ul, .v3-update__body ol { margin: 0 0 14px; padding-left: 22px; }
 .v3-update__body li { margin-bottom: 6px; }
-.v3-update__body blockquote { margin: 0 0 14px; padding-left: 18px; border-left: 3px solid var(--color-line-strong); color: var(--color-muted); }
+.v3-update__body blockquote { margin: 0 0 14px; padding-left: 18px; border-left: 3px solid var(--color-accent); color: var(--color-muted); }
 .v3-update__body blockquote cite { display: block; margin-top: 6px; font-size: 0.875rem; font-style: normal; }
 .v3-update__body a { text-decoration: underline; text-underline-offset: 3px; }
-.v3-update__image { display: block; max-width: 100%; height: auto; margin: 0 0 14px; }
+.v3-update__image { display: block; max-width: 100%; height: auto; margin: 0 0 14px; border-radius: var(--radius-card); }
 
 @media (max-width: 620px) {
   .v3-update { flex-direction: column; gap: 8px; }
@@ -206,73 +280,86 @@
 
 /* auto-fit e non due colonne fisse: con una porta sola occupa da se tutta la
    larghezza, senza riquadri in attesa e senza cambiare il CSS. */
-.v3-doors { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); background: color-mix(in srgb, var(--color-white) 28%, transparent); margin-top: 34px; border-radius: var(--radius-card); overflow: hidden; }
-.v3-door { background: var(--color-navy); padding: 30px 28px 32px; }
-.v3-door h3 { margin: 0 0 10px; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; }
-.v3-door p { margin: 0 0 20px; font-size: 0.9375rem; line-height: 1.5; color: color-mix(in srgb, var(--color-white) 84%, transparent); max-width: 36ch; }
-.v3-door small { display: block; margin-top: 14px; font-size: 0.8125rem; color: color-mix(in srgb, var(--color-white) 66%, transparent); }
+.v3-doors { display: grid; gap: 44px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 38px; }
+.v3-door { position: relative; min-width: 0; padding-top: 26px; border-top: 1px solid var(--color-line); }
+.v3-door h3 { margin: 0 0 15px; font-family: var(--font-display); font-size: 25px; font-weight: 750; letter-spacing: -0.035em; line-height: 1.2; }
+.v3-door p { margin: 0 0 20px; font-size: 16px; line-height: 1.7; max-width: 45ch; }
+.v3-door small { display: block; margin-top: 18px; font-size: 14px; line-height: 1.6; color: var(--color-muted); max-width: 47ch; }
 
 /* L'indirizzo si spezza invece di sfondare la colonna: e lungo, e su un
    telefono stretto non ci sta in una riga. */
 .v3-door__mail, .v3-foot__mail { overflow-wrap: anywhere; }
-.v3-door__mail { color: var(--color-white); font-weight: 500; }
+.v3-door__mail { color: var(--color-ink); font-weight: 500; }
 
+@media (max-width: 760px) { .v3-doors { gap: 30px; margin-top: 24px; } }
+
+/* Il pulsante ha un'ombra piena sotto, come un tasto: si abbassa quando lo
+   premi. */
 .v3-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 12px 22px;
-  background: var(--color-ochre);
-  color: var(--color-on-ochre);
+  min-height: 48px;
+  padding: 11px 23px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-weight: 700;
-  font-size: 0.9375rem;
+  font-size: 14px;
+  border: 1.5px solid var(--color-ink);
   border-radius: var(--radius-control);
-  transition: filter var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  box-shadow: 0 2px 0 var(--color-ink);
+  transition: transform 0.14s, box-shadow 0.14s;
 }
-.v3-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
-.v3-cta:active { transform: translateY(1px); filter: brightness(0.96); }
-.v3-cta--outline {
-  background: transparent;
-  color: var(--color-white);
-  border: 1px solid color-mix(in srgb, var(--color-white) 55%, transparent);
+.v3-cta:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--color-ink); }
+.v3-cta:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--color-ink); }
+.v3-cta:focus-visible { outline-color: var(--color-ink); }
+.v3-cta--outline { background: var(--color-white); color: var(--color-ink); }
+
+/* ── fascia del Comitato ──────────────────────────────────────────── */
+
+.v3-band--coral .v3-wide { display: grid; grid-template-columns: 1fr 1fr; column-gap: 80px; }
+.v3-band--coral .v3-eyebrow { grid-column: 1 / -1; }
+.v3-band--coral h2 { grid-column: 1; grid-row: 2 / 4; max-width: 400px; }
+.v3-band--coral p:not(.v3-eyebrow), .v3-band--coral .v3-link { grid-column: 2; }
+.v3-band--coral p:not(.v3-eyebrow) { margin: 0 0 26px; max-width: 57ch; }
+
+.v3-link { justify-self: start; font-weight: 700; border-bottom: 2px solid var(--color-ink); padding-bottom: 3px; }
+
+@media (max-width: 950px) { .v3-band--coral .v3-wide { column-gap: 40px; } }
+@media (max-width: 760px) { .v3-band--coral .v3-wide { display: block; } }
+
+/* ── documenti ────────────────────────────────────────────────────── */
+
+.documents-heading { display: flex; justify-content: space-between; align-items: center; gap: 45px; }
+.documents-heading h2 { max-width: 620px; }
+.documents-art { position: relative; flex: 0 0 210px; height: 190px; margin: -30px 35px 0 0; }
+.documents-art img { position: absolute; left: 0; height: auto; }
+.documents-art__sheet { width: 210px; top: 0; }
+.documents-art__folder { width: 220px; bottom: -5px; }
+
+@media (max-width: 950px) { .documents-art { margin-right: 0; } }
+@media (max-width: 760px) {
+  .documents-heading { gap: 12px; align-items: flex-start; }
+  .documents-heading h2 { font-size: 30px; max-width: 420px; }
+  .documents-art { flex-basis: 96px; height: 116px; margin: 0; }
+  .documents-art__sheet { width: 96px; }
+  .documents-art__folder { width: 103px; bottom: 0; }
 }
-.v3-cta--outline:hover {
-  background: color-mix(in srgb, var(--color-white) 12%, transparent);
-  border-color: var(--color-white);
-  filter: none;
-}
 
-/* ── fascia corallo ───────────────────────────────────────────────── */
+/* ── righe ────────────────────────────────────────────────────────── */
 
-.v3-band--coral p { margin: 0 0 26px; max-width: 52ch; font-size: 1.125rem; line-height: 1.5; }
-.v3-band--coral .v3-link { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
-
-/* ── pagine interne ───────────────────────────────────────────────── */
-
-.v3-page { padding-top: 28px; padding-bottom: 72px; }
-.v3-cols { display: grid; gap: 44px; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); align-items: start; margin-top: 44px; }
-.v3-aside { border-top: 3px solid var(--color-navy); padding-top: 18px; }
-.v3-aside h4 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; }
-.v3-aside p { margin: 0 0 18px; font-size: 0.9375rem; color: var(--color-muted); }
-
-@media (max-width: 860px) { .v3-cols { grid-template-columns: 1fr; gap: 32px; } }
-
-.v3-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
-.v3-steps li { position: relative; padding-left: 44px; margin-bottom: 14px; counter-increment: step; }
-.v3-steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--color-coral-text); font-variant-numeric: tabular-nums; }
-
-/* Il testo integrale non sta dietro un clic: nascondere le regole e un altro
-   modo di dire che non contano. */
-.v3-full { margin-top: 48px; border-top: 3px solid var(--color-line-strong); padding-top: 26px; }
-.v3-full h3 { font-size: 1.1875rem; }
-.v3-full .v3-prose { font-size: 0.9375rem; }
+.v3-rows { margin-top: 32px; }
+.v3-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 4px; border-top: 1px solid var(--color-line); transition: padding 0.18s, background-color 0.18s; }
+.v3-row:last-child { border-bottom: 1px solid var(--color-line); }
+.v3-row:hover { padding-left: 14px; background: var(--color-paper-dark); }
+.v3-row__title { font-family: var(--font-display); font-size: 20px; font-weight: 650; line-height: 1.3; letter-spacing: -0.02em; }
+.v3-row__kind { margin-left: auto; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); white-space: nowrap; }
 
 /* Un allegato che e un'immagine si vede, non si scarica al buio. L'anteprima
    sta dentro la riga: niente griglia nuova, niente forma nuova nella pagina.
    Le misure arrivano dal nome del file, quindi lo spazio e riservato prima
    che l'immagine arrivi e la riga non salta. */
-.v3-row--file { align-items: center; gap: 14px; }
+.v3-row--file { gap: 14px; }
 .v3-row__thumb {
   flex: none;
   width: 72px;
@@ -280,25 +367,69 @@
   max-height: 72px;
   object-fit: cover;
   border: 1px solid var(--color-line);
+  border-radius: 4px;
 }
 
+@media (max-width: 760px) {
+  .v3-row { gap: 16px; padding: 20px 0; }
+  .v3-row__title { font-size: 18px; }
+}
 @media (max-width: 620px) {
   .v3-row__thumb { width: 56px; max-height: 56px; }
 }
 
+/* ── pagine interne ───────────────────────────────────────────────── */
+
+.v3-page { padding-top: 28px; padding-bottom: 72px; }
+.v3-page > .v3-h1 { max-width: 16ch; }
+/* Un'introduzione seguita da una fascia non ha bisogno del suo margine pieno:
+   lo spazio lo da gia la fascia. */
+.v3-page:has(+ .v3-band) { padding-bottom: 36px; }
+.v3-cols { display: grid; gap: 44px; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); align-items: start; margin-top: 44px; }
+.v3-aside { border-top: 3px solid var(--color-ink); padding-top: 18px; }
+.v3-aside h4 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; }
+.v3-aside p { margin: 0 0 18px; font-size: 0.9375rem; color: var(--color-muted); }
+
+@media (max-width: 860px) { .v3-cols { grid-template-columns: 1fr; gap: 32px; } }
+
+.v3-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.v3-steps li { position: relative; padding-left: 44px; margin-bottom: 14px; counter-increment: step; }
+.v3-steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--color-accent-text); font-variant-numeric: tabular-nums; }
+
+/* Il testo integrale non sta dietro un clic: nascondere le regole e un altro
+   modo di dire che non contano. */
+.v3-full { margin-top: 48px; border-top: 3px solid var(--color-line-strong); padding-top: 26px; }
+.v3-full h3 { font-size: 1.1875rem; }
+.v3-full .v3-prose { font-size: 0.9375rem; }
+
 /* ── piede ────────────────────────────────────────────────────────── */
 
-.v3-foot { background: var(--color-navy-deep); color: var(--color-white); padding-top: 40px; padding-bottom: 44px; font-size: 0.9375rem; }
-.v3-foot__rows { display: flex; flex-wrap: wrap; gap: 22px 48px; }
-.v3-foot p { margin: 0; color: color-mix(in srgb, var(--color-white) 74%, transparent); max-width: 40ch; }
+.v3-foot { background: var(--color-ink); color: var(--color-paper); padding-top: 38px; padding-bottom: 38px; font-size: 13px; line-height: 1.8; }
+.v3-foot__sign { margin-bottom: 25px; }
+.v3-foot__mark { display: block; width: 56px; height: 56px; content: url("/logo-scuro.svg"); }
+.v3-foot__rows { display: flex; justify-content: space-between; gap: 22px 50px; }
+.v3-foot p { margin: 0; max-width: 46ch; }
 .v3-foot a { text-decoration: underline; text-underline-offset: 3px; }
+.v3-foot a:focus-visible { outline-color: var(--color-paper); }
+
+/* Nel tema scuro il piede e chiaro: torna il logo con il contorno scuro. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .v3-foot__mark { content: url("/logo.svg"); }
+}
+:root[data-theme="dark"] .v3-foot__mark { content: url("/logo.svg"); }
+
+@media (max-width: 760px) {
+  .v3-foot__rows { display: block; }
+  .v3-foot__rows > div { margin-top: 22px; }
+}
 
 /* ── 404 ──────────────────────────────────────────────────────────── */
 
 .v3-404 { padding-top: 60px; padding-bottom: 96px; }
 .v3-404__links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; font-size: 1.0625rem; }
-.v3-404__links a { border-bottom: 2px solid var(--color-line-strong); padding-bottom: 2px; }
+.v3-404__links a { border-bottom: 2px solid var(--color-ink); padding-bottom: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
 }

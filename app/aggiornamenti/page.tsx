@@ -16,7 +16,6 @@ export default async function Updates() {
   return (
     <SiteFrame>
       <div className="v3-page v3-pad v3-wide">
-        <p className="v3-eyebrow">Aggiornamenti</p>
         <h1 className="v3-h1">Aggiornamenti</h1>
         <p className="v3-lede">
           Quello che il Comitato ha comunicato alle famiglie. L&apos;archivio

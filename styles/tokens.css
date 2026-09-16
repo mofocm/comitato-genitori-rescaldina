@@ -1,29 +1,38 @@
 :root {
-  /* Non usare --color-coral per il testo: su carta non raggiunge AA.
-     Per il testo usare --color-coral-text. */
-  --color-navy: #12355b;
-  --color-navy-deep: #0b2340;
-  --color-paper: #f7f4ee;
-  --color-paper-dark: #ebe6dc;
-  --color-white: #fffdf9;
-  --color-ink: #14283e;
-  --color-muted: #5d6873;
-  --color-sage: #75a481;
-  --color-ochre: #d9a01d;
-  --color-coral: #dc6b52;
-  --color-coral-text: #b4442b;
-  --color-line: rgba(18, 53, 91, 0.18);
-  --color-line-strong: rgba(18, 53, 91, 0.42);
+  /* Direzione A, decisa il 16 settembre 2026: carta calda, verde bosco per il
+     testo, arancio per gli accenti. Sostituisce la palette blu/corallo del
+     marchio a tre forme.
 
-  /* La fascia corallo e una superficie di marca: non cambia col tema, quindi
-     il testo che ci sta sopra e un valore fisso e non una variabile di tema.
-     Con --color-navy-deep, che in scuro si schiarisce, scenderebbe a 4,28:1. */
-  --color-on-coral: #0b2340;
-  /* Stessa ragione per il pulsante ocra. */
-  --color-on-ochre: #221a05;
+     Non usare --color-accent per il testo: su carta non raggiunge AA.
+     Per il testo usare --color-accent-text (5,69:1 su carta).
 
-  --radius-control: 5px;
-  --radius-card: 8px;
+     I nomi --color-navy e --color-coral restano come alias: base.css e i
+     componenti UI li usano ancora, e rinominarli tutti insieme e un lavoro
+     separato dal cambio di colori. */
+  --color-paper: #fff8e9;
+  --color-paper-dark: #ffe8a5;
+  --color-second: #dceccc;
+  --color-white: #fffef8;
+  --color-ink: #243e35;
+  --color-muted: #536557;
+  --color-accent: #ff925c;
+  --color-accent-text: #a8431f;
+  --color-highlight: #ffcb7d;
+  --color-line: #cbd3bc;
+  --color-line-strong: #7d8c78;
+
+  /* Il testo sui pulsanti arancio non segue il tema: in scuro l'arancio
+     resta chiaro, e il testo chiaro del tema ci scenderebbe sotto soglia. */
+  --color-on-accent: #243e35;
+
+  --color-navy: var(--color-ink);
+  --color-navy-deep: var(--color-ink);
+  --color-coral: var(--color-accent);
+  --color-coral-text: var(--color-accent-text);
+  --color-on-coral: var(--color-on-accent);
+
+  --radius-control: 6px;
+  --radius-card: 9px;
   --space-page: max(32px, calc((100% - 1320px) / 2));
   --duration-fast: 160ms;
   --duration-base: 220ms;
@@ -42,44 +51,50 @@
   --white: var(--color-white);
   --ink: var(--color-ink);
   --muted: var(--color-muted);
-  --sage: var(--color-sage);
-  --ochre: var(--color-ochre);
   --coral: var(--color-coral);
   --coral-text: var(--color-coral-text);
   --line: var(--color-line);
+
+  color-scheme: light;
 }
 
-/* Il tema scuro e progettato, non ottenuto invertendo: navy diventa una
-   superficie e non piu un colore di testo, e il corallo resta identico perche
-   e una fascia di marca. Contrasti verificati con la formula WCAG 2.1, minimo
-   4,72:1 su entrambi i temi.
+/* Il tema scuro e progettato, non ottenuto invertendo: la carta diventa un
+   verde ardesia e l'arancio si smorza, perche a piena saturazione su fondo
+   scuro abbaglia. Contrasti verificati con la formula WCAG 2.1: testo
+   secondario 6,97:1 sulla fascia gialla scura, accento testuale 5,8:1.
 
    La regola sta sotto @media e insieme a :root[data-theme], cosi vale sia per
    chi non ha espresso una scelta sia per chi ha impostato il tema a mano. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-navy: #1b3a5e;
-    --color-navy-deep: #132b47;
-    --color-paper: #0d1620;
-    --color-paper-dark: #131f2c;
-    --color-white: #f2f6fb;
-    --color-ink: #e6edf5;
-    --color-muted: #94a3b3;
-    --color-coral-text: #ff9d85;
-    --color-line: rgba(168, 198, 232, 0.2);
-    --color-line-strong: rgba(168, 198, 232, 0.42);
+    --color-paper: #1d2b31;
+    --color-paper-dark: #354347;
+    --color-second: #344947;
+    --color-white: #25383d;
+    --color-ink: #f4f0df;
+    --color-muted: #ccd7d5;
+    --color-accent: #df9570;
+    --color-accent-text: #ffb08f;
+    --color-highlight: #b85a32;
+    --color-line: #647778;
+    --color-line-strong: #8a9c9c;
+    --color-on-accent: #1d2b31;
+    color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --color-navy: #1b3a5e;
-  --color-navy-deep: #132b47;
-  --color-paper: #0d1620;
-  --color-paper-dark: #131f2c;
-  --color-white: #f2f6fb;
-  --color-ink: #e6edf5;
-  --color-muted: #94a3b3;
-  --color-coral-text: #ff9d85;
-  --color-line: rgba(168, 198, 232, 0.2);
-  --color-line-strong: rgba(168, 198, 232, 0.42);
+  --color-paper: #1d2b31;
+  --color-paper-dark: #354347;
+  --color-second: #344947;
+  --color-white: #25383d;
+  --color-ink: #f4f0df;
+  --color-muted: #ccd7d5;
+  --color-accent: #df9570;
+  --color-accent-text: #ffb08f;
+  --color-highlight: #b85a32;
+  --color-line: #647778;
+  --color-line-strong: #8a9c9c;
+  --color-on-accent: #1d2b31;
+  color-scheme: dark;
 }

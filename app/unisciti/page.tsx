@@ -14,10 +14,10 @@ export default function Join() {
     <SiteFrame current="join">
       <div className="v3-page v3-pad v3-wide">
         <p className="v3-eyebrow">Unisciti</p>
-        <h1 className="v3-h1">Due modi per partecipare. Scegli quello più comodo per te.</h1>
+        <h1 className="v3-h1">Due strade per starci dentro. Vanno bene entrambe.</h1>
         <p className="v3-lede">
-          Puoi entrare nella community WhatsApp oppure scriverci via mail:
-          scegli liberamente il canale che preferisci.
+          Puoi seguire il Comitato nella Community WhatsApp oppure scrivere una
+          mail. Non c&apos;è una strada principale e una di riserva.
         </p>
       </div>
 

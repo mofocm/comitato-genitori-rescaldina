@@ -35,7 +35,7 @@ export default function CommunityRules() {
             {"Il gruppo "}<strong>{"Annunci"}</strong>{" \u00e8 per le comunicazioni del Comitato: lo leggono tutti, ci scrivono il Presidente e i due Coordinatori. Per parlare c\u2019\u00e8 il gruppo "}<strong>{"Famiglie"}</strong>{" della tua scuola."}
           </p>
           <p>
-            {"Scrivi pure quando qualcosa non va, "}<strong>{"ma senza fare nomi."}</strong>{" \u00abLe uscite sono disorganizzate\u00bb \u00e8 una segnalazione che possiamo portare avanti. \u00abLa maestra X ha detto Y\u00bb no, e mette tutti in difficolt\u00e0 \u2014 te compreso."}
+            {"Scrivi pure quando qualcosa non va, "}<strong>{"ma senza fare nomi."}</strong>{" \u00abLe uscite sono disorganizzate\u00bb \u00e8 una segnalazione che possiamo portare avanti. \u00abLa maestra X ha detto Y\u00bb no, e mette tutti in difficolt\u00e0, te compreso."}
           </p>
           <p>
             {"Niente foto o informazioni che rendano riconoscibili bambini, famiglie o personale della scuola. Niente propaganda politica, sindacale o religiosa, niente pubblicit\u00e0 e niente catene: parlare di una decisione del Comune o di un\u2019iniziativa della parrocchia si pu\u00f2, farne campagna no."}

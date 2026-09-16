@@ -44,8 +44,9 @@ test("il tema scuro e definito per entrambi i modi", async () => {
   // ...e chi lo imposta a mano deve poter vincere sul sistema.
   // Il minificatore toglie le virgolette dagli attributi.
   assert.match(css, /\[data-theme=["']?dark["']?\]/);
-  // Il testo sulla fascia corallo non segue il tema: in scuro farebbe 4,28:1.
-  assert.match(css, /--color-on-coral/);
+  // Il testo sui pulsanti arancio non segue il tema: in scuro l'arancio resta
+  // chiaro, e il testo chiaro del tema ci scenderebbe sotto soglia.
+  assert.match(css, /--color-on-accent/);
 });
 
 test("ogni voce di menu è fra le rotte esportate", async () => {
@@ -64,23 +65,38 @@ test("ogni voce di menu è fra le rotte esportate", async () => {
   }
 });
 
-test("il marchio in home e quello vero, non i cerchi segnaposto", async () => {
+test("la home apre con l'illustrazione a livelli, a misure dichiarate", async () => {
   const { readFile } = await import("node:fs/promises");
-  const brand = await readFile(new URL("../components/site/BrandArt.tsx", import.meta.url), "utf8");
+  const art = await readFile(new URL("../components/site/HeroArt.tsx", import.meta.url), "utf8");
 
-  // Il marchio ha tre forme, e sono le stesse che i cerchi imitavano.
-  assert.match(brand, /marchio\.svg/);
-  assert.doesNotMatch(brand, /<circle/);
+  // Le due scene sono i livelli che scorrono: senza misure la pagina salta
+  // quando arrivano.
+  assert.match(art, /scena-scuola\.webp/);
+  assert.match(art, /scena-genitori\.webp/);
+  assert.equal((art.match(/width=\{\d+\}/g) ?? []).length, 2);
+  // Un edificio che si inclina sembra storto.
+  assert.match(art, /data-sway="0"/);
 });
 
-test("il marchio resta leggibile anche sul fondo scuro", async () => {
+test("il logo resta leggibile anche sul fondo scuro", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles/site.css", import.meta.url), "utf8");
 
-  // La forma blu del marchio su carta scura sta a 1,46:1: senza una targa
-  // chiara sparisce un terzo del segno. I colori del marchio non si toccano.
-  assert.match(css, /\.v3-mark/);
-  assert.match(css, /data-theme="dark"\]\s*\.v3-mark/);
+  // Il contorno verde scuro sparisce sul fondo scuro: in testata passa alla
+  // variante con il contorno color carta, nel piede (che in scuro e chiaro)
+  // al contrario.
+  assert.match(css, /data-theme="dark"\]\s*\.v3-head__mark\s*\{\s*content:\s*url\("\/logo-scuro\.svg"\)/);
+  assert.match(css, /data-theme="dark"\]\s*\.v3-foot__mark\s*\{\s*content:\s*url\("\/logo\.svg"\)/);
+  assert.match(css, /prefers-color-scheme:\s*dark\)\s*\{\s*:root:not\(\[data-theme="light"\]\)\s*\.v3-head__mark/);
+});
+
+test("il movimento si spegne da solo con la preferenza di sistema", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles/site.css", import.meta.url), "utf8");
+
+  // Chi ha chiesto meno movimento non deve trovare fasce appuntate ne livelli
+  // che scorrono, anche prima che il JavaScript arrivi.
+  assert.match(css, /prefers-reduced-motion:\s*reduce\)\s*\{\s*\[data-depth\]\s*\{\s*transform:\s*none !important;\s*\}\s*\.v3-main--stack > section\s*\{\s*position:\s*relative !important/);
 });
 
 test("il tema si puo scegliere, non solo subire", async () => {

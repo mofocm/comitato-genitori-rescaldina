@@ -1,6 +1,6 @@
 # Memoria del progetto - Comitato Genitori Rescaldina
 
-Ultimo aggiornamento: 20 agosto 2026 (regolamenti approvati, PDF e privacy pubblicati, dominio IONOS attivo, revisione tecnica del sito pubblico recepita)
+Ultimo aggiornamento: 16 settembre 2026 (redesign «direzione A» e logo a due tetti sul ramo `redesign/direzione-a`, non ancora pubblicati)
 
 Questa è la memoria persistente e canonica del progetto. Va letta prima di apportare modifiche e aggiornata quando una decisione viene approvata, quando cambia lo stato del sito o quando viene risolto uno dei punti aperti.
 
@@ -151,6 +151,20 @@ Aggiornata il 19 agosto 2026 sul branch `contenuti-e-accessibilita`, non ancora 
 Le navigazioni desktop e mobile devono restare identiche: una divergenza fra le due ha già prodotto sezioni irraggiungibili. Dal 19 agosto 2026 le voci vivono in un solo array `navLinks` in `site/app/page.tsx`, e quella mobile vi aggiunge solo «Partecipa»: la divergenza non è più possibile per costruzione.
 
 `#comitati` (la fascia con lo schema dei tre comitati) è raggiungibile dall'accesso rapido «Capire come funziona». «Chi siamo» in navigazione resta su `#chi-siamo`: sono due destinazioni diverse e volute.
+
+### Direzione A e logo a due tetti (16 settembre 2026)
+
+Decisione di Carlo Marangi, sul ramo `redesign/direzione-a`. **Prevale** sulle sezioni «Identità visiva», «Logo» e sui vincoli visivi più sotto dove sono in contrasto; quelle restano come storia delle scelte precedenti.
+
+- **Stile**: carta calda `#fff8e9`, verde bosco `#243e35` per il testo, arancio `#ff925c` per gli accenti (testo arancio solo `#a8431f`), fascia gialla `#ffe8a5`, fascia verde `#dceccc`. Tema scuro ardesia `#1d2b31`. Token in `styles/tokens.css`; i vecchi nomi `--color-navy`/`--color-coral` restano come alias.
+- **Home**: illustrazione a livelli (`components/site/HeroArt.tsx`, immagini in `public/illustrazioni/`), fasce che si impilano scorrendo, agenda e documenti disegnati. Il movimento sta in `app/Movimento.tsx`, secondo componente client dopo menu e tema, con pulsante per spegnerlo; si spegne da solo con `prefers-reduced-motion`. Solo la home: `SiteFrame stacked`.
+- **Senza date**, la nota sulle convocazioni in home è un biglietto nella colonna destra; con le date da Notion al suo posto ci sono le righe.
+- **Logo**: `public/logo.svg` e `logo-scuro.svg` (due tetti, due istituti affiancati, 488 B), sorgenti in `brand/loghi/due-tetti/`. Favicon SVG e ICO rigenerati dal nuovo logo. **Il marchio a tre forme resta conservato** in `brand/loghi/` e in `public/marchio*.svg`, non si cancella.
+- **Titolo home**: «Siamo i genitori delle scuole di Rescaldina», non «delle due scuole»: gli istituti sono due, i plessi di più. Stessa correzione nelle pagine interne («Due istituti, un tavolo comune»).
+- Testi ripristinati per decisione del prototipo (D3): «Due strade per starci dentro. Vanno bene entrambe.»
+- Notion non cambia: Agenda e Comunicazioni restano la fonte, la sezione Aggiornamenti in home resta condizionale.
+- Budget misurato: CSS 6,8 KB gzip, JavaScript 114 KB gzip (+2,6 KB per il movimento).
+- **Da fare**: `anteprima-social.png` mostra ancora il marchio vecchio; prova su telefono reale; pubblicazione.
 
 ### Identità visiva
 
@@ -351,3 +365,4 @@ Non rientra negli obblighi della normativa italiana sull'accessibilità: non è 
 - 20 agosto 2026: aggiunta l'esportazione statica riproducibile con `npm run build:static`; pubblicato il sito su IONOS Hosting Plus in `/public/static`; associati dominio principale e `www`; configurati i reindirizzamenti a HTTPS e al dominio canonico.
 - 20 agosto 2026: verifiche reali concluse su mobile e desktop. Lint pulito, 12 test su 12, nessun errore browser, Lighthouse mobile 87/100/100/100 e controlli HTTP positivi per home, privacy, robots, sitemap e PDF.
 - 20 agosto 2026: revisione critica del sito pubblicato. Recepiti compressione degli asset, cache con `immutable` limitato ai file con hash, pagina 404 propria, HSTS senza preload, `/privacy/` con barra finale e rimozione dei residui dello starter e degli artefatti di build. Restano volutamente fermi: architettura RSC, riproducibilità della build, PDF del regolamento di istituto e formulazione del titolare privacy.
+- 16 settembre 2026: redesign «direzione A» portato dal prototipo (`../prototipo-a-evoluto/`) sul ramo `redesign/direzione-a`: nuova palette, home illustrata con movimento disattivabile, logo a due tetti con favicon, revisione dei testi interni (istituti invece di scuole, niente verbali promessi in Documenti). Lint pulito, 163 test su 163, verificato a 1440 e 390 px in chiaro e scuro, nessun comando coperto con Tab.

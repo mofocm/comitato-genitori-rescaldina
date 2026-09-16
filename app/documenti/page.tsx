@@ -4,7 +4,7 @@ import { SiteFrame } from "../../components/layout/SiteFrame.tsx";
 
 export const metadata: Metadata = {
   title: "Documenti | Comitato Genitori Rescaldina",
-  description: "Regolamenti, verbali e regole della Community del Comitato Genitori Rescaldina.",
+  description: "Regolamenti e regole della Community del Comitato Genitori Rescaldina.",
   alternates: { canonical: "/documenti/" },
 };
 
@@ -31,8 +31,8 @@ export default function Documents() {
       <div className="v3-page v3-pad v3-wide">
         <h1 className="v3-h1">Documenti</h1>
         <p className="v3-lede">
-          I regolamenti, i verbali delle riunioni e le regole della Community. Le
-          cose che in una chat si perdono, e che qui restano.
+          I regolamenti e le regole della Community: le cose che in una chat si
+          perdono, e che qui restano.
         </p>
 
         <div className="v3-rows" style={{ marginTop: 40 }}>

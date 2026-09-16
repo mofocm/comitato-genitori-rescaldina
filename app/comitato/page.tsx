@@ -18,7 +18,7 @@ export default function Committee() {
     <SiteFrame current="committee">
       <div className="v3-page v3-pad v3-wide">
         <p className="v3-eyebrow">Il Comitato</p>
-        <h1 className="v3-h1">Due scuole, un tavolo comune.</h1>
+        <h1 className="v3-h1">Due istituti, un tavolo comune.</h1>
         <p className="v3-lede">
           Nell&apos;I.C. Dante Alighieri e nell&apos;I.C. Manzoni c&apos;è un
           Comitato Genitori per ciascuno. Il Comitato Genitori Rescaldina è il
@@ -45,7 +45,7 @@ export default function Committee() {
             <h3 className="v3-h3">Al tavolo comune siedono in dodici</h3>
             <p>
               Il Comitato Genitori Rescaldina è composto dai due Coordinatori di
-              istituto e da cinque collaboratori per ciascuna scuola: dodici
+              istituto e da cinque collaboratori per ciascun istituto: dodici
               persone, che discutono e votano.
             </p>
             <p>
@@ -57,7 +57,7 @@ export default function Committee() {
             {/* Rescaldina, art. 2 lettere b, e, l; art. 9 */}
             <h3 className="v3-h3">Cosa facciamo</h3>
             <p>
-              Raccogliamo quello che emerge nelle due scuole e lo portiamo dove si
+              Raccogliamo quello che emerge nei due istituti e lo portiamo dove si
               decide: ai dirigenti scolastici, agli organi della scuola, al
               Comune, a chi si occupa della questione.
             </p>
@@ -75,7 +75,7 @@ export default function Committee() {
                 di chi ha la responsabilità di prenderle.
               </strong>{" "}
               Quello che possiamo fare è farle arrivare come posizione comune
-              dei genitori delle due scuole, invece che come voce di una
+              dei genitori dei due istituti, invece che come voce di una
               famiglia sola.
             </p>
 
@@ -99,7 +99,7 @@ export default function Committee() {
               </li>
             </ol>
             <p>
-              I sondaggi su WhatsApp aiutano a capire come la pensa la gente, ma
+              I sondaggi su WhatsApp aiutano a capire come la pensano le famiglie, ma
               le decisioni formali si prendono in riunione, con un voto, e
               finiscono a verbale.
             </p>

@@ -2,6 +2,7 @@
    navigazioni complete: sul web hosting non esiste un server RSC. */
 
 import MobileMenu from "../../app/MobileMenu.tsx";
+import Movimento from "../../app/Movimento.tsx";
 import ThemeToggle from "../../app/ThemeToggle.tsx";
 import { navigation } from "../../config/navigation.ts";
 import { siteConfig } from "../../config/site.ts";
@@ -13,13 +14,13 @@ import { siteConfig } from "../../config/site.ts";
 // figlio flex di .v3-shell, e un figlio flex con margin auto si restringe al
 // contenuto invece di allargarsi — la testata finiva centrata e stretta invece
 // che allineata al titolo.
-export function Header({ current }: { current?: string }) {
+export function Header({ current, motion = false }: { current?: string; motion?: boolean }) {
   return (
     <header>
       <div className="v3-head v3-pad v3-wide">
         <a className="v3-head__brand" href="/">
-          {/* eslint-disable-next-line @next/next/no-img-element -- marchio SVG vettoriale. */}
-          <img className="v3-head__mark v3-mark" src="/marchio.svg" alt="" width={34} height={34} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG vettoriale. */}
+          <img className="v3-head__mark" src="/logo.svg" alt="" width={48} height={48} />
           <span className="v3-head__name">
             {siteConfig.shortName}
             <span>Rescaldina</span>
@@ -39,6 +40,9 @@ export function Header({ current }: { current?: string }) {
         </nav>
 
         <ThemeToggle />
+
+        {/* Il pulsante del movimento esiste solo dove c'e qualcosa da fermare. */}
+        {motion ? <Movimento /> : null}
 
         <MobileMenu links={navigation.map((link) => [link.label, link.href])} />
       </div>
