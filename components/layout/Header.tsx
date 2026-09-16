@@ -16,7 +16,7 @@ import { siteConfig } from "../../config/site.ts";
 // che allineata al titolo.
 export function Header({ current, motion = false }: { current?: string; motion?: boolean }) {
   return (
-    <header>
+    <header id="inizio">
       <div className="v3-head v3-pad v3-wide">
         <a className="v3-head__brand" href="/">
           {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG vettoriale. */}
