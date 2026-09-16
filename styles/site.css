@@ -427,15 +427,21 @@ html[data-motion="off"] .v3-main--stack > .v3-band { box-shadow: none; }
 
 /* ── 404 ──────────────────────────────────────────────────────────── */
 
-.v3-404 { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; padding-top: 40px; padding-bottom: 80px; }
+.v3-404 { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 24px; align-items: center; padding-top: 40px; padding-bottom: 80px; }
 .v3-404__links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 30px; font-size: 1rem; }
 .v3-404__links a:not(.v3-cta) { font-weight: 700; border-bottom: 2px solid var(--color-ink); padding-bottom: 2px; }
 .v3-404__art, .v3-cantiere__art { margin: 0; }
-.v3-404__art img, .v3-cantiere__art img { display: block; width: 100%; height: auto; }
+/* L'illustrazione sporge oltre la colonna verso destra: ha fondo trasparente
+   e margini vuoti, e alla sola larghezza della colonna sembrava piccola. */
+.v3-404__art img, .v3-cantiere__art img { display: block; width: 112%; max-width: none; height: auto; margin-right: -12%; }
+/* Quello che sporge e margine trasparente: si taglia al bordo della pagina,
+   senza scorrimento orizzontale. */
+.v3-404, .v3-cantiere__main { overflow-x: clip; }
 
 @media (max-width: 760px) {
   .v3-404 { display: flex; flex-direction: column-reverse; gap: 8px; padding-top: 10px; padding-bottom: 56px; }
-  .v3-404__art { max-width: 420px; align-self: center; }
+  .v3-404__art { max-width: 560px; width: 108%; align-self: center; }
+  .v3-404__art img, .v3-cantiere__art img { width: 100%; margin-right: 0; }
 }
 
 /* ── in costruzione ───────────────────────────────────────────────── */
@@ -444,7 +450,7 @@ html[data-motion="off"] .v3-main--stack > .v3-band { box-shadow: none; }
    perche non deve mostrare le pagine prima della presentazione. */
 .v3-cantiere { min-height: 100vh; display: flex; flex-direction: column; }
 .v3-cantiere__head { display: flex; align-items: center; gap: 10px; width: 100%; padding-top: 25px; padding-bottom: 25px; }
-.v3-cantiere__main { flex: 1; width: 100%; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; padding-top: 10px; padding-bottom: 50px; }
+.v3-cantiere__main { flex: 1; width: 100%; display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 24px; align-items: center; padding-top: 10px; padding-bottom: 50px; }
 .v3-cantiere__cta { margin: 28px 0 0; }
 .v3-cantiere__mail { margin: 14px 0 0; font-size: 14px; color: var(--color-muted); }
 .v3-cantiere__docs { margin: 34px 0 0; padding-top: 18px; border-top: 1px solid var(--color-line); font-size: 14px; color: var(--color-muted); max-width: 46ch; }
@@ -455,7 +461,7 @@ html[data-motion="off"] .v3-main--stack > .v3-band { box-shadow: none; }
 @media (max-width: 760px) {
   .v3-cantiere__head { padding-top: 17px; padding-bottom: 10px; }
   .v3-cantiere__main { display: flex; flex-direction: column-reverse; gap: 4px; padding-bottom: 36px; }
-  .v3-cantiere__art { max-width: 420px; align-self: center; }
+  .v3-cantiere__art { max-width: 560px; width: 108%; align-self: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

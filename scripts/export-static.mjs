@@ -48,12 +48,16 @@ const CACHE_IMMUTABLE = `# Solo qui l'URL contiene un hash del contenuto: cambia
 // Passano i PDF dei regolamenti (circolano gia nei gruppi), gli asset che
 // servono alla pagina stessa e i file di sistema. Non passano le pagine,
 // comprese /documenti/ e la home.
+// Passa anche il file di prova del workflow di pubblicazione: senza, il
+// controllo "il percorso remoto e la radice web" riceverebbe la pagina di
+// attesa e fermerebbe ogni pubblicazione successiva.
 const COSTRUZIONE = `
   RewriteCond %{REQUEST_URI} !^/costruzione\\.html$
   RewriteCond %{REQUEST_URI} !^/documenti/[^/]+\\.pdf$
   RewriteCond %{REQUEST_URI} !^/(_next|fonts|illustrazioni)/
   RewriteCond %{REQUEST_URI} !^/(logo|logo-scuro|favicon|favicon-16|anteprima-social)\\.(svg|png|ico)$
   RewriteCond %{REQUEST_URI} !^/robots\\.txt$
+  RewriteCond %{REQUEST_URI} !^/deploy-probe-[0-9-]+\\.txt$
   RewriteRule ^ - [R=503,L]`;
 
 const HTACCESS = `DirectoryIndex index.html
