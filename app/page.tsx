@@ -19,14 +19,12 @@ export default async function Home() {
     <SiteFrame current="home" stacked>
       <section className="v3-open v3-pad v3-wide">
         <div>
-          {/* "Delle scuole" e non "delle due scuole": gli istituti sono due, i
-              plessi di piu. */}
           <h1 className="v3-h1">
-            Siamo i genitori delle <span className="highlight">scuole</span> di Rescaldina.
+            Siamo i genitori di <span className="highlight">Rescaldina</span> e <span className="highlight">Rescalda</span>.
           </h1>
           <p className="v3-lede">
-            A Rescaldina ci sono due istituti comprensivi, il Dante Alighieri e il
-            Manzoni, e ognuno ha il suo Comitato Genitori.
+            A Rescaldina e Rescalda ci sono due istituti comprensivi, il Dante
+            Alighieri e il Manzoni, e ognuno ha il suo Comitato Genitori.
           </p>
           <p className="v3-lede">
             Il <strong>Comitato Genitori Rescaldina</strong> li coordina e porta le
@@ -111,8 +109,15 @@ export default async function Home() {
               </span>
               <VisuallyHidden>(si apre in una nuova scheda)</VisuallyHidden>
             </a>
-            <a className="v3-row" href="/documenti/regolamento-comitato-genitori-istituto.pdf" target="_blank" rel="noreferrer">
-              <span className="v3-row__title">Regolamento del Comitato Genitori di Istituto</span>
+            <a className="v3-row" href="/documenti/regolamento-comitato-genitori-dante-alighieri-rescaldina.pdf" target="_blank" rel="noreferrer">
+              <span className="v3-row__title">Regolamento Comitato Genitori I.C. Dante Alighieri Rescaldina</span>
+              <span className="v3-row__kind">
+                PDF <span aria-hidden="true">↗</span>
+              </span>
+              <VisuallyHidden>(si apre in una nuova scheda)</VisuallyHidden>
+            </a>
+            <a className="v3-row" href="/documenti/regolamento-comitato-genitori-manzoni-rescalda.pdf" target="_blank" rel="noreferrer">
+              <span className="v3-row__title">Regolamento Comitato Genitori I.C. Manzoni Rescalda</span>
               <span className="v3-row__kind">
                 PDF <span aria-hidden="true">↗</span>
               </span>
@@ -120,6 +125,10 @@ export default async function Home() {
             </a>
             <a className="v3-row" href="/regole-community/">
               <span className="v3-row__title">Regole della Community WhatsApp</span>
+              <span className="v3-row__kind">Pagina</span>
+            </a>
+            <a className="v3-row" href="/privacy/">
+              <span className="v3-row__title">Informativa privacy</span>
               <span className="v3-row__kind">Pagina</span>
             </a>
           </div>

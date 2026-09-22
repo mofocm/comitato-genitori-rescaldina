@@ -18,8 +18,13 @@ const documents = [
     kind: "PDF",
   },
   {
-    label: "Regolamento del Comitato Genitori di Istituto",
-    href: "/documenti/regolamento-comitato-genitori-istituto.pdf",
+    label: "Regolamento Comitato Genitori I.C. Dante Alighieri Rescaldina",
+    href: "/documenti/regolamento-comitato-genitori-dante-alighieri-rescaldina.pdf",
+    kind: "PDF",
+  },
+  {
+    label: "Regolamento Comitato Genitori I.C. Manzoni Rescalda",
+    href: "/documenti/regolamento-comitato-genitori-manzoni-rescalda.pdf",
     kind: "PDF",
   },
   { label: "Regole della Community WhatsApp", href: "/regole-community/", kind: "Pagina" },

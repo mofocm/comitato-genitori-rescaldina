@@ -130,13 +130,14 @@ test("l'anteprima social è completa e usa URL assoluti", () => {
   );
 });
 
-test("i due regolamenti approvati sono PDF che si scaricano davvero", async () => {
+test("i tre regolamenti sono PDF che si scaricano davvero", async () => {
   const html = renderedHtml();
 
   const pdfLinks = [...html.matchAll(/href="([^"]+\.pdf)"/gi)].map((m) => m[1]);
   assert.deepEqual(pdfLinks, [
     "/documenti/regolamento-comitato-genitori-rescaldina.pdf",
-    "/documenti/regolamento-comitato-genitori-istituto.pdf",
+    "/documenti/regolamento-comitato-genitori-dante-alighieri-rescaldina.pdf",
+    "/documenti/regolamento-comitato-genitori-manzoni-rescalda.pdf",
   ]);
   // Niente voci "in lavorazione": un documento che non esiste non si annuncia.
   assert.doesNotMatch(html, /In lavorazione|Prossimamente|prossimamente/);

@@ -54,10 +54,14 @@ export default function InCostruzione() {
             <a href="/documenti/regolamento-comitato-genitori-rescaldina.pdf" target="_blank" rel="noreferrer">
               Comitato Genitori Rescaldina
               <VisuallyHidden>(PDF, si apre in una nuova scheda)</VisuallyHidden>
-            </a>{" "}
-            e{" "}
-            <a href="/documenti/regolamento-comitato-genitori-istituto.pdf" target="_blank" rel="noreferrer">
-              Comitato Genitori di Istituto
+            </a>,{" "}
+            <a href="/documenti/regolamento-comitato-genitori-dante-alighieri-rescaldina.pdf" target="_blank" rel="noreferrer">
+              Comitato Genitori I.C. Dante Alighieri Rescaldina
+              <VisuallyHidden>(PDF, si apre in una nuova scheda)</VisuallyHidden>
+            </a>
+            {" "}e{" "}
+            <a href="/documenti/regolamento-comitato-genitori-manzoni-rescalda.pdf" target="_blank" rel="noreferrer">
+              Comitato Genitori I.C. Manzoni Rescalda
               <VisuallyHidden>(PDF, si apre in una nuova scheda)</VisuallyHidden>
             </a>
             .

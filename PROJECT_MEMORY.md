@@ -74,21 +74,23 @@ Il sistema documentale previsto comprende:
 Le fonti collaborative aggiornate sono:
 
 - Regolamento Comitato Genitori Rescaldina: https://docs.google.com/document/d/1VAjT9kW1wVxU4615LXFbQA-iMclNXjT3dW9EYdnDqMk/edit
-- Regolamento Comitato Genitori di Istituto: https://docs.google.com/document/d/1meGjyz0jr84GvBVHMs_iWO88PjX9PCnIW6vfYUOm8Mk/edit
+- Regolamento Comitato Genitori I.C. Dante Alighieri Rescaldina: https://docs.google.com/document/d/1meGjyz0jr84GvBVHMs_iWO88PjX9PCnIW6vfYUOm8Mk/edit
+- Regolamento Comitato Genitori I.C. Manzoni Rescalda: https://docs.google.com/document/d/1tFuxFdxZMG1zp_y8i938Vy65g7hvKDFrWN6YC8Sx3D8/edit
 
 I due regolamenti sono stati confermati come approvati il 20 agosto 2026. I Google Docs restano le fonti prevalenti e collaborative. Le copie Markdown locali sono fotografie di riferimento e devono essere riallineate dopo modifiche sostanziali ai documenti online:
 
 - `docs/regolamento-rescaldina-snapshot.md`;
 - `docs/regolamento-istituto-bozza-consolidata.md`.
 
-Le copie PDF approvate e pubblicate sono:
+Le copie PDF sul sito sono:
 
 - `public/documenti/regolamento-comitato-genitori-rescaldina.pdf`;
-- `public/documenti/regolamento-comitato-genitori-istituto.pdf`.
+- `public/documenti/regolamento-comitato-genitori-dante-alighieri-rescaldina.pdf`;
+- `public/documenti/regolamento-comitato-genitori-manzoni-rescalda.pdf`.
 
-Il PDF del Regolamento del Comitato Genitori di Istituto attualmente pubblicato presenta un'incongruenza nota: il titolo richiama l'I.C. Dante Alighieri mentre il testo contiene il segnaposto `[nome]` ed è presentato sul sito come testo uniforme per i due istituti. Il 20 agosto 2026 è stato deciso di lasciarlo invariato temporaneamente. Non correggere, rigenerare o rinominare il PDF: l'utente fornirà successivamente il documento corretto da sostituire sul sito.
+Il 23 settembre 2026 l'utente ha fornito due Google Docs distinti e ha corretto in entrambi titolo e articolo 1. I PDF sono stati esportati da quei sorgenti. Il vecchio `public/documenti/regolamento-comitato-genitori-istituto.pdf` resta presente per i collegamenti preesistenti, ma non compare più negli elenchi del sito: contiene ancora il segnaposto `[nome]`.
 
-Il regolamento uniforme di istituto mantiene il segnaposto `[nome]` presente nel documento approvato. Non sostituirlo senza una nuova decisione collegiale. Il protocollo d'intesa resta in lavorazione e non va presentato come approvato.
+Il protocollo d'intesa resta in lavorazione e non va presentato come approvato.
 
 ## Comunicazione
 
@@ -160,7 +162,7 @@ Decisione di Carlo Marangi, sul ramo `redesign/direzione-a`. **Prevale** sulle s
 - **Home**: illustrazione a livelli (`components/site/HeroArt.tsx`, immagini in `public/illustrazioni/`), fasce che si impilano scorrendo, agenda e documenti disegnati. Il movimento sta in `app/Movimento.tsx`, secondo componente client dopo menu e tema, con pulsante per spegnerlo; si spegne da solo con `prefers-reduced-motion`. Solo la home: `SiteFrame stacked`.
 - **Senza date**, la nota sulle convocazioni in home è un biglietto nella colonna destra; con le date da Notion al suo posto ci sono le righe.
 - **Logo**: `public/logo.svg` e `logo-scuro.svg` (due tetti, due istituti affiancati, 488 B), sorgenti in `brand/loghi/due-tetti/`. Favicon SVG e ICO rigenerati dal nuovo logo. **Il marchio a tre forme resta conservato** in `brand/loghi/` e in `public/marchio*.svg`, non si cancella.
-- **Titolo home**: «Siamo i genitori delle scuole di Rescaldina», non «delle due scuole»: gli istituti sono due, i plessi di più. Stessa correzione nelle pagine interne («Due istituti, un tavolo comune»).
+- **Titolo home**: dal 23 settembre 2026 «Siamo i genitori di Rescaldina e Rescalda»; gli istituti sono due e i plessi di più.
 - Testi ripristinati per decisione del prototipo (D3): «Due strade per starci dentro. Vanno bene entrambe.»
 - Notion non cambia: Agenda e Comunicazioni restano la fonte, la sezione Aggiornamenti in home resta condizionale.
 - Budget misurato: CSS 6,8 KB gzip, JavaScript 114 KB gzip (+2,6 KB per il movimento).
