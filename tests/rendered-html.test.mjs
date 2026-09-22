@@ -234,14 +234,13 @@ test("l'archivio vuoto dice dove sono le comunicazioni, non che non ce ne sono",
   assert.doesNotMatch(updatesHtml, /Nessun aggiornamento|Nessuna comunicazione/i);
 });
 
-test("gli aggiornamenti non entrano nella navigazione principale", async () => {
+test("comunicazioni e iniziative sono raggiungibili dalla navigazione principale", async () => {
   const { navigation } = await import("../config/navigation.ts");
   const html = renderedHtml();
 
-  // Decisione di prodotto: cinque voci, non sei. Si arriva agli aggiornamenti
-  // dalla home e dal piede, non da una voce in piu nella testata.
-  assert.ok(!navigation.some(({ href }) => href === "/aggiornamenti/"));
-  assert.doesNotMatch(html, /<nav[^>]*>[\s\S]*?href="\/aggiornamenti\/"[\s\S]*?<\/nav>/);
+  assert.ok(navigation.some(({ href, label }) => href === "/aggiornamenti/" && label === "Comunicazioni e iniziative"));
+  assert.match(html, /<nav[^>]*>[\s\S]*?href="\/aggiornamenti\/"[\s\S]*?<\/nav>/);
+  assert.match(updatesHtml, /<h1[^>]*>Comunicazioni e iniziative<\/h1>/);
 });
 
 test("nessun contenuto di prova arriva alle pagine", () => {

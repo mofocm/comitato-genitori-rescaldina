@@ -5,7 +5,7 @@ import { UpdateList } from "../../components/site/UpdateList.tsx";
 import { listAllUpdates } from "../../content/site-content.ts";
 
 export const metadata: Metadata = {
-  title: "Aggiornamenti | Comitato Genitori Rescaldina",
+  title: "Comunicazioni e iniziative | Comitato Genitori Rescaldina",
   description: "Avvisi, aggiornamenti e resoconti del Comitato Genitori Rescaldina.",
   alternates: { canonical: "/aggiornamenti/" },
 };
@@ -14,12 +14,12 @@ export default async function Updates() {
   const updates = await listAllUpdates();
 
   return (
-    <SiteFrame>
+    <SiteFrame current="updates">
       <div className="v3-page v3-pad v3-wide">
-        <h1 className="v3-h1">Aggiornamenti</h1>
+        <h1 className="v3-h1">Comunicazioni e iniziative</h1>
         <p className="v3-lede">
-          Quello che il Comitato ha comunicato alle famiglie. Anche le
-          comunicazioni vecchie restano qui.
+          Avvisi, iniziative e resoconti del Comitato. Anche quelli passati
+          restano qui.
         </p>
 
         {updates.length > 0 ? (

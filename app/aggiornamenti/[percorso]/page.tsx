@@ -84,7 +84,7 @@ export default async function Update({ params }: Params) {
           <UpdateAttachments attachments={update.attachments} />
 
           <p className="v3-rhythm" style={{ marginTop: 34 }}>
-            <a href="/aggiornamenti/">← Tutti gli aggiornamenti</a>
+            <a href="/aggiornamenti/">← Comunicazioni e iniziative</a>
           </p>
         </div>
       </div>

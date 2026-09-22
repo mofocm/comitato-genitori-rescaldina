@@ -42,6 +42,7 @@ test("desktop e mobile derivano dalla stessa navigazione", async () => {
       ["Home", "/"],
       ["Il Comitato", "/comitato/"],
       ["Appuntamenti", "/appuntamenti/"],
+      ["Comunicazioni e iniziative", "/aggiornamenti/"],
       ["Documenti", "/documenti/"],
       ["Unisciti", "/unisciti/"],
     ],

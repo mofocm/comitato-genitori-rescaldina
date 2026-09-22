@@ -56,11 +56,11 @@ export default async function Home() {
       {updates.length > 0 ? (
         <section className="v3-band" id="aggiornamenti">
           <div className="v3-pad v3-wide">
-            <p className="v3-eyebrow">Aggiornamenti</p>
+            <p className="v3-eyebrow">Comunicazioni e iniziative</p>
             <h2 className="v3-h2">Le ultime dal Comitato</h2>
             <UpdateList communications={updates} />
             <p className="v3-rhythm" style={{ marginTop: 26 }}>
-              <a href="/aggiornamenti/">Tutti gli aggiornamenti →</a>
+              <a href="/aggiornamenti/">Vai alle comunicazioni e iniziative →</a>
             </p>
           </div>
         </section>

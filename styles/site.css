@@ -57,20 +57,20 @@
 .v3-motion { margin-left: -10px; font-size: 17px; }
 .v3-motion[disabled] { opacity: 0.45; cursor: not-allowed; }
 
-@media (max-width: 950px) {
+@media (max-width: 1190px) {
   .v3-head { gap: 10px; }
   .v3-nav { gap: 16px; font-size: 13px; }
   .v3-nav a:last-child { padding: 9px 15px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1050px) {
   .v3-nav { display: none; }
   .v3-theme { margin-left: auto; }
   .v3-motion { margin-left: -6px; }
   .v3-head { padding-top: 17px; padding-bottom: 17px; }
   .v3-head__mark { width: 37px; height: 37px; }
 }
-@media (min-width: 761px) { .v3-shell .mobile-menu { display: none; } }
+@media (min-width: 1051px) { .v3-shell .mobile-menu { display: none; } }
 
 /* ── testo ────────────────────────────────────────────────────────── */
 

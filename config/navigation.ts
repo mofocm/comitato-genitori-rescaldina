@@ -5,12 +5,13 @@ export type NavigationLink = {
   readonly emphasis?: boolean;
 };
 
-// Cinque voci. "Unisciti" e non "Contatti": l'azione che si vuole e quella,
+// "Unisciti" e non "Contatti": l'azione che si vuole e quella,
 // e il nome della voce deve dire cosa succede quando ci clicchi.
 export const navigation = [
   { id: "home", label: "Home", href: "/", emphasis: false },
   { id: "committee", label: "Il Comitato", href: "/comitato/", emphasis: false },
   { id: "agenda", label: "Appuntamenti", href: "/appuntamenti/", emphasis: false },
+  { id: "updates", label: "Comunicazioni e iniziative", href: "/aggiornamenti/", emphasis: false },
   { id: "documents", label: "Documenti", href: "/documenti/", emphasis: false },
   { id: "join", label: "Unisciti", href: "/unisciti/", emphasis: true },
 ] as const satisfies readonly NavigationLink[];
