@@ -37,7 +37,7 @@ export default function InCostruzione() {
             Stiamo <span className="highlight">preparando</span> il sito.
           </h1>
           <p className="v3-lede">
-            Il nuovo sito del Comitato Genitori Rescaldina arriva il 22 settembre.
+            Il nuovo sito del Comitato Genitori Rescaldina arriva presto.
             Se intanto ti serve qualcosa, scrivici.
           </p>
           <p className="v3-cantiere__cta">

@@ -7,7 +7,7 @@ export const siteConfig = {
   email: "info@comitatogenitorirescaldina.it",
   locale: "it-IT",
   timezone: "Europe/Rome",
-  // Sito aperto dalla presentazione del 22 settembre 2026.
+  // Aperto il 22 settembre 2026, rimesso in attesa il 13 ottobre 2026: data di presentazione da decidere.
   // Con true il server risponde 503 a ogni pagina e mostra costruzione.html:
   // per Google e una chiusura temporanea, e le pagine restano nell'indice.
   // Restano raggiungibili i PDF dei regolamenti, immagini e file di sistema.
