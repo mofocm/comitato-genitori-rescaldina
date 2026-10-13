@@ -12,7 +12,7 @@ export const siteConfig = {
   // per Google e una chiusura temporanea, e le pagine restano nell'indice.
   // Restano raggiungibili i PDF dei regolamenti, immagini e file di sistema.
   // Si rimette a true solo per una chiusura temporanea vera.
-  inCostruzione: false,
+  inCostruzione: true,
   whatsapp: {
     // SEGNAPOSTO. Le due porte vanno online tutte e due per scelta del
     // Comitato, prima che l'invito vero esista: il sito non e pubblicizzato
