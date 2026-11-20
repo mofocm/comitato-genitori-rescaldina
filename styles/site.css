@@ -286,6 +286,13 @@ html[data-motion="off"] .v3-main--stack > .v3-band { box-shadow: none; }
 .v3-door h3 { margin: 0 0 15px; font-family: var(--font-display); font-size: 25px; font-weight: 750; letter-spacing: -0.035em; line-height: 1.2; }
 .v3-door p { margin: 0 0 20px; font-size: 16px; line-height: 1.7; max-width: 45ch; }
 .v3-door small { display: block; margin-top: 18px; font-size: 14px; line-height: 1.6; color: var(--color-muted); max-width: 47ch; }
+.v3-whatsapp summary { width: fit-content; cursor: pointer; list-style: none; }
+.v3-whatsapp summary::-webkit-details-marker { display: none; }
+.v3-whatsapp summary::after { content: ""; width: 0.5em; height: 0.5em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-inline-start: 0.65em; }
+.v3-whatsapp[open] summary::after { transform: rotate(225deg); }
+.v3-whatsapp p { margin: 18px 0 6px; font-weight: 700; }
+.v3-whatsapp ul { margin: 0; padding: 0; list-style: none; }
+.v3-whatsapp li a { display: inline-block; padding-block: 8px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* L'indirizzo si spezza invece di sfondare la colonna: e lungo, e su un
    telefono stretto non ci sta in una riga. */

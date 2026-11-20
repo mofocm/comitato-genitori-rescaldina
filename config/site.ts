@@ -14,12 +14,11 @@ export const siteConfig = {
   // Si rimette a true solo per una chiusura temporanea vera.
   inCostruzione: false,
   whatsapp: {
-    // SEGNAPOSTO. Le due porte vanno online tutte e due per scelta del
-    // Comitato, prima che l'invito vero esista: il sito non e pubblicizzato
-    // e l'indirizzo qui sotto non porta a nessuna Community.
-    // Va sostituito con l'invito reale, e allora questa riga sparisce.
     enabled: true,
-    href: "https://chat.whatsapp.com/SEGNAPOSTO-NON-REALE",
+    groups: [
+      { name: "Dante Alighieri – Famiglie", town: "Rescaldina", href: "https://chat.whatsapp.com/FktantzAhum63zH6WVv9O7?mode=gi_t" },
+      { name: "Manzoni – Famiglie", town: "Rescalda", href: "https://chat.whatsapp.com/Cr1RRAT0pNG2IVFFpcpGBe?mode=gi_t" },
+    ],
   },
 } as const;
 

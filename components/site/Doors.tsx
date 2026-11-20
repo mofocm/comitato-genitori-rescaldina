@@ -9,18 +9,24 @@ import { siteConfig } from "../../config/site.ts";
 export function Doors() {
   return (
     <div className="v3-doors">
-      {siteConfig.whatsapp.enabled && siteConfig.whatsapp.href ? (
+      {siteConfig.whatsapp.enabled ? (
         <div className="v3-door">
           <h3>La Community WhatsApp</h3>
           <p>
-            Entri prima in <strong>Annunci</strong> per comunicazioni,
-            appuntamenti e avvisi. Poi scegli il gruppo{" "}
-            <strong>Famiglie</strong> della tua scuola per fare domande,
-            proposte e confrontarti.
+            Scegli il gruppo del tuo istituto per fare domande, condividere
+            proposte e confrontarti con le altre famiglie.
           </p>
-          <a className="v3-cta" href={siteConfig.whatsapp.href} rel="noreferrer">
-            Entra nella Community
-          </a>
+          <details className="v3-whatsapp">
+            <summary className="v3-cta">Unisciti su WhatsApp</summary>
+            <p>Scegli il tuo istituto</p>
+            <ul>
+              {siteConfig.whatsapp.groups.map(({ name, town, href }) => (
+                <li key={name}>
+                  <a href={href} rel="noreferrer">{name} · {town}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
           <small>
             Prima di entrare leggi le <a href="/regole-community/">regole della Community</a>.
           </small>

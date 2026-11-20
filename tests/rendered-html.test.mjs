@@ -160,19 +160,25 @@ test("dominio, recapito e informativa privacy sono pubblicati", () => {
   assert.match(privacyHtml, /non utilizza cookie di profilazione/);
 });
 
-test("finché la Community non è attiva non se ne annuncia la porta", async () => {
+test("la porta WhatsApp mostra una scelta per istituto quando è attiva", async () => {
   const { siteConfig } = await import("../config/site.ts");
   const html = renderedHtml();
 
   if (siteConfig.whatsapp.enabled) {
-    assert.match(html, /Entra nella Community/);
+    const disclosures = html.match(/<details class="v3-whatsapp">([\s\S]*?)<\/details>/g);
+    assert.equal(disclosures?.length, 1);
+    const choices = disclosures[0].replaceAll("<!-- -->", "");
+    assert.match(choices, /<summary[^>]*>Unisciti su WhatsApp<\/summary>/);
+    for (const { name, town, href } of siteConfig.whatsapp.groups) {
+      assert.ok(choices.includes(`href="${href}" rel="noreferrer">${name} · ${town}</a>`));
+    }
     return;
   }
 
   // La griglia delle porte usa auto-fit: con la sola posta occupa tutta la
   // larghezza, senza riquadri in attesa e senza "prossimamente".
   assert.doesNotMatch(html, /href="https:\/\/(chat\.)?whatsapp\.com/i);
-  assert.doesNotMatch(html, /Entra nella Community/);
+  assert.doesNotMatch(html, /Unisciti su WhatsApp/);
   assert.match(html, /Scrivi al Comitato/);
 });
 
